@@ -1602,7 +1602,6 @@
     }
   },
   "legalPage": {
-    "draft": "Ébauche : ce texte est en attente de révision juridique.",
     "version": "Version {version}",
     "eyebrow": "Légal",
     "toc": "Sommaire",
@@ -1924,5 +1923,11 @@
     "keyRejected": "Stripe a refusé la clé secrète configurée dans Azure.",
     "loadError": "L’état du paiement n’a pas pu être chargé.",
     "howToChange": "Pour changer une clé ou passer en mode réel : Azure > karo-backend > Variables d’environnement, puis redémarrer l’application."
+  },
+  "consentDialog": {
+    "title": "Avant de continuer",
+    "intro": "Pour utiliser Karo, tu dois accepter la politique de confidentialité et les conditions d’utilisation. Elles expliquent quelles données Karo garde, pourquoi, et tes droits.",
+    "accept": "Accepter et continuer",
+    "error": "Ton acceptation n’a pas pu être enregistrée. Réessaie dans un instant."
   }
 }
