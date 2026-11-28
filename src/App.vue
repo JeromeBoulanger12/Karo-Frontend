@@ -7,6 +7,7 @@ import { householdsAPI } from './api/households'
 import { notificationsApi } from './api/notifications'
 import { userSettingsApi } from './api/userSettings'
 import client from './api/client'
+import ConsentDialog from './components/ConsentDialog.vue'
 import { supabase } from './api/supabase'
 
 const router = useRouter()
@@ -26,10 +27,15 @@ provide('subscriptionFeatures', features)
 const userPreferences = ref({ notificationsEnabled: true })
 provide('userPreferences', userPreferences)
 
+// A signed-in user with no recorded consent must accept the policy and terms before going on (Loi 25)
+const needsConsent = ref(false)
+
 const loadUserPreferences = async () => {
   try {
     const response = await userSettingsApi.getProfile()
     userPreferences.value = { notificationsEnabled: !!response.data?.notificationsEnabled }
+    // Only an explicit null counts: an older API without the field must not ask everyone again
+    needsConsent.value = response.data?.privacyConsentVersion === null
   } catch (err) {
     console.error('[App.vue] Could not load preferences', err)
   }
@@ -121,6 +127,7 @@ watch(() => user.value?.id, (userId) => {
     userRole.value = null
     features.value = { allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false }
     userPreferences.value = { notificationsEnabled: true }
+    needsConsent.value = false
     notifications.value = []
     isLoadingRole.value = false
   }
@@ -470,6 +477,8 @@ const notificationIcon = (item) => ({
     <v-main>
       <router-view />
     </v-main>
+
+    <ConsentDialog v-model="needsConsent" @logout="handleLogout" />
   </v-app>
 </template>
 
