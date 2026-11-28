@@ -1905,6 +1905,25 @@
     "cancelAnytime": "Annulable en tout temps",
     "loading": "Chargement du formulaire de paiement…"
   },
+  "adminPayment": {
+    "subtitle": "État du paiement des abonnements",
+    "where": "Les clés de Stripe sont dans les paramètres de l’application Azure (karo-backend), jamais dans Karo. Cet écran montre seulement si elles sont en place.",
+    "mode": {
+      "test": "Mode test",
+      "live": "Mode réel",
+      "unknown": "Mode inconnu"
+    },
+    "items": {
+      "secretKey": "Clé secrète",
+      "publishableKey": "Clé publiable",
+      "webhookSecret": "Secret du webhook"
+    },
+    "modeMismatch": "La clé secrète et la clé publiable ne sont pas dans le même mode (test et réel) : le paiement ne fonctionnera pas.",
+    "testing": "Test en cours…",
+    "keyRejected": "Stripe a refusé la clé secrète configurée dans Azure.",
+    "loadError": "L’état du paiement n’a pas pu être chargé.",
+    "howToChange": "Pour changer une clé ou passer en mode réel : Azure > karo-backend > Variables d’environnement, puis redémarrer l’application."
+  },
   "consentDialog": {
     "title": "Avant de continuer",
     "intro": "Pour utiliser Karo, tu dois accepter la politique de confidentialité et les conditions d’utilisation. Elles expliquent quelles données Karo garde, pourquoi, et tes droits.",

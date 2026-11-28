@@ -1821,6 +1821,25 @@
     "cancelAnytime": "Cancel anytime",
     "loading": "Loading the payment form…"
   },
+  "adminPayment": {
+    "subtitle": "Subscription payment status",
+    "where": "Stripe keys live in the Azure app settings (karo-backend), never in Karo. This screen only shows whether they are set.",
+    "mode": {
+      "test": "Test mode",
+      "live": "Live mode",
+      "unknown": "Unknown mode"
+    },
+    "items": {
+      "secretKey": "Secret key",
+      "publishableKey": "Publishable key",
+      "webhookSecret": "Webhook secret"
+    },
+    "modeMismatch": "The secret key and the publishable key are not in the same mode (test and live): payments will not work.",
+    "testing": "Testing…",
+    "keyRejected": "Stripe rejected the secret key configured in Azure.",
+    "loadError": "The payment status could not be loaded.",
+    "howToChange": "To change a key or switch to live mode: Azure > karo-backend > Environment variables, then restart the app."
+  },
   "consentDialog": {
     "title": "Before you continue",
     "intro": "To use Karo, you need to accept the privacy policy and the terms of use. They explain what data Karo keeps, why, and your rights.",

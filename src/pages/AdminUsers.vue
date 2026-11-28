@@ -311,7 +311,7 @@ const filteredUsers = computed(() => {
     } else if (sortBy.value === 'email') {
       return a.email.localeCompare(b.email)
     }
-    return new Date(b.joinDate).getTime() - new Date(a.joinDate).getTime()
+    return (b.joinDate ? new Date(b.joinDate).getTime() : 0) - (a.joinDate ? new Date(a.joinDate).getTime() : 0)
   })
 
   return result
@@ -326,7 +326,9 @@ const paginatedUsers = computed(() => {
   return filteredUsers.value.slice(start, start + pageSize)
 })
 
-const formatDate = (dateString: string) => {
+// A missing date (account without a subscription, or never signed in) shows a dash
+const formatDate = (dateString: string | null | undefined) => {
+  if (!dateString) return '—'
   return new Intl.DateTimeFormat('fr-CA', {
     year: 'numeric',
     month: 'short',
