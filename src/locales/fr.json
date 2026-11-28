@@ -1929,5 +1929,20 @@
     "intro": "Pour utiliser Karo, tu dois accepter la politique de confidentialité et les conditions d’utilisation. Elles expliquent quelles données Karo garde, pourquoi, et tes droits.",
     "accept": "Accepter et continuer",
     "error": "Ton acceptation n’a pas pu être enregistrée. Réessaie dans un instant."
+  },
+  "adminSubs": {
+    "editTier": "Modifier le forfait",
+    "grantAccess": "Offrir un accès",
+    "chooseUser": "Choisir un utilisateur",
+    "source": "Origine",
+    "paid": "Payé",
+    "monthly": "mensuel",
+    "yearly": "annuel",
+    "endsAtPeriodEnd": "se termine à la fin de la période",
+    "managedByStripe": "Abonnement payé : il se gère dans Stripe, pas ici.",
+    "paidOnly": "Abonnements payés seulement",
+    "paidSubscriptions": "Abonnements payés",
+    "cancellations": "{count} annulation(s)",
+    "saving": "Enregistrement…"
   }
 }

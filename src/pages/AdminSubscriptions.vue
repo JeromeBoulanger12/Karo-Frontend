@@ -10,7 +10,7 @@
     </div>
 
     <div v-else class="subscriptions-content">
-      <!-- Subscription Tiers Overview -->
+      <!-- Tiers: price from the tier configurations, users and revenue from the stats -->
       <div class="tiers-overview">
         <h2>{{ t('admin.subscription_tiers') }}</h2>
         <div class="tiers-grid">
@@ -25,13 +25,6 @@
               <span class="price-period">/{{ t('admin.month') }}</span>
             </div>
 
-            <ul class="tier-features">
-              <li v-for="(feature, idx) in tier.features" :key="idx">
-                <i class="mdi mdi-check-circle"></i>
-                {{ feature }}
-              </li>
-            </ul>
-
             <div class="tier-stats">
               <div class="stat">
                 <span class="stat-label">{{ t('admin.users') }}</span>
@@ -43,21 +36,21 @@
               </div>
             </div>
 
-            <button class="btn btn-edit" @click="editTier(tier)">
+            <button v-if="tier.id !== 'Free'" class="btn btn-edit" @click="editTier">
               <i class="mdi mdi-pencil"></i>
-              {{ t('admin.edit') }}
+              {{ t('adminSubs.editTier') }}
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Active Subscriptions Table -->
+      <!-- Active subscriptions -->
       <div class="active-subscriptions">
         <div class="section-header">
           <h2>{{ t('admin.active_subscriptions') }}</h2>
-          <button class="btn btn-primary" @click="showCreateModal = true">
-            <i class="mdi mdi-plus"></i>
-            Create Subscription
+          <button class="btn btn-primary" @click="openGrant(null)">
+            <i class="mdi mdi-gift-outline"></i>
+            {{ t('adminSubs.grantAccess') }}
           </button>
           <div class="search-filter">
             <input
@@ -82,7 +75,7 @@
                 <th>{{ t('admin.user') }}</th>
                 <th>{{ t('admin.email') }}</th>
                 <th>{{ t('admin.tier') }}</th>
-                <th>{{ t('admin.status') }}</th>
+                <th>{{ t('adminSubs.source') }}</th>
                 <th>{{ t('admin.start_date') }}</th>
                 <th>{{ t('admin.renewal_date') }}</th>
                 <th>{{ t('admin.actions') }}</th>
@@ -93,9 +86,9 @@
                 <td>
                   <div class="user-info">
                     <div class="user-avatar" :style="{ backgroundColor: getAvatarColor(sub.userId) }">
-                      {{ sub.displayName.charAt(0).toUpperCase() }}
+                      {{ (sub.displayName || sub.email).charAt(0).toUpperCase() }}
                     </div>
-                    <span>{{ sub.displayName }}</span>
+                    <span>{{ sub.displayName || '—' }}</span>
                   </div>
                 </td>
                 <td>{{ sub.email }}</td>
@@ -105,24 +98,20 @@
                   </span>
                 </td>
                 <td>
-                  <span class="status-badge" :class="sub.status.toLowerCase()">
-                    {{ t(`admin.status_${sub.status.toLowerCase()}`) }}
-                  </span>
+                  <span class="status-badge" :class="sourceClass(sub)">{{ sourceLabel(sub) }}</span>
                 </td>
                 <td>{{ formatDate(sub.startDate) }}</td>
-                <td>{{ formatDate(sub.renewalDate) }}</td>
+                <td>{{ sub.isPaid ? formatDate(sub.renewalDate) : '—' }}</td>
                 <td>
-                  <div class="action-buttons">
-                    <button class="btn-small btn-view" @click="viewSubscription(sub)" title="View">
-                      <i class="mdi mdi-eye"></i>
-                    </button>
-                    <button class="btn-small btn-edit" @click="editSubscription(sub)" title="Edit">
-                      <i class="mdi mdi-pencil"></i>
-                    </button>
-                    <button class="btn-small btn-cancel" @click="cancelSubscription(sub)" title="Cancel">
-                      <i class="mdi mdi-trash-can"></i>
-                    </button>
-                  </div>
+                  <!-- A paid subscription follows Stripe: changing it here would not change what is billed -->
+                  <button
+                    class="btn-small btn-edit"
+                    :disabled="sub.isPaid"
+                    :title="sub.isPaid ? t('adminSubs.managedByStripe') : t('admin.edit')"
+                    @click="openGrant(sub)"
+                  >
+                    <i class="mdi mdi-pencil"></i>
+                  </button>
                 </td>
               </tr>
             </tbody>
@@ -130,133 +119,79 @@
         </div>
       </div>
 
-      <!-- Revenue Analytics -->
+      <!-- Revenue: paid subscriptions only, at the configured prices -->
       <div class="revenue-analytics">
         <h2>{{ t('admin.revenue_analytics') }}</h2>
         <div class="analytics-grid">
           <div class="analytics-card">
             <div class="analytics-label">{{ t('admin.mrr') }}</div>
             <div class="analytics-value">{{ formatCurrency(stats.mrr) }}</div>
-            <div class="analytics-change" :class="stats.mrrChange >= 0 ? 'positive' : 'negative'">
-              <i :class="stats.mrrChange >= 0 ? 'mdi mdi-trending-up' : 'mdi mdi-trending-down'"></i>
-              {{ Math.abs(stats.mrrChange) }}%
-            </div>
+            <div class="analytics-info">{{ t('adminSubs.paidOnly') }}</div>
           </div>
 
           <div class="analytics-card">
             <div class="analytics-label">{{ t('admin.arr') }}</div>
             <div class="analytics-value">{{ formatCurrency(stats.arr) }}</div>
-            <div class="analytics-change" :class="stats.arrChange >= 0 ? 'positive' : 'negative'">
-              <i :class="stats.arrChange >= 0 ? 'mdi mdi-trending-up' : 'mdi mdi-trending-down'"></i>
-              {{ Math.abs(stats.arrChange) }}%
-            </div>
           </div>
 
           <div class="analytics-card">
             <div class="analytics-label">{{ t('admin.churn_rate') }}</div>
             <div class="analytics-value">{{ stats.churnRate.toFixed(1) }}%</div>
-            <div class="analytics-info">{{ stats.churnedCount }} cancellations</div>
+            <div class="analytics-info">{{ t('adminSubs.cancellations', { count: stats.churnedCount }) }}</div>
           </div>
 
           <div class="analytics-card">
-            <div class="analytics-label">{{ t('admin.avg_lifetime_value') }}</div>
-            <div class="analytics-value">{{ formatCurrency(stats.avgLifetimeValue) }}</div>
-            <div class="analytics-info">{{ stats.activeSubscriptions }} active</div>
+            <div class="analytics-label">{{ t('adminSubs.paidSubscriptions') }}</div>
+            <div class="analytics-value">{{ paidCount }}</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Create Subscription Modal -->
-    <div v-if="showCreateModal" class="modal-overlay" @click.self="showCreateModal = false">
+    <!-- Grant access: the same mechanism as the users page (tier, optional end date) -->
+    <div v-if="grant" class="modal-overlay" @click.self="grant = null">
       <div class="modal">
         <div class="modal-header">
-          <h2>Create New Subscription</h2>
-          <button @click="showCreateModal = false" class="close-btn">
+          <h2>{{ grant.sub ? (grant.sub.displayName || grant.sub.email) : t('adminSubs.grantAccess') }}</h2>
+          <button class="close-btn" @click="grant = null">
             <i class="mdi mdi-close"></i>
           </button>
         </div>
 
         <div class="modal-body">
-          <div class="form-group">
-            <label>User Email</label>
-            <input
-              v-model="newSubscription.userEmail"
-              type="email"
-              placeholder="user@example.com"
-              class="form-control"
-            />
-          </div>
-
-          <div class="form-group">
-            <label>Subscription Tier</label>
-            <select v-model="newSubscription.tier" class="form-control">
-              <option value="">Select a tier...</option>
-              <option value="Free">Free</option>
-              <option value="Pro">Pro</option>
-              <option value="Family">Family</option>
+          <div v-if="!grant.sub" class="form-group">
+            <label>{{ t('admin.user') }}</label>
+            <select v-model="grant.userId" class="form-control">
+              <option value="">{{ t('adminSubs.chooseUser') }}</option>
+              <option v-for="user in grantableUsers" :key="user.id" :value="user.id">
+                {{ user.displayName ? `${user.displayName} (${user.email})` : user.email }}
+              </option>
             </select>
           </div>
 
-          <div class="form-group">
-            <label>Start Date</label>
-            <input
-              v-model="newSubscription.startDate"
-              type="date"
-              class="form-control"
-            />
-          </div>
-
-          <div class="form-group">
-            <label>Renewal Date</label>
-            <input
-              v-model="newSubscription.renewalDate"
-              type="date"
-              class="form-control"
-            />
-          </div>
-
-          <div class="form-group">
-            <label>Status</label>
-            <select v-model="newSubscription.status" class="form-control">
-              <option value="Active">Active</option>
-              <option value="Expired">Expired</option>
-              <option value="Cancelled">Cancelled</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button class="btn btn-secondary" @click="showCreateModal = false">Cancel</button>
-          <button class="btn btn-primary" @click="createSubscription">Create</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Edit Subscription Tier Modal -->
-    <div v-if="editingSub" class="modal-overlay" @click.self="editingSub = null">
-      <div class="modal">
-        <div class="modal-header">
-          <h2>{{ editingSub.displayName }}</h2>
-          <button @click="editingSub = null" class="close-btn">
-            <i class="mdi mdi-close"></i>
-          </button>
-        </div>
-
-        <div class="modal-body">
           <div class="form-group">
             <label>{{ t('admin.subscription_tier') }}</label>
-            <select v-model="editTierValue" class="form-control">
+            <select v-model="grant.tier" class="form-control">
               <option value="Free">Free</option>
               <option value="Pro">Pro</option>
               <option value="Family">Family</option>
             </select>
           </div>
+
+          <div v-if="grant.tier !== 'Free'" class="form-group">
+            <label>{{ t('admin.accessEnd') }}</label>
+            <input v-model="grant.endDate" type="date" class="form-control" />
+            <small class="hint">{{ t('admin.accessEndHint') }}</small>
+          </div>
+
+          <p v-if="grantError" class="modal-error">{{ grantError }}</p>
         </div>
 
         <div class="modal-footer">
-          <button class="btn btn-secondary" @click="editingSub = null">{{ t('common.cancel') }}</button>
-          <button class="btn btn-primary" @click="saveSubscriptionEdit">{{ t('common.save') }}</button>
+          <button class="btn btn-secondary" @click="grant = null">{{ t('common.cancel') }}</button>
+          <button class="btn btn-primary" :disabled="saving || !grant.userId" @click="saveGrant">
+            {{ saving ? t('adminSubs.saving') : t('common.save') }}
+          </button>
         </div>
       </div>
     </div>
@@ -269,106 +204,69 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { apiUrl } from '../api/client'
 
+interface SubscriptionRow {
+  id: string
+  userId: string
+  email: string
+  displayName: string
+  tier: string
+  status: string
+  startDate: string
+  renewalDate: string
+  isPaid: boolean
+  isManualAccess: boolean
+  manualAccessUntil: string | null
+  billingInterval: string | null
+  cancelAtPeriodEnd: boolean
+}
+
+interface GrantForm {
+  sub: SubscriptionRow | null
+  userId: string
+  tier: string
+  endDate: string
+}
+
 const { t } = useI18n()
 const router = useRouter()
 
 const loading = ref(true)
+const saving = ref(false)
 const searchQuery = ref('')
 const filterTier = ref('')
-const showCreateModal = ref(false)
-const editingSub = ref<any | null>(null)
-const editTierValue = ref('')
-
-const newSubscription = ref({
-  userEmail: '',
-  tier: '',
-  startDate: new Date().toISOString().split('T')[0],
-  renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-  status: 'Active'
-})
 
 const subscriptionTiers = ref<any[]>([])
-const subscriptions = ref<any[]>([])
-const stats = ref({
-  mrr: 0,
-  mrrChange: 0,
-  arr: 0,
-  arrChange: 0,
-  churnRate: 0,
-  churnedCount: 0,
-  avgLifetimeValue: 0,
-  activeSubscriptions: 0
-})
+const subscriptions = ref<SubscriptionRow[]>([])
+const users = ref<any[]>([])
+const stats = ref({ mrr: 0, arr: 0, churnRate: 0, churnedCount: 0 })
 
-// Fetch data from backend
+const grant = ref<GrantForm | null>(null)
+const grantError = ref('')
+
+const authHeaders = () => ({ 'Authorization': `Bearer ${localStorage.getItem('token')}` })
+
 onMounted(async () => {
   try {
-    loading.value = true
+    const [statsResponse, subsResponse, usersResponse] = await Promise.all([
+      fetch(apiUrl('/admin/subscriptions/stats'), { headers: authHeaders() }),
+      fetch(apiUrl('/admin/subscriptions'), { headers: authHeaders() }),
+      fetch(apiUrl('/admin/users'), { headers: authHeaders() })
+    ])
+    if (statsResponse.ok) stats.value = await statsResponse.json()
+    if (subsResponse.ok) subscriptions.value = await subsResponse.json()
+    if (usersResponse.ok) users.value = await usersResponse.json()
 
-    // Get subscription stats
-    const statsResponse = await fetch(apiUrl('/admin/subscriptions/stats'), {
-      headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-    })
-    if (statsResponse.ok) {
-      stats.value = await statsResponse.json()
-    }
+    // Per tier: price from the tier configuration, users and revenue from the stats
+    const breakdown: any[] = Object.values((stats.value as any).tierBreakdown ?? {})
+    const breakdownFor = (tier: string) =>
+      breakdown.find(b => b.tier === tier) ?? { userCount: 0, monthlyRevenue: 0, monthlyPrice: 0 }
 
-    // Real per-tier figures from the backend (tierBreakdown: userCount and monthlyRevenue per tier)
-    const breakdownFor = (tier: string): { userCount: number; monthlyRevenue: number } => {
-      const breakdown: any[] = Object.values((stats.value as any).tierBreakdown ?? {})
-      return breakdown.find(b => b.tier === tier) ?? { userCount: 0, monthlyRevenue: 0 }
-    }
-
-    // Build tiers with data from stats
     subscriptionTiers.value = [
-      {
-        id: 'Free',
-        name: t('admin.free'),
-        price: 0,
-        features: [
-          t('admin.feature_basic_accounts'),
-          t('admin.feature_basic_envelopes'),
-          t('admin.feature_shared_household')
-        ],
-        // Free users have no paid subscription row; the backend counts them from the user table
-        userCount: (stats.value as any).freeUserCount ?? 0,
-        monthlyRevenue: 0
-      },
-      {
-        id: 'Pro',
-        name: 'Pro',
-        price: 9.99,
-        features: [
-          t('admin.feature_unlimited_accounts'),
-          t('admin.feature_advanced_analytics'),
-          t('admin.feature_priority_support'),
-          t('admin.feature_custom_categories')
-        ],
-        userCount: breakdownFor('Pro').userCount,
-        monthlyRevenue: breakdownFor('Pro').monthlyRevenue
-      },
-      {
-        id: 'Family',
-        name: t('admin.family'),
-        price: 19.99,
-        features: [
-          t('admin.feature_multiple_households'),
-          t('admin.feature_team_collaboration'),
-          t('admin.feature_api_access'),
-          t('admin.feature_24_7_support')
-        ],
-        userCount: breakdownFor('Family').userCount,
-        monthlyRevenue: breakdownFor('Family').monthlyRevenue
-      }
+      // Free users have no paid subscription row; the backend counts them from the user table
+      { id: 'Free', name: t('admin.free'), price: 0, userCount: (stats.value as any).freeUserCount ?? 0, monthlyRevenue: 0 },
+      { id: 'Pro', name: 'Pro', price: breakdownFor('Pro').monthlyPrice, userCount: breakdownFor('Pro').userCount, monthlyRevenue: breakdownFor('Pro').monthlyRevenue },
+      { id: 'Family', name: t('admin.family'), price: breakdownFor('Family').monthlyPrice, userCount: breakdownFor('Family').userCount, monthlyRevenue: breakdownFor('Family').monthlyRevenue }
     ]
-
-    // Get active subscriptions
-    const subsResponse = await fetch(apiUrl('/admin/subscriptions'), {
-      headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-    })
-    if (subsResponse.ok) {
-      subscriptions.value = await subsResponse.json()
-    }
   } catch (error) {
     console.error('Error loading subscription data:', error)
   } finally {
@@ -377,115 +275,98 @@ onMounted(async () => {
 })
 
 const filteredSubscriptions = computed(() => {
-  return subscriptions.value.filter(sub => {
-    const matchesSearch = sub.displayName.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-                         sub.email.toLowerCase().includes(searchQuery.value.toLowerCase())
-    const matchesTier = !filterTier.value || sub.tier === filterTier.value
-    return matchesSearch && matchesTier
-  })
+  const query = searchQuery.value.toLowerCase()
+  return subscriptions.value.filter(sub =>
+    ((sub.displayName ?? '').toLowerCase().includes(query) || sub.email.toLowerCase().includes(query))
+    && (!filterTier.value || sub.tier === filterTier.value))
 })
 
-const formatCurrency = (value: number) => {
-  return new Intl.NumberFormat('fr-CA', {
-    style: 'currency',
-    currency: 'CAD'
-  }).format(value)
+const paidCount = computed(() => subscriptions.value.filter(sub => sub.isPaid).length)
+
+// Users who can get access here: a paying user is managed by Stripe
+const grantableUsers = computed(() => {
+  const paid = new Set(subscriptions.value.filter(sub => sub.isPaid).map(sub => sub.userId))
+  return users.value.filter(user => !paid.has(user.id))
+})
+
+const sourceLabel = (sub: SubscriptionRow) => {
+  if (sub.isPaid) {
+    const interval = sub.billingInterval === 'year' ? t('adminSubs.yearly') : t('adminSubs.monthly')
+    return sub.cancelAtPeriodEnd ? `${t('adminSubs.paid')} · ${t('adminSubs.endsAtPeriodEnd')}` : `${t('adminSubs.paid')} · ${interval}`
+  }
+  if (sub.isManualAccess) {
+    return sub.manualAccessUntil ? t('admin.grantedUntil', { date: formatDate(sub.manualAccessUntil) }) : t('admin.grantedNoEnd')
+  }
+  return t('admin.free')
 }
 
-const formatDate = (dateString: string) => {
-  return new Intl.DateTimeFormat('fr-CA', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  }).format(new Date(dateString))
-}
+const sourceClass = (sub: SubscriptionRow) => (sub.isPaid ? 'active' : sub.isManualAccess ? 'manual' : 'free')
+
+const formatCurrency = (value: number) =>
+  new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD' }).format(value ?? 0)
+
+const formatDate = (dateString: string) =>
+  new Intl.DateTimeFormat('fr-CA', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(dateString))
 
 const getAvatarColor = (userId: string): string => {
   const colors = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6']
   return colors[userId.charCodeAt(userId.length - 1) % colors.length]
 }
 
-// Tier prices and features are edited on the tier configurations page
-const editTier = (_tier: any) => {
+// Tier prices and limits are edited on the tier configurations page
+const editTier = () => {
   router.push('/admin/tier-configurations')
 }
 
-const viewSubscription = (sub: any) => {
-  console.log('View subscription:', sub)
+const openGrant = (sub: SubscriptionRow | null) => {
+  grantError.value = ''
+  grant.value = {
+    sub,
+    userId: sub?.userId ?? '',
+    tier: sub?.tier ?? 'Pro',
+    endDate: sub?.manualAccessUntil ? String(sub.manualAccessUntil).slice(0, 10) : ''
+  }
 }
 
-const editSubscription = (sub: any) => {
-  editingSub.value = sub
-  editTierValue.value = sub.tier
-}
-
-const saveSubscriptionEdit = async () => {
-  const sub = editingSub.value
-  if (!sub) return
-
+// The end of the day is used so the chosen date is included
+const saveGrant = async () => {
+  const form = grant.value
+  if (!form?.userId) return
+  saving.value = true
+  grantError.value = ''
+  const manualAccessUntil = form.tier !== 'Free' && form.endDate ? `${form.endDate}T23:59:59Z` : null
   try {
-    const response = await fetch(apiUrl(`/admin/subscriptions/${sub.userId}/tier`), {
+    const response = await fetch(apiUrl(`/admin/users/${form.userId}/access`), {
       method: 'PUT',
-      headers: {
-        'Authorization': `Bearer ${localStorage.getItem('token')}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ tier: editTierValue.value })
+      headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tier: form.tier, manualAccessUntil })
     })
-
-    if (response.ok) {
-      sub.tier = editTierValue.value
-      editingSub.value = null
-    } else {
-      alert(await response.text() || 'Failed to update subscription')
+    if (!response.ok) {
+      const body = await response.json().catch(() => null)
+      grantError.value = body?.message || t('admin.saveError')
+      return
     }
-  } catch (error) {
-    console.error('Error updating subscription:', error)
-    alert('Error updating subscription')
-  }
-}
 
-const cancelSubscription = (sub: any) => {
-  if (confirm(`${t('admin.confirm_cancel')} ${sub.displayName}?`)) {
-    subscriptions.value = subscriptions.value.filter(s => s.id !== sub.id)
-  }
-}
-
-const createSubscription = async () => {
-  if (!newSubscription.value.userEmail || !newSubscription.value.tier) {
-    alert('Please fill in all required fields')
-    return
-  }
-
-  try {
-    const token = localStorage.getItem('token')
-    const response = await fetch(apiUrl('/admin/subscriptions/create'), {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(newSubscription.value)
-    })
-
-    if (response.ok) {
-      const createdSub = await response.json()
-      subscriptions.value.push(createdSub)
-      showCreateModal.value = false
-      newSubscription.value = {
-        userEmail: '',
-        tier: '',
-        startDate: new Date().toISOString().split('T')[0],
-        renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        status: 'Active'
-      }
-      console.log('Subscription created successfully')
+    const updated = await response.json()
+    const existing = subscriptions.value.find(sub => sub.userId === form.userId)
+    if (existing) {
+      existing.tier = form.tier
+      existing.isManualAccess = form.tier !== 'Free'
+      existing.manualAccessUntil = manualAccessUntil
     } else {
-      alert('Failed to create subscription')
+      const user = users.value.find(u => u.id === form.userId)
+      subscriptions.value.unshift({
+        id: updated.id, userId: form.userId, email: user?.email ?? '', displayName: user?.displayName ?? '',
+        tier: form.tier, status: 'Active', startDate: updated.startDate, renewalDate: updated.renewalDate,
+        isPaid: false, isManualAccess: form.tier !== 'Free', manualAccessUntil, billingInterval: null, cancelAtPeriodEnd: false
+      })
     }
+    grant.value = null
   } catch (error) {
-    console.error('Error creating subscription:', error)
-    alert('Error creating subscription')
+    console.error('Error granting access:', error)
+    grantError.value = t('admin.saveError')
+  } finally {
+    saving.value = false
   }
 }
 </script>
@@ -1046,5 +927,34 @@ const createSubscription = async () => {
   margin-bottom: 1.5rem;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* Where a subscription comes from: Stripe, an admin grant, or the free plan */
+.status-badge.manual {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.free {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.btn-small:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hint {
+  display: block;
+  margin-top: 0.35rem;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.modal-error {
+  margin-top: 0.75rem;
+  color: #b91c1c;
+  font-size: 0.9rem;
 }
 </style>
