@@ -7,6 +7,8 @@ export interface UserProfile {
   lastName: string
   timeZoneId: string
   notificationsEnabled: boolean
+  // Version of the policy and terms the user accepted; null when no consent is recorded
+  privacyConsentVersion: string | null
 }
 
 export const userSettingsApi = {

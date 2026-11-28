@@ -1905,5 +1905,11 @@
     "taxes": "Taxes calculées selon ta province",
     "cancelAnytime": "Annulable en tout temps",
     "loading": "Chargement du formulaire de paiement…"
+  },
+  "consentDialog": {
+    "title": "Avant de continuer",
+    "intro": "Pour utiliser Karo, tu dois accepter la politique de confidentialité et les conditions d’utilisation. Elles expliquent quelles données Karo garde, pourquoi, et tes droits.",
+    "accept": "Accepter et continuer",
+    "error": "Ton acceptation n’a pas pu être enregistrée. Réessaie dans un instant."
   }
 }

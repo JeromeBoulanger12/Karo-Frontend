@@ -1821,5 +1821,11 @@
     "taxes": "Taxes calculated for your province",
     "cancelAnytime": "Cancel anytime",
     "loading": "Loading the payment form…"
+  },
+  "consentDialog": {
+    "title": "Before you continue",
+    "intro": "To use Karo, you need to accept the privacy policy and the terms of use. They explain what data Karo keeps, why, and your rights.",
+    "accept": "Accept and continue",
+    "error": "Your acceptance could not be saved. Try again in a moment."
   }
 }
