@@ -1845,5 +1845,20 @@
     "intro": "To use Karo, you need to accept the privacy policy and the terms of use. They explain what data Karo keeps, why, and your rights.",
     "accept": "Accept and continue",
     "error": "Your acceptance could not be saved. Try again in a moment."
+  },
+  "adminSubs": {
+    "editTier": "Edit the plan",
+    "grantAccess": "Grant access",
+    "chooseUser": "Choose a user",
+    "source": "Source",
+    "paid": "Paid",
+    "monthly": "monthly",
+    "yearly": "yearly",
+    "endsAtPeriodEnd": "ends at the end of the period",
+    "managedByStripe": "Paid subscription: it is managed in Stripe, not here.",
+    "paidOnly": "Paid subscriptions only",
+    "paidSubscriptions": "Paid subscriptions",
+    "cancellations": "{count} cancellation(s)",
+    "saving": "Saving…"
   }
 }
