@@ -74,12 +74,6 @@ const setLang = (lang: 'fr' | 'en') => {
       </aside>
 
       <article class="content">
-        <!-- Shown until a lawyer or privacy expert has reviewed the text -->
-        <div class="draft" role="note">
-          <i class="mdi mdi-alert-outline"></i>
-          <span>{{ t('legalPage.draft') }}</span>
-        </div>
-
         <section
           v-for="(section, index) in content.sections"
           :id="sectionId(index)"
@@ -302,23 +296,6 @@ const setLang = (lang: 'fr' | 'en') => {
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
   line-height: 1.7;
-}
-
-.draft {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  margin-bottom: 1.5rem;
-  padding: 0.85rem 1rem;
-  border-radius: 12px;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  color: #92400e;
-  font-size: 0.9rem;
-}
-
-.draft .mdi {
-  font-size: 1.15rem;
 }
 
 .legal-section {

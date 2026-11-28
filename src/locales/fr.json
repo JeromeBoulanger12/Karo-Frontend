@@ -1602,7 +1602,6 @@
     }
   },
   "legalPage": {
-    "draft": "Ébauche : ce texte est en attente de révision juridique.",
     "version": "Version {version}",
     "eyebrow": "Légal",
     "toc": "Sommaire",

@@ -1,5 +1,5 @@
-// DRAFT (ébauche): written from the product's data inventory, to be reviewed by a lawyer or privacy expert before launch.
-// Bracketed values are placeholders to fill in.
+// Written from the product's data inventory. Not yet reviewed by a lawyer: the review is deferred until there are
+// paying customers. Bump LEGAL_VERSION (version.ts) with every change to the text.
 
 export interface LegalSection {
   heading: string
@@ -78,8 +78,8 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
             'Compte actif : vos renseignements sont conservés tant que vous utilisez Karo.',
             'Abonnement payant terminé : si vous continuez d\'utiliser Karo avec le forfait gratuit, votre compte est conservé et suit la règle du compte gratuit ci-dessous. Si vous ne revenez pas, vos données sont conservées 90 jours après la fin de l\'abonnement pour vous permettre de les exporter ou de vous réabonner, puis elles sont supprimées.',
             'Compte gratuit inactif : après 24 mois sans connexion, nous vous avisons par courriel; sans réaction de votre part dans les 30 jours, le compte est supprimé.',
-            "Factures et reçus d'abonnement : conservés pendant la durée exigée par les lois fiscales [six ans, à confirmer], même après la suppression du compte. Ils ne contiennent que les renseignements de facturation.",
-            'Compte supprimé par vous : vos données sont effacées immédiatement. Les sauvegardes sont purgées dans un délai de [à définir].'
+            "Factures et reçus d'abonnement : émis et conservés par Stripe, marchand de référence, selon ses propres obligations fiscales. Karo n'en garde pas de copie.",
+            'Compte supprimé par vous : vos données sont effacées immédiatement. Les copies de sauvegarde de notre hébergeur sont effacées automatiquement par rotation, au plus tard 30 jours après.'
           ]
         },
         {
@@ -184,8 +184,8 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
             'Active account: we keep your information as long as you use Karo.',
             'Paid subscription ended: if you keep using Karo on the free plan, your account is kept and follows the free account rule below. If you do not come back, we keep your data for 90 days after the subscription ends so you can export it or subscribe again, then it is deleted.',
             'Inactive free account: after 24 months without signing in, we notify you by email; if you do not respond within 30 days, the account is deleted.',
-            'Invoices and subscription receipts: kept for the period required by tax law [six years, to confirm], even after the account is deleted. They contain billing information only.',
-            'Account you delete: your data is erased immediately. Backups are purged within [period to define].'
+            'Invoices and subscription receipts: issued and kept by Stripe, as merchant of record, under its own tax obligations. Karo keeps no copy.',
+            'Account you delete: your data is erased immediately. Our host\'s backup copies are erased automatically on rotation, within 30 days at most.'
           ]
         },
         {
