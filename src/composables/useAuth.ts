@@ -3,6 +3,7 @@ import { useRouter } from 'vue-router'
 import client from '../api/client'
 import { supabase } from '../api/supabase'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
+import { takeReturnPath } from './returnPath'
 import { applyPendingProfile, hasPendingProfile, toSignupMetadata, type PendingPlan, type PendingProfile } from './pendingProfile'
 
 interface User {
@@ -80,7 +81,7 @@ export const useAuth = () => {
 
       // A user who confirmed their email elsewhere finishes the sign-up here
       const plan = await completeSignIn(data.user, data.session.access_token)
-      await router.push(plan ? paymentRoute(plan) : '/dashboard')
+      await router.push(plan ? paymentRoute(plan) : takeReturnPath() ?? '/dashboard')
     } catch (err) {
       error.value = err instanceof Error ? err.message : 'Login failed'
       console.error('Login error:', err)
@@ -118,7 +119,7 @@ export const useAuth = () => {
     try {
       const result = await createAccount(email, password, profile)
       if (result.status === 'signed_in') {
-        await router.push('/dashboard')
+        await router.push(takeReturnPath() ?? '/dashboard')
       }
       return result.status
     } catch (err) {

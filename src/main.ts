@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { createVuetify } from 'vuetify'
 import { createI18n } from 'vue-i18n'
+import { rememberReturnPath, takeReturnPath } from './composables/returnPath'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import 'vuetify/styles'
@@ -136,7 +137,8 @@ router.beforeEach(async (to, from) => {
   // Landing page is accessible to everyone
   if (to.path === '/') {
     if (isAuthenticated.value) {
-      return '/dashboard' // Redirect authenticated users to dashboard
+      // Back from the confirmation link: the page asked for before signing up, else the dashboard
+      return takeReturnPath() ?? '/dashboard'
     }
     return true // Allow unauthenticated users to see landing
   }
@@ -153,11 +155,13 @@ router.beforeEach(async (to, from) => {
 
   if (isPublicRoute) {
     if (isAuthenticated.value) {
-      return '/dashboard'
+      return takeReturnPath() ?? '/dashboard'
     }
     return true
   } else {
     if (!isAuthenticated.value) {
+      // Opened after signing in, e.g. the invitations page from an invitation email
+      rememberReturnPath(to.fullPath)
       return '/login'
     }
     return true
