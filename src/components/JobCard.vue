@@ -390,7 +390,8 @@ const formatDate = (dateString: string | undefined) => {
 .job-last-amount {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.25rem;
+  margin-left: auto;
   text-align: right;
 }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useSlots } from 'vue'
 import { RouterLink } from 'vue-router'
 
 // The one button of the app: the same shape, sizes and states everywhere, in the landing's language
@@ -20,13 +20,17 @@ const props = withDefaults(defineProps<{
 })
 
 const tag = computed(() => (props.to ? RouterLink : 'button'))
+
+// An icon with no text renders as a round button (give it an aria-label)
+const slots = useSlots()
+const iconOnly = computed(() => !!props.icon && !slots.default)
 </script>
 
 <template>
   <component
     :is="tag"
     class="k-button"
-    :class="[`is-${variant}`, `is-${size}`, { 'is-block': block }]"
+    :class="[`is-${variant}`, `is-${size}`, { 'is-block': block, 'is-icon': iconOnly }]"
     :to="to"
     :type="to ? undefined : type"
     :disabled="to ? undefined : disabled"
@@ -154,5 +158,22 @@ const tag = computed(() => (props.to ? RouterLink : 'button'))
 .is-block {
   display: flex;
   width: 100%;
+}
+
+.is-icon {
+  padding: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.is-icon.is-sm {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.is-icon i {
+  font-size: 1.25rem;
 }
 </style>

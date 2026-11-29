@@ -849,17 +849,15 @@ onMounted(() => {
             <i class="mdi mdi-calendar-multiple"></i>
             {{ t('dashboardPage.sections.paycheck') }}
           </h2>
-          <KButton variant="secondary" size="sm" icon="mdi-plus-circle" @click="openDepositPaycheckModal">
-            {{ t('dashboardPage.actions.depositPaycheck') }}
-          </KButton>
+          <KButton variant="secondary" size="sm" icon="mdi-plus-circle" :title="t('dashboardPage.actions.depositPaycheck')" :aria-label="t('dashboardPage.actions.depositPaycheck')" @click="openDepositPaycheckModal" />
         </div>
 
         <div v-if="jobs.length === 0" class="jobs-grid">
-          <div class="add-job-card" @click="openAddJobModal('')">
+          <button type="button" class="add-job-card" @click="openAddJobModal('')">
             <i class="mdi mdi-plus"></i>
-            <p>{{ t('dashboardPage.jobs.addSource') }}</p>
-            <KButton size="sm">{{ t('dashboardPage.jobs.add') }}</KButton>
-          </div>
+            <strong>{{ t('dashboardPage.jobs.add') }}</strong>
+            <span>{{ t('dashboardPage.jobs.addSource') }}</span>
+          </button>
         </div>
 
         <div v-else class="jobs-grid">
@@ -873,11 +871,11 @@ onMounted(() => {
             @set-main-job="handleSetMainJob($event)"
             @edit-rule="openRuleModal"
           />
-          <div class="add-job-card" @click="openAddJobModal('')">
+          <button type="button" class="add-job-card" @click="openAddJobModal('')">
             <i class="mdi mdi-plus"></i>
-            <p>{{ t('dashboardPage.jobs.addSource') }}</p>
-            <KButton size="sm">{{ t('dashboardPage.jobs.add') }}</KButton>
-          </div>
+            <strong>{{ t('dashboardPage.jobs.add') }}</strong>
+            <span>{{ t('dashboardPage.jobs.addSource') }}</span>
+          </button>
         </div>
       </section>
       </div>
@@ -1170,6 +1168,10 @@ onMounted(() => {
   min-width: 0;
 }
 
+#section-paie .section-header {
+  flex-wrap: nowrap;
+}
+
 /* The paycheck column is narrow, so its job cards stack */
 .comptes-paie-row .jobs-grid {
   grid-template-columns: minmax(0, 1fr);
@@ -1195,23 +1197,39 @@ onMounted(() => {
   gap: 1.5rem;
 }
 
+/* A white card with a gradient border, the landing's trick: the whole card is the button */
 .add-job-card {
-  background: transparent;
-  border: 2px dashed var(--primary-border);
+  width: 100%;
+  border: 2px solid transparent;
   border-radius: var(--radius-xl);
-  padding: 2rem;
+  background: linear-gradient(#ffffff, #ffffff) padding-box, var(--gradient) border-box;
+  padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
   text-align: center;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  font: inherit;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
   cursor: pointer;
 }
 
 .add-job-card:hover {
-  border-color: var(--primary);
-  background: var(--primary-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xl);
+}
+
+.add-job-card strong {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.add-job-card span {
+  color: var(--text-muted);
+  font-size: 0.875rem;
 }
 
 .add-job-card i {
@@ -1224,12 +1242,8 @@ onMounted(() => {
   background: var(--gradient);
   color: #ffffff;
   font-size: 1.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.add-job-card p {
-  color: var(--text-muted);
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  box-shadow: var(--shadow-primary);
 }
 
 /* Empty State */
