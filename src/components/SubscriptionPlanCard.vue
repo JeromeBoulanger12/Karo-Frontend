@@ -400,6 +400,33 @@ const manage = async () => {
   cursor: not-allowed;
 }
 
+/* Outline buttons of the card (cancel / resume, Stripe page): same shape as the gradient one */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid var(--primary-border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .offer {
   background: var(--tint);
   border-radius: var(--radius-lg);
