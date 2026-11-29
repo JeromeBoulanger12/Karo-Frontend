@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, ref, watch } from 'vue'
+import KButton from './KButton.vue'
 import { useI18n } from 'vue-i18n'
 import { jobsApi } from '../api/jobs'
 import HelpTip from './HelpTip.vue'
@@ -230,18 +231,15 @@ const formatDate = (dateString: string | undefined) => {
 
     <div class="job-actions">
       <!-- With a fixed pay the paycheck arrives on its own: no manual deposit -->
-      <button v-if="!job.fixedAmount" class="btn btn-primary" @click="emit('deposit', job)">
-        <i class="mdi mdi-plus"></i>
+      <KButton v-if="!job.fixedAmount" size="sm" icon="mdi-plus" @click="emit('deposit', job)">
         {{ t('jobCard.deposit') }}
-      </button>
-      <button v-else class="btn btn-primary" @click="emit('adjust', job)">
-        <i class="mdi mdi-tune-variant"></i>
+      </KButton>
+      <KButton v-else size="sm" icon="mdi-tune-variant" @click="emit('adjust', job)">
         {{ t('jobCard.adjust') }}
-      </button>
-      <button class="btn btn-primary-sm" @click="emit('edit', job)">
-        <i class="mdi mdi-pencil"></i>
+      </KButton>
+      <KButton variant="secondary" size="sm" icon="mdi-pencil" @click="emit('edit', job)">
         {{ t('common.edit') }}
-      </button>
+      </KButton>
     </div>
   </div>
 </template>
@@ -251,7 +249,7 @@ const formatDate = (dateString: string | undefined) => {
 .job-card {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -509,30 +507,8 @@ const formatDate = (dateString: string | undefined) => {
   gap: 0.75rem;
 }
 
-.btn {
+.job-actions > * {
   flex: 1;
-  padding: 0.75rem 1rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.btn-primary-sm {
-  background: var(--primary);
-  color: white;
-}
-
-.btn-primary-sm:hover {
-  background: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
 }
 
 @media (max-width: 640px) {

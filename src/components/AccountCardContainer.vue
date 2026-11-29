@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, inject, watch, onBeforeUnmount } from 'vue'
+import KButton from './KButton.vue'
 import Sortable from 'sortablejs'
 import EnvelopeRow from './EnvelopeRow.vue'
 import AccountBalanceChart from './AccountBalanceChart.vue'
@@ -237,15 +238,15 @@ const toggleExpand = () => {
           </div>
         </div>
         <div class="balance-actions">
-          <button class="btn-adjust-balance" @click.stop="emit('edit-balance', account)">
+          <KButton variant="secondary" size="sm" @click.stop="emit('edit-balance', account)">
             {{ t('dashboard.account.adjustBalance') }}
-          </button>
-          <button v-if="canTransfer" class="btn-adjust-balance" @click.stop="emit('transfer-account', account)">
+          </KButton>
+          <KButton v-if="canTransfer" variant="secondary" size="sm" @click.stop="emit('transfer-account', account)">
             {{ t('dashboard.account.transfer') }}
-          </button>
-          <button v-if="canShowHistory" class="btn-adjust-balance" @click.stop="emit('view-history', account)">
+          </KButton>
+          <KButton v-if="canShowHistory" variant="secondary" size="sm" @click.stop="emit('view-history', account)">
             {{ t('dashboard.account.history') }}
-          </button>
+          </KButton>
         </div>
       </div>
       <button class="expand-toggle" :class="{ rotated: isExpanded }" @click.stop="toggleExpand">
@@ -287,10 +288,9 @@ const toggleExpand = () => {
       </div>
 
       <div class="account-actions">
-        <button class="btn btn-primary-sm" @click="emit('add-envelope', account.id)">
-          <i class="mdi mdi-plus"></i>
+        <KButton size="sm" icon="mdi-plus" @click="emit('add-envelope', account.id)">
           {{ t('dashboard.account.addEnvelope') }}
-        </button>
+        </KButton>
       </div>
     </div>
   </div>
@@ -301,7 +301,7 @@ const toggleExpand = () => {
 .account-container {
   background: white;
   border: 2px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   margin-bottom: 1.5rem;
   transition: all 0.3s ease;
@@ -539,24 +539,6 @@ const toggleExpand = () => {
   gap: 0.4rem;
 }
 
-.btn-adjust-balance {
-  padding: 0.5rem 1rem;
-  background: transparent;
-  border: 1px solid var(--primary);
-  color: var(--primary);
-  border-radius: 6px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-}
-
-.btn-adjust-balance:hover {
-  background: var(--primary);
-  color: white;
-}
-
 .expand-toggle {
   display: flex;
   align-items: center;
@@ -663,43 +645,6 @@ const toggleExpand = () => {
 .account-actions {
   display: flex;
   gap: 0.75rem;
-}
-
-.btn {
-  flex: 1;
-  padding: 0.75rem 1rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.btn-primary-sm {
-  background: var(--primary);
-  color: white;
-}
-
-.btn-primary-sm:hover {
-  background: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
-}
-
-.btn-secondary-sm {
-  background: white;
-  color: var(--primary);
-  border: 1px solid var(--border);
-}
-
-.btn-secondary-sm:hover {
-  background: var(--surface);
-  border-color: var(--primary);
 }
 
 @media (max-width: 1024px) {
