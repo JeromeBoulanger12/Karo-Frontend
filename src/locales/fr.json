@@ -966,6 +966,8 @@
     "editUser": "Modifier l'abonnement",
     "saveError": "Impossible d'enregistrer. Réessayez.",
     "accessEnd": "Fin de l'accès offert (optionnel)",
+    "revokeAccess": "Retirer l'accès (retour à Gratuit)",
+    "revokeAccessConfirm": "Remettre {email} au forfait Gratuit ? Un abonnement Stripe actif sera annulé.",
     "accessEndHint": "Vide = sans fin. Après cette date, le compte revient à Free.",
     "grantedUntil": "Offert jusqu'au {date}",
     "grantedNoEnd": "Offert, sans fin",

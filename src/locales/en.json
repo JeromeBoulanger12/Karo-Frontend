@@ -973,6 +973,8 @@
     "editUser": "Edit subscription",
     "saveError": "Could not save. Please try again.",
     "accessEnd": "Access end date (optional)",
+    "revokeAccess": "Revoke access (back to Free)",
+    "revokeAccessConfirm": "Return {email} to the Free plan? An active Stripe subscription will be cancelled.",
     "accessEndHint": "Empty = no end. After this date the account goes back to Free.",
     "grantedUntil": "Granted until {date}",
     "grantedNoEnd": "Granted, no end",

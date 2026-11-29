@@ -228,6 +228,16 @@
         </div>
 
         <div class="modal-footer">
+          <!-- Returns the user to Free whatever the state of the access: a granted one, or a paid one that
+               can no longer be managed (test-mode or deleted Stripe subscription) -->
+          <button
+            v-if="modalMode === 'edit' && selectedUser.subscriptionTier !== 'Free'"
+            class="btn-danger revoke-button"
+            :disabled="saving"
+            @click="revokeAccess(selectedUser)"
+          >
+            {{ t('admin.revokeAccess') }}
+          </button>
           <button class="btn-secondary" @click="closeUserModal">{{ t('common.cancel') }}</button>
           <button
             v-if="modalMode === 'edit'"
@@ -383,6 +393,33 @@ const editUser = (user: any) => openUserModal(user, 'edit')
 const openUserMenu = (user: any) => openUserModal(user, 'view')
 
 // Grants access chosen by the admin. The end of the day is used so the chosen date is included
+// Resets the user to Free, even when the paid row cannot be edited: the backend cancels at Stripe when it can
+const revokeAccess = async (user: any) => {
+  if (!confirm(t('admin.revokeAccessConfirm', { email: user.email }))) return
+  saving.value = true
+  modalError.value = ''
+  try {
+    const response = await fetch(apiUrl(`/admin/users/${user.id}/access`), {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+    })
+    if (!response.ok) {
+      const body = await response.json().catch(() => null)
+      modalError.value = body?.message || t('admin.saveError')
+      return
+    }
+    user.subscriptionTier = 'Free'
+    user.isManualAccess = false
+    user.manualAccessUntil = null
+    selectedUser.value = null
+  } catch (error) {
+    console.error('Error revoking access:', error)
+    modalError.value = t('admin.saveError')
+  } finally {
+    saving.value = false
+  }
+}
+
 const saveUserTier = async () => {
   const user = selectedUser.value
   if (!user) return
@@ -419,6 +456,11 @@ const saveUserTier = async () => {
 </script>
 
 <style scoped>
+/* The destructive action sits at the left of the footer, away from Save */
+.revoke-button {
+  margin-right: auto;
+}
+
 .admin-users-container {
   max-width: 1400px;
   margin: 0 auto;
