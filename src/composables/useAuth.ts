@@ -2,6 +2,7 @@ import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import client from '../api/client'
 import { supabase } from '../api/supabase'
+import { userSettingsApi } from '../api/userSettings'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
 import { clearReturnPath, takeReturnPath } from './returnPath'
 import { applyPendingProfile, hasPendingProfile, toSignupMetadata, type PendingPlan, type PendingProfile } from './pendingProfile'
@@ -16,6 +17,10 @@ const householdId = ref<string | null>(null)
 const loading = ref(false)
 const error = ref<string | null>(null)
 const authChecked = ref(false)
+
+// Whether the signed-in user is one of Karo's administrators (null until the profile was read).
+// This is the platform role from the backend, never a household role: a household owner is not an admin.
+const platformAdmin = ref<boolean | null>(null)
 
 // A paid plan chosen at sign-up, to open once the confirmed user is signed in (read by the router guard)
 const pendingPlan = ref<PendingPlan | null>(null)
@@ -132,9 +137,22 @@ export const useAuth = () => {
   }
 
   // What a signed-in session leaves in the browser: on a shared computer the next person must not inherit it
+  // Reads the profile once per session to know whether the user may open the administration
+  const ensurePlatformAdmin = async (): Promise<boolean> => {
+    if (platformAdmin.value !== null) return platformAdmin.value
+    try {
+      const { data } = await userSettingsApi.getProfile()
+      platformAdmin.value = data?.isPlatformAdmin === true
+    } catch {
+      platformAdmin.value = false
+    }
+    return platformAdmin.value
+  }
+
   const forgetLocalUser = () => {
     user.value = null
     householdId.value = null
+    platformAdmin.value = null
     localStorage.removeItem('token')
     localStorage.removeItem('householdId')
     clearReturnPath()
@@ -280,6 +298,8 @@ export const useAuth = () => {
     changePassword,
     checkAuth,
     pendingPlan,
+    platformAdmin,
+    ensurePlatformAdmin,
     createAccount
   }
 }

@@ -14,7 +14,7 @@ import { supabase } from './api/supabase'
 const router = useRouter()
 const route = useRoute()
 const { locale, t } = useI18n()
-const { user, logout, checkAuth } = useAuth()
+const { user, logout, checkAuth, platformAdmin } = useAuth()
 const drawer = ref(true)
 const userMenuOpen = ref(false)
 const userRole = ref(null)
@@ -35,6 +35,7 @@ const loadUserPreferences = async () => {
   try {
     const response = await userSettingsApi.getProfile()
     userPreferences.value = { notificationsEnabled: !!response.data?.notificationsEnabled }
+    platformAdmin.value = response.data?.isPlatformAdmin === true
     // Only an explicit null counts: an older API without the field must not ask everyone again
     needsConsent.value = response.data?.privacyConsentVersion === null
   } catch (err) {
@@ -42,7 +43,8 @@ const loadUserPreferences = async () => {
   }
 }
 
-const isAdmin = computed(() => userRole.value === 'Owner' || userRole.value === 'Admin')
+// Karo's administrators only: a household owner or admin is not one
+const isAdmin = computed(() => platformAdmin.value === true)
 
 // The landing and legal pages (guests) have their own navbar, so the app bar is hidden there to avoid two stacked bars
 const showAppBar = computed(() => !!user.value || !['/', '/confidentialite', '/conditions'].includes(route.path))

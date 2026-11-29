@@ -122,7 +122,7 @@ const authInstance = useAuth()
 
 // Router guard to protect routes and check authentication
 router.beforeEach(async (to, from) => {
-  const { checkAuth, isAuthenticated, authChecked, pendingPlan } = authInstance
+  const { checkAuth, isAuthenticated, authChecked, pendingPlan, ensurePlatformAdmin } = authInstance
 
   // Check auth on first navigation only
   if (!authChecked.value) {
@@ -165,6 +165,10 @@ router.beforeEach(async (to, from) => {
       // Opened after signing in, e.g. the invitations page from an invitation email
       rememberReturnPath(to.fullPath)
       return '/login'
+    }
+    // The administration is for Karo's administrators only (the backend refuses everyone else too)
+    if (to.path.startsWith('/admin') && !(await ensurePlatformAdmin())) {
+      return '/dashboard'
     }
     return true
   }
