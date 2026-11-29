@@ -320,3 +320,11 @@
     font-size: 1.4rem;
   }
 }
+
+/* Admin pages sit inside the admin layout, which already clears the fixed app bar: a page's own
+   top offset (the 5 rem every page keeps for the bar) would push it down twice, and a page without it
+   would slide under the bar. The layout decides, not the page. */
+.admin-content > * {
+  padding-top: 0 !important;
+  min-height: 0 !important;
+}
