@@ -9,6 +9,8 @@ export interface UserProfile {
   notificationsEnabled: boolean
   // Version of the policy and terms the user accepted; null when no consent is recorded
   privacyConsentVersion: string | null
+  // True for Karo's administrators only (the platform role, not a household role)
+  isPlatformAdmin: boolean
 }
 
 export const userSettingsApi = {
