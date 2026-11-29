@@ -567,25 +567,32 @@ const notificationIcon = (item) => ({
   margin: 0 1.5rem;
 }
 
-/* Navigation pills: soft tint when active, like the landing's language switch */
+/* Navigation pills in blue; the current page sits on the gradient */
 .nav-btn {
   text-transform: none;
   font-weight: 600;
   letter-spacing: 0;
   padding: 0 0.9rem;
   border-radius: 999px;
-  color: var(--text-secondary);
-  transition: background var(--transition-fast), color var(--transition-fast);
+  color: var(--primary);
+  background-color: var(--primary-soft);
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .nav-btn:hover {
-  background-color: var(--tint);
-  color: var(--primary);
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
 }
 
 .nav-btn.v-btn--active {
-  background-color: var(--primary-soft);
-  color: var(--primary);
+  background: var(--gradient);
+  color: #ffffff;
+  box-shadow: var(--shadow-primary);
+}
+
+/* The administration link keeps its warning colour, but as a pill too */
+.nav-btn.text-error {
+  background-color: var(--danger-light);
 }
 
 .nav-btn :deep(.v-btn__overlay) {

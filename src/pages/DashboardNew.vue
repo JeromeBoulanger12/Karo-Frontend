@@ -810,7 +810,7 @@ onMounted(() => {
             <i class="mdi mdi-bank"></i>
             {{ t('dashboardPage.sections.accounts') }}
           </h2>
-          <KButton variant="secondary" size="sm" icon="mdi-plus" @click="openAddAccountModal">
+          <KButton size="sm" icon="mdi-plus" @click="openAddAccountModal">
             {{ t('dashboardPage.actions.addAccount') }}
           </KButton>
         </div>
@@ -849,7 +849,7 @@ onMounted(() => {
             <i class="mdi mdi-calendar-multiple"></i>
             {{ t('dashboardPage.sections.paycheck') }}
           </h2>
-          <KButton variant="secondary" size="sm" icon="mdi-plus-circle" :title="t('dashboardPage.actions.depositPaycheck')" :aria-label="t('dashboardPage.actions.depositPaycheck')" @click="openDepositPaycheckModal" />
+          <KButton size="sm" icon="mdi-plus-circle" :title="t('dashboardPage.actions.depositPaycheck')" :aria-label="t('dashboardPage.actions.depositPaycheck')" @click="openDepositPaycheckModal" />
         </div>
 
         <div v-if="jobs.length === 0" class="jobs-grid">
@@ -1134,10 +1134,10 @@ onMounted(() => {
 }
 
 .section-title {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: #1e3a8a;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -1145,15 +1145,16 @@ onMounted(() => {
 }
 
 .section-title i {
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 1.15rem;
+  border-radius: 12px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-primary);
 }
 
 /* Accounts take 3/4 of the width and paychecks 1/4; stacked on narrow screens */
