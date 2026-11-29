@@ -65,7 +65,9 @@ const tierTextColor = computed(() => {
 
 .page-header-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 1rem;
 }
 
