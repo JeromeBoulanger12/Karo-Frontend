@@ -467,111 +467,108 @@ const formatDelta = (delta: number | null) => {
 </template>
 
 <style scoped>
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modal {
-  background: var(--bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
-  width: 90%;
-  max-width: 720px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-lg);
-  border-bottom: 1px solid var(--border);
-}
-
-.modal-header h2 {
-  margin: 0;
-}
-
-.modal-close {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: var(--text-muted);
-}
-
-.modal-body {
-  padding: var(--space-lg);
-}
-
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  padding: var(--space-lg);
-  border-top: 1px solid var(--border);
+/* Overlay, card, header, footer, buttons and fields come from styles/modal.css */
+.modal-overlay > .modal {
+  max-width: 760px;
 }
 
 .surplus-section {
   margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--tint);
 }
 
 .surplus-section h3 {
   margin: 0;
   font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .trend-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
-.trend-period {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.875rem;
+.trend-header h3 {
+  flex: 1;
 }
 
+/* The key figures as chips: mint when the surplus is up, rose when down */
 .surplus-summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: 0 0 0.75rem;
-  font-size: 0.875rem;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
   font-weight: 600;
+}
+
+.summary-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-xs);
+}
+
+.summary-item.delta-up {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.summary-item.delta-down {
+  background: #ffe4e6;
+  color: #9f1239;
 }
 
 .history-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.875rem;
 }
 
 .history-table th,
 .history-table td {
-  padding: 0.5rem;
+  padding: 0.65rem 0.6rem;
   text-align: left;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .history-table th {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  font-weight: 600;
+}
+
+.history-table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.history-table tbody tr:hover td {
+  background: var(--tint);
+}
+
+.history-table td:first-child {
+  white-space: nowrap;
+  color: var(--text-secondary);
 }
 
 .num {
   text-align: right;
   white-space: nowrap;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .history-table .actions {
@@ -580,24 +577,44 @@ const formatDelta = (delta: number | null) => {
 }
 
 .row-action {
-  background: transparent;
-  border: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  background: #ffffff;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 0.25rem 0.4rem;
   font-size: 1rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.row-action + .row-action {
+  margin-left: 0.25rem;
 }
 
 .row-action:hover {
-  color: var(--text-primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
 }
 
 .row-action.danger:hover {
-  color: var(--danger);
+  background: #ffe4e6;
+  border-color: #fecdd3;
+  color: #9f1239;
+}
+
+/* Yes / No confirmation uses the same small buttons, with text */
+.row-action:not(:empty) {
+  width: auto;
+  padding: 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .edit-row td {
-  background: var(--surface);
+  background: var(--tint);
+  border-radius: 12px;
 }
 
 .edit-fields {
@@ -609,11 +626,6 @@ const formatDelta = (delta: number | null) => {
 .edit-fields input {
   flex: 1;
   min-width: 120px;
-  padding: 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  color: var(--text-primary);
 }
 
 .edit-actions {
@@ -633,26 +645,26 @@ const formatDelta = (delta: number | null) => {
   color: var(--text-muted);
 }
 
-.delta-up {
-  color: var(--success);
+td.delta-up {
+  color: #047857;
 }
 
-.delta-down {
-  color: var(--danger);
+td.delta-down {
+  color: #be123c;
 }
 
-.is-peak {
-  background: var(--surface);
+.is-peak td {
+  background: #fffbeb;
 }
 
 .peak-badge {
   margin-left: 0.5rem;
-  padding: 0.125rem 0.375rem;
-  border-radius: 4px;
-  background: var(--warning);
-  color: white;
-  font-size: 0.75rem;
-  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.7rem;
+  font-weight: 700;
 }
 
 .hint {
@@ -661,18 +673,8 @@ const formatDelta = (delta: number | null) => {
 }
 
 .error-text {
-  margin: 0;
+  margin: 0 0 0.75rem;
   color: var(--danger);
   font-size: 0.875rem;
-}
-
-.btn-secondary {
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  background: white;
-  color: var(--primary);
-  border: 1px solid var(--border);
 }
 </style>
