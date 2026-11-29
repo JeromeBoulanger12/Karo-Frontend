@@ -2,7 +2,7 @@
 // "name" must match the project name in the Cloudflare dashboard.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "karobudget",
+  "name": "karo-frontend",
   "compatibility_date": "2026-11-29",
   "assets": {
     "directory": "./dist",
