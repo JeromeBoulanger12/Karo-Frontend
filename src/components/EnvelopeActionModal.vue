@@ -81,60 +81,11 @@ const choose = (type: 'add' | 'pay' | 'transfer' | 'withdraw') => {
 </template>
 
 <style scoped>
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modal {
-  background: white;
-  border-radius: 8px;
-  box-shadow: var(--shadow-xl);
-  width: 90%;
+/* Shell, header, footer, buttons and fields come from styles/modal.css */
+.modal-overlay > .modal {
   max-width: 480px;
 }
 
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.modal-header h2 {
-  font-size: 1.25rem;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.modal-close {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: 1.5rem;
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-}
-
-.modal-close:hover {
-  background: var(--surface);
-  color: var(--text-primary);
-}
-
-.modal-body {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
 
 .balance {
   margin: 0;

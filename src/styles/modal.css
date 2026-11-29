@@ -138,10 +138,48 @@
   background: var(--primary-soft);
 }
 
+.modal-overlay .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #be123c 0%, #f43f5e 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(244, 63, 94, 0.28);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.modal-overlay .btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.modal-overlay .btn-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Fields: the same rounded look in every modal */
+.modal-overlay .modal-body .form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.modal-overlay .modal-body textarea,
 .modal-overlay .modal-body select,
 .modal-overlay .modal-body input[type='text'],
+.modal-overlay .modal-body input[type='email'],
+.modal-overlay .modal-body input[type='password'],
 .modal-overlay .modal-body input[type='number'],
 .modal-overlay .modal-body input[type='date'] {
+  width: 100%;
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -152,11 +190,26 @@
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.modal-overlay .modal-body textarea:focus,
 .modal-overlay .modal-body select:focus,
 .modal-overlay .modal-body input:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.modal-overlay .modal-body input:disabled,
+.modal-overlay .modal-body select:disabled {
+  background: var(--tint);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.modal-overlay .modal-body input[type='checkbox'],
+.modal-overlay .modal-body input[type='radio'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
 }
 
 @media (max-width: 640px) {
