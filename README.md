@@ -3,7 +3,7 @@
 Vue.js 3 + TypeScript budget management application frontend.
 
 ## Live Demo
-🌐 https://jeromeboulanger12.github.io/Karo-Frontend/
+🌐 https://karobudget.ca
 
 ## Development
 
@@ -29,4 +29,4 @@ npm run build
 The backend API is located in the main [Karo](https://github.com/JeromeBoulanger12/Karo) repository (private).
 
 ## Deployment
-Automatically deployed to GitHub Pages on push to master via GitHub Actions.
+Deployed to Cloudflare Workers (static assets, see `wrangler.jsonc`) by Cloudflare on every push to master. Security headers are in `public/_headers`.
