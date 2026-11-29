@@ -284,44 +284,41 @@ const shift = (delta: number) => {
   font-weight: 800;
 }
 
-/* Each item in the box: coral for a bill, mint for a pay, readable on the dark gradient */
+/* Each item in the box: a solid light chip, rose for a bill and mint for a pay, so it pops on the dark gradient
+   like the envelope cards on the landing's hero */
 .cal-event {
   display: flex;
   flex-direction: column;
-  padding: 2px 5px;
-  border-radius: 6px;
-  border-left: 3px solid;
-  font-size: 0.6875rem;
+  padding: 3px 6px;
+  border-radius: 7px;
+  border-left: 4px solid;
+  font-size: 0.72rem;
   line-height: 1.25;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
 }
 
 .cal-event.bill {
-  background: rgba(254, 202, 202, 0.22);
-  border-left-color: #fca5a5;
+  background: #ffe4e6;
+  border-left-color: #f43f5e;
+  color: #9f1239;
 }
 
 .cal-event.pay {
-  background: rgba(167, 243, 208, 0.22);
-  border-left-color: #6ee7b7;
+  background: #d1fae5;
+  border-left-color: #10b981;
+  color: #065f46;
 }
 
 .cal-event-label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #ffffff;
+  font-weight: 600;
 }
 
 .cal-event-amount {
   white-space: nowrap;
-}
-
-.cal-event.bill .cal-event-amount {
-  color: #fecaca;
-}
-
-.cal-event.pay .cal-event-amount {
-  color: #a7f3d0;
+  font-weight: 800;
 }
 
 /* Phones: boxes are too narrow for the name, the amount stays (the full text is in the title) */
@@ -355,11 +352,13 @@ const shift = (delta: number) => {
 }
 
 .dot.bill {
-  background: #fca5a5;
+  background: #ffe4e6;
+  box-shadow: 0 0 0 2px #f43f5e;
 }
 
 .dot.pay {
-  background: #6ee7b7;
+  background: #d1fae5;
+  box-shadow: 0 0 0 2px #10b981;
 }
 
 .cal-legend {
