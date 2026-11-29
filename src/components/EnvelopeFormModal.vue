@@ -609,72 +609,11 @@ const withdrawalFrequencies = [
 </template>
 
 <style scoped>
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  animation: fadeIn var(--transition-fast);
-}
-
-.modal {
-  background: var(--bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
-  width: 90%;
+/* Shell, header, footer, buttons and fields come from styles/modal.css */
+.modal-overlay > .modal {
   max-width: 600px;
-  max-height: 90vh;
-  overflow-y: auto;
-  animation: slideUp var(--transition-base);
 }
 
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-lg);
-  border-bottom: 1px solid var(--border);
-}
-
-.modal-header h2 {
-  font-size: var(--font-size-2xl);
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.modal-close {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: var(--font-size-2xl);
-  padding: 0;
-  transition: all var(--transition-fast);
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-close:hover {
-  color: var(--text-primary);
-  background: var(--surface);
-  border-radius: var(--radius-md);
-}
-
-.modal-body {
-  padding: var(--space-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
 
 .error-message {
   background: #fee;
@@ -728,33 +667,6 @@ const withdrawalFrequencies = [
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-}
-
-.form-group input[type="text"],
-.form-group input[type="number"],
-.form-group input[type="date"],
-.form-group select {
-  padding: var(--space-md);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-base);
-  transition: border-color var(--transition-fast);
-  font-family: inherit;
-  background: var(--surface);
-  color: var(--text-primary);
-}
-
-.form-group input[type="text"]:focus,
-.form-group input[type="number"]:focus,
-.form-group input[type="date"]:focus,
-.form-group select:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-.form-group input[type="checkbox"] {
-  cursor: pointer;
 }
 
 .section-divider {
@@ -841,68 +753,6 @@ const withdrawalFrequencies = [
   box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
 }
 
-.modal-footer {
-  display: flex;
-  gap: var(--space-md);
-  padding: var(--space-lg);
-  border-top: 1px solid var(--border);
-}
-
-.btn-danger {
-  flex: 0 0 auto;
-  margin-right: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs, 4px);
-  padding: var(--space-md) var(--space-lg);
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--danger, #dc2626);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-sm);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.btn-danger:hover {
-  background: rgba(220, 38, 38, 0.08);
-  border-color: var(--danger, #dc2626);
-}
-
-.btn-primary,
-.btn-secondary {
-  flex: 1;
-  padding: var(--space-md) var(--space-lg);
-  border: none;
-  border-radius: var(--radius-md);
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  font-size: var(--font-size-sm);
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: white;
-}
-
-.btn-primary:hover {
-  background: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-}
-
-.btn-secondary:hover {
-  background: var(--border);
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -924,23 +774,6 @@ const withdrawalFrequencies = [
 }
 
 @media (max-width: 640px) {
-  .modal {
-    width: 95%;
-    border-radius: var(--radius-md);
-  }
-
-  .modal-header {
-    padding: var(--space-md);
-  }
-
-  .modal-body {
-    padding: var(--space-md);
-  }
-
-  .modal-footer {
-    flex-direction: column;
-    padding: var(--space-md);
-  }
 
   .date-input-group {
     flex-direction: column;

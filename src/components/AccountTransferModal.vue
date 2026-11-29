@@ -168,56 +168,11 @@ const formatCurrency = (value: number) => {
 </template>
 
 <style scoped>
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modal {
-  background: var(--bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
-  width: 90%;
+/* Shell, header, footer, buttons and fields come from styles/modal.css */
+.modal-overlay > .modal {
   max-width: 500px;
-  max-height: 90vh;
-  overflow-y: auto;
 }
 
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-lg);
-  border-bottom: 1px solid var(--border);
-}
-
-.modal-header h2 {
-  font-size: var(--font-size-2xl);
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.modal-close {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: var(--font-size-2xl);
-  width: 40px;
-  height: 40px;
-}
-
-.modal-body {
-  padding: var(--space-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
 
 .error-message {
   background: #fee;
@@ -263,17 +218,6 @@ const formatCurrency = (value: number) => {
   font-size: var(--font-size-sm);
 }
 
-.form-group input,
-.form-group select {
-  padding: var(--space-md);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-base);
-  font-family: inherit;
-  background: var(--surface);
-  color: var(--text-primary);
-}
-
 .balance-preview {
   background: var(--surface);
   padding: var(--space-md);
@@ -305,53 +249,10 @@ const formatCurrency = (value: number) => {
   color: var(--text-muted);
 }
 
-.modal-footer {
-  display: flex;
-  gap: var(--space-md);
-  padding: var(--space-lg);
-  border-top: 1px solid var(--border);
-}
-
-.btn-primary,
-.btn-secondary {
-  flex: 1;
-  padding: var(--space-md) var(--space-lg);
-  border: none;
-  border-radius: var(--radius-md);
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-  font-size: var(--font-size-sm);
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: white;
-}
-
-.btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-}
-
 .error-text {
   margin: 0 var(--space-lg);
   color: var(--danger);
   font-size: 0.875rem;
 }
 
-@media (max-width: 640px) {
-  .modal {
-    width: 95%;
-  }
-
-  .modal-footer {
-    flex-direction: column;
-  }
-}
 </style>
