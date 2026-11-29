@@ -32,7 +32,8 @@ const eventsByDay = computed(() => {
 })
 
 const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD' }).format(value)
+  // Whole dollars: the boxes are small and the amounts are estimates anyway
+  new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(value)
 
 // Sunday-first weekday names, from a known Sunday (7 Jan 2024)
 const weekdays = Array.from({ length: 7 }, (_, i) =>
@@ -84,19 +85,22 @@ const shift = (delta: number) => {
 
 <template>
   <section class="planning-calendar">
-    <h3 class="cal-title">
-      <i class="mdi mdi-calendar-month"></i>
-      {{ t('dashboard.calendar.title') }}
-    </h3>
+    <div class="cal-glow"></div>
+    <div class="cal-head">
+      <h3 class="cal-title">
+        <i class="mdi mdi-calendar-month"></i>
+        {{ t('dashboard.calendar.title') }}
+      </h3>
 
-    <div class="cal-nav">
-      <button class="cal-arrow" :aria-label="t('dashboard.calendar.previous')" @click="shift(-1)">
-        <i class="mdi mdi-chevron-left"></i>
-      </button>
-      <span class="cal-range">{{ monthTitle }}</span>
-      <button class="cal-arrow" :aria-label="t('dashboard.calendar.next')" @click="shift(1)">
-        <i class="mdi mdi-chevron-right"></i>
-      </button>
+      <div class="cal-nav">
+        <button class="cal-arrow" :aria-label="t('dashboard.calendar.previous')" @click="shift(-1)">
+          <i class="mdi mdi-chevron-left"></i>
+        </button>
+        <span class="cal-range">{{ monthTitle }}</span>
+        <button class="cal-arrow" :aria-label="t('dashboard.calendar.next')" @click="shift(1)">
+          <i class="mdi mdi-chevron-right"></i>
+        </button>
+      </div>
     </div>
 
     <div class="cal-grid">
@@ -137,129 +141,175 @@ const shift = (delta: number) => {
 </template>
 
 <style scoped>
+/* The calendar wears the hero's dress: the deep gradient, white text and frosted-glass tiles */
 .planning-calendar {
-  background: white;
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-deep);
+  color: #ffffff;
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
-  padding: var(--space-lg);
+  box-shadow: var(--shadow-xl);
+  padding: 1.5rem 2rem 1.25rem;
   margin-bottom: 1.5rem;
+}
+
+.cal-glow {
+  position: absolute;
+  top: -50%;
+  left: -10%;
+  width: 50%;
+  height: 160%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), transparent);
+  pointer-events: none;
+}
+
+.cal-head {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
 }
 
 .cal-title {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin: 0;
-  padding: 0.25rem 0;
-  color: var(--text-primary);
-  font-size: 1rem;
-  font-weight: 700;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .cal-title i {
-  color: var(--primary);
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 1.1rem;
 }
 
 .cal-nav {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 1rem;
-  margin: 0.75rem 0;
+  gap: 0.75rem;
 }
 
 .cal-range {
-  font-weight: 600;
+  font-weight: 700;
   text-transform: capitalize;
-  min-width: 14rem;
+  min-width: 11rem;
   text-align: center;
 }
 
 .cal-arrow {
-  background: var(--bg);
-  border: 1px solid var(--primary-border);
+  width: 2.1rem;
+  height: 2.1rem;
   border-radius: 999px;
-  width: 2rem;
-  height: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 1.1rem;
   cursor: pointer;
-  color: var(--text-primary);
+  transition: background var(--transition-fast);
 }
 
 .cal-arrow:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .cal-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
   text-align: center;
 }
 
 .cal-weekday {
   font-size: 0.6875rem;
   font-weight: 600;
-  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
   text-transform: uppercase;
-  padding-bottom: 0.25rem;
+  padding-bottom: 0.35rem;
 }
 
 .cal-day {
   min-width: 0;
   min-height: 5rem;
-  border: 1px solid var(--border-light);
-  border-radius: 8px;
-  padding: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 0.3rem;
   font-size: 0.8125rem;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 2px;
   text-align: left;
+  transition: background var(--transition-fast);
+}
+
+.cal-day:hover {
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .cal-day-number {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .cal-day.is-today {
-  outline: 2px solid var(--primary);
-  outline-offset: -2px;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
 .cal-day.is-today .cal-day-number {
-  color: var(--primary);
-  font-weight: 700;
+  color: #1e3a8a;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 0 0.45rem;
+  align-self: flex-start;
+  font-weight: 800;
 }
 
-/* Each item in the box: red for a bill, green for a pay */
+/* Each item in the box: coral for a bill, mint for a pay, readable on the dark gradient */
 .cal-event {
   display: flex;
   flex-direction: column;
-  padding: 1px 4px;
-  border-radius: 4px;
+  padding: 2px 5px;
+  border-radius: 6px;
   border-left: 3px solid;
   font-size: 0.6875rem;
   line-height: 1.25;
 }
 
 .cal-event.bill {
-  background: rgba(239, 68, 68, 0.12);
-  border-left-color: var(--danger);
+  background: rgba(254, 202, 202, 0.22);
+  border-left-color: #fca5a5;
 }
 
 .cal-event.pay {
-  background: rgba(16, 185, 129, 0.12);
-  border-left-color: var(--success);
+  background: rgba(167, 243, 208, 0.22);
+  border-left-color: #6ee7b7;
 }
 
 .cal-event-label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .cal-event-amount {
@@ -267,17 +317,21 @@ const shift = (delta: number) => {
 }
 
 .cal-event.bill .cal-event-amount {
-  color: var(--danger);
+  color: #fecaca;
 }
 
 .cal-event.pay .cal-event-amount {
-  color: var(--success);
+  color: #a7f3d0;
 }
 
 /* Phones: boxes are too narrow for the name, the amount stays (the full text is in the title) */
 @media (max-width: 600px) {
+  .planning-calendar {
+    padding: 1.25rem 1rem 1rem;
+  }
+
   .cal-event {
-    padding: 1px 2px;
+    padding: 1px 3px;
     font-size: 0.5625rem;
     overflow: hidden;
   }
@@ -290,42 +344,46 @@ const shift = (delta: number) => {
 .cal-day.is-empty {
   background: transparent;
   border: none;
+  backdrop-filter: none;
 }
 
 .dot {
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
 }
 
 .dot.bill {
-  background: var(--danger);
+  background: #fca5a5;
 }
 
 .dot.pay {
-  background: var(--success);
+  background: #6ee7b7;
 }
 
 .cal-legend {
+  position: relative;
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   justify-content: center;
-  margin: 0.75rem 0 0.5rem;
+  margin: 0.9rem 0 0.25rem;
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .cal-legend span {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.4rem;
 }
 
 .cal-empty,
 .cal-note {
-  margin: 0.5rem 0 0;
+  position: relative;
+  margin: 0.4rem 0 0;
+  text-align: center;
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 </style>
