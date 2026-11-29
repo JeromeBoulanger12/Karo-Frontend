@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
-import PageHeader from '../components/PageHeader.vue'
+import DashboardHero from '../components/DashboardHero.vue'
 import KButton from '../components/KButton.vue'
 import AccountCardContainer from '../components/AccountCardContainer.vue'
 import JobCard from '../components/JobCard.vue'
@@ -125,6 +125,21 @@ const calendarJobs = computed(() =>
     interval: job.recurrencePattern?.interval ?? null
   }))
 )
+
+// Hero numbers: what is free across the accounts, and the first payday to come
+const heroAvailable = computed(() => {
+  if (accountSurpluses.value.length === 0) return null
+  const currency = accounts.value.find(acc => !isCreditAccount(acc.type))?.currency || 'CAD'
+  return { amount: accountSurpluses.value.reduce((sum, s) => sum + s.amount, 0), currency }
+})
+
+const heroNextPayday = computed(() => {
+  const next = jobs.value
+    .filter(job => job.nextPaydayDate)
+    .sort((a, b) => String(a.nextPaydayDate).localeCompare(String(b.nextPaydayDate)))[0]
+  if (!next) return null
+  return { date: next.nextPaydayDate as string, amount: next.fixedAmount ?? next.lastPaycheck?.amount ?? null, name: next.name as string }
+})
 
 const tierBadge = computed(() => {
   const tier = dashboardStats.value?.subscriptionTier || 'Free'
@@ -753,17 +768,13 @@ onMounted(() => {
     <!-- Main content -->
     <div v-else class="dashboard-content">
       <!-- Page Header -->
-      <PageHeader
-        :title="t('dashboard.title')"
-        :tierBadge="tierBadge"
-      >
-        <template #actions>
-          <KButton variant="secondary" to="/faq" icon="mdi-help-circle-outline">{{ t('faq.link') }}</KButton>
-          <KButton v-if="!hasAutomaticPaycheck" size="lg" icon="mdi-plus-circle" @click="openDepositPaycheckModal">
-            {{ t('dashboardPage.actions.depositPaycheck') }}
-          </KButton>
-        </template>
-      </PageHeader>
+      <DashboardHero
+        :available="heroAvailable"
+        :next-payday="heroNextPayday"
+        :tier="tierBadge.tier"
+        :show-deposit="!hasAutomaticPaycheck"
+        @deposit="openDepositPaycheckModal"
+      />
 
       <!-- First steps: guides a new user through the setup, checking itself from the dashboard data -->
       <GettingStarted
@@ -1013,7 +1024,7 @@ onMounted(() => {
 <style scoped>
 
 .dashboard-container {
-  background: var(--surface);
+  background: var(--tint);
   min-height: 100vh;
   padding: 2rem;
   padding-top: 5rem;
@@ -1091,7 +1102,7 @@ onMounted(() => {
   gap: 0.5rem;
   padding: 0.5rem 0;
   margin-bottom: 1rem;
-  background: var(--bg, #f8fafc);
+  background: var(--tint);
 }
 
 .section-jump button {
@@ -1099,19 +1110,20 @@ onMounted(() => {
   align-items: center;
   gap: 0.35rem;
   padding: 0.45rem 0.9rem;
-  border: 1px solid var(--border, #e2e8f0);
+  border: 1px solid transparent;
   border-radius: 999px;
   background: white;
-  color: #1e293b;
+  color: var(--text-primary);
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .section-jump button:hover {
-  border-color: #3b82f6;
-  color: #1d4ed8;
+  border-color: var(--primary-border);
+  color: var(--primary);
 }
 
 .section-header {
@@ -1124,8 +1136,9 @@ onMounted(() => {
 }
 
 .section-title {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -1134,8 +1147,15 @@ onMounted(() => {
 }
 
 .section-title i {
-  font-size: 1.75rem;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--primary-soft);
   color: var(--primary);
+  font-size: 1.15rem;
 }
 
 /* Accounts take 3/4 of the width and paychecks 1/4; stacked on narrow screens */
@@ -1176,28 +1196,35 @@ onMounted(() => {
 }
 
 .add-job-card {
-  background: white;
-  border: 2px dashed var(--border);
-  border-radius: var(--radius-lg);
+  background: transparent;
+  border: 2px dashed var(--primary-border);
+  border-radius: var(--radius-xl);
   padding: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  transition: all 0.3s ease;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
   cursor: pointer;
 }
 
 .add-job-card:hover {
   border-color: var(--primary);
-  background: var(--surface);
+  background: var(--primary-soft);
 }
 
 .add-job-card i {
-  font-size: 2rem;
-  color: var(--primary);
-  margin-bottom: 0.5rem;
+  width: 3rem;
+  height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .add-job-card p {
@@ -1210,15 +1237,21 @@ onMounted(() => {
   text-align: center;
   padding: 3rem 2rem;
   background: white;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
 }
 
 .empty-state i {
-  font-size: 3rem;
-  color: var(--border);
+  width: 4rem;
+  height: 4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 2rem;
   margin-bottom: 1rem;
-  display: block;
 }
 
 .empty-state p {

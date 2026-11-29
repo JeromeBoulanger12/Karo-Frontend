@@ -22,6 +22,9 @@ interface Account {
 
 const { t, locale } = useI18n()
 
+// Closes the « ⋯ » menu once one of its actions was chosen
+const closeMenu = (event: Event) => (event.currentTarget as HTMLElement).closest('details')?.removeAttribute('open')
+
 const props = withDefaults(defineProps<{
   account: Account
   envelopes: EnvelopeSummary[]
@@ -195,9 +198,6 @@ const toggleExpand = () => {
     <div class="account-header-main" :class="{ expanded: isExpanded }" @click="toggleExpand">
       <div class="account-info">
         <div class="account-leading">
-          <button class="btn-edit-account" :title="t('dashboard.account.editAccount')" :aria-label="t('dashboard.account.editAccount')" @click.stop="emit('edit-account', account)">
-            <i class="mdi mdi-pencil"></i>
-          </button>
           <div class="account-icon" :style="{ background: getIconBackground(account.type), color: getIconColor(account.type) }">
             <i :class="`mdi ${getAccountIcon(account.type)}`"></i>
           </div>
@@ -241,12 +241,23 @@ const toggleExpand = () => {
           <KButton variant="secondary" size="sm" @click.stop="emit('edit-balance', account)">
             {{ t('dashboard.account.adjustBalance') }}
           </KButton>
-          <KButton v-if="canTransfer" variant="secondary" size="sm" @click.stop="emit('transfer-account', account)">
-            {{ t('dashboard.account.transfer') }}
-          </KButton>
-          <KButton v-if="canShowHistory" variant="secondary" size="sm" @click.stop="emit('view-history', account)">
-            {{ t('dashboard.account.history') }}
-          </KButton>
+          <!-- The rarer actions sit behind one « ⋯ » button, so the header stays readable -->
+          <details class="more-menu" @click.stop>
+            <summary :title="t('dashboard.account.editAccount')" :aria-label="t('dashboard.account.editAccount')">
+              <i class="mdi mdi-dots-horizontal"></i>
+            </summary>
+            <div class="more-menu-list">
+              <button type="button" @click="closeMenu($event); emit('edit-account', account)">
+                <i class="mdi mdi-pencil-outline"></i> {{ t('dashboard.account.editAccount') }}
+              </button>
+              <button v-if="canTransfer" type="button" @click="closeMenu($event); emit('transfer-account', account)">
+                <i class="mdi mdi-swap-horizontal"></i> {{ t('dashboard.account.transfer') }}
+              </button>
+              <button v-if="canShowHistory" type="button" @click="closeMenu($event); emit('view-history', account)">
+                <i class="mdi mdi-history"></i> {{ t('dashboard.account.history') }}
+              </button>
+            </div>
+          </details>
         </div>
       </div>
       <button class="expand-toggle" :class="{ rotated: isExpanded }" @click.stop="toggleExpand">
@@ -300,16 +311,15 @@ const toggleExpand = () => {
 
 .account-container {
   background: white;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  border-radius: var(--radius-xl);
+  overflow: visible;
   margin-bottom: 1.5rem;
-  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base);
 }
 
 .account-container:hover {
-  border-color: var(--primary);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .account-header-main {
@@ -318,17 +328,17 @@ const toggleExpand = () => {
   align-items: center;
   gap: 1.5rem;
   cursor: pointer;
-  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
-  border-bottom: 1px solid var(--border);
-  transition: all 0.3s ease;
+  border-radius: var(--radius-xl);
+  transition: background var(--transition-fast);
 }
 
 .account-header-main:hover {
-  background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+  background: var(--tint);
 }
 
 .account-header-main.expanded {
-  border-bottom-color: var(--primary);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .account-info {
@@ -397,26 +407,10 @@ const toggleExpand = () => {
   flex-shrink: 0;
 }
 
-.btn-edit-account {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: 1.125rem;
-  padding: 0.25rem;
-  border-radius: 6px;
-  line-height: 1;
-}
-
-.btn-edit-account:hover {
-  color: var(--primary);
-  background: var(--surface);
-}
-
 .account-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 8px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -478,15 +472,13 @@ const toggleExpand = () => {
   margin-top: 0.5rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 0.9rem 0.5rem 0.75rem;
-  border-radius: 10px;
-  border-left: 5px solid;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.6rem;
+  border-radius: 999px;
 }
 
 .surplus-box > .mdi {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
 }
 
 .surplus-text {
@@ -509,13 +501,11 @@ const toggleExpand = () => {
 
 .surplus-box.is-surplus {
   background: #ecfdf5;
-  border-color: #10b981;
   color: #047857;
 }
 
 .surplus-box.is-deficit {
   background: #fef2f2;
-  border-color: #ef4444;
   color: #b91c1c;
 }
 
@@ -524,9 +514,10 @@ const toggleExpand = () => {
 }
 
 .account-balance-amount {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 800;
-  color: var(--success);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .account-balance-amount.is-debt {
@@ -535,8 +526,74 @@ const toggleExpand = () => {
 
 .balance-actions {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 0.4rem;
+}
+
+/* « ⋯ » menu: a native <details>, so it needs no script to open, close or stay keyboard-friendly */
+.more-menu {
+  position: relative;
+}
+
+.more-menu summary {
+  list-style: none;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.more-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-menu summary:hover,
+.more-menu[open] summary {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.more-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 20;
+  min-width: 13rem;
+  padding: 0.35rem;
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.more-menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.more-menu-list button:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.more-menu-list i {
+  color: var(--text-muted);
 }
 
 .expand-toggle {
@@ -564,8 +621,9 @@ const toggleExpand = () => {
 }
 
 .account-body {
-  padding: 1.25rem 1.5rem;
-  background: var(--surface);
+  padding: 1rem 1.5rem 1.25rem;
+  background: white;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   display: none;
 }
 
@@ -632,13 +690,13 @@ const toggleExpand = () => {
   font-size: 2rem;
   display: block;
   margin-bottom: 0.5rem;
-  color: var(--border);
+  color: var(--primary-border);
 }
 
+/* A divided list, not a stack of boxes: the card is the frame */
 .envelope-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 

@@ -103,10 +103,9 @@ const visible = computed(() => !dismissed.value && doneCount.value < items.value
 
 <style scoped>
 .getting-started {
-  background: white;
-  border: 2px solid var(--primary);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
+  background: var(--primary-soft);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.5rem;
   margin-bottom: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -126,7 +125,19 @@ h2 {
   color: var(--text-primary);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
+}
+
+h2 i {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 1rem;
 }
 
 .intro {
@@ -137,6 +148,9 @@ h2 {
 
 .progress {
   white-space: nowrap;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: white;
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--primary);

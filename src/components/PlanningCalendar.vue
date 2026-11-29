@@ -138,10 +138,10 @@ const shift = (delta: number) => {
 
 <style scoped>
 .planning-calendar {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-md) var(--space-lg);
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-lg);
   margin-bottom: 1.5rem;
 }
 
@@ -177,7 +177,7 @@ const shift = (delta: number) => {
 
 .cal-arrow {
   background: var(--bg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--primary-border);
   border-radius: 999px;
   width: 2rem;
   height: 2rem;
@@ -208,8 +208,8 @@ const shift = (delta: number) => {
 .cal-day {
   min-width: 0;
   min-height: 5rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
   padding: 0.25rem;
   font-size: 0.8125rem;
   display: flex;

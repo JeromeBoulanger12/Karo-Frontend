@@ -1334,6 +1334,22 @@
   "dashboardPage": {
     "loading": "Chargement...",
     "defaultAccountName": "Compte",
+    "hero": {
+      "greetingMorning": "Bonjour {name}",
+      "greetingEvening": "Bonsoir {name}",
+      "greetingNoName": "Bonjour",
+      "tagline": "Voici où en est ton budget, en un coup d'œil.",
+      "plan": "Forfait {tier}",
+      "available": "Disponible",
+      "deficit": "Déficit",
+      "availableHint": "Soldes des comptes moins les enveloppes",
+      "nextPayday": "Prochaine paie",
+      "noPayday": "Aucune paie planifiée",
+      "bills": "Factures à surveiller",
+      "billsNone": "Rien d'urgent",
+      "billsSome": "En retard ou à payer sous 7 jours",
+      "billsPaid": "Alertes réservées aux forfaits payants"
+    },
     "jumpLabel": "Sections du tableau de bord",
     "jump": {
       "accounts": "Comptes",
