@@ -71,7 +71,10 @@ const availableText = computed(() =>
         <p class="tagline">{{ t('dashboardPage.hero.tagline') }}</p>
       </div>
       <div class="hero-actions">
-        <span class="plan-pill"><i class="mdi mdi-star"></i> {{ t('dashboardPage.hero.plan', { tier }) }}</span>
+        <KButton v-if="tier === 'Free'" variant="white" size="sm" to="/profile#abonnement" icon="mdi-star">
+          {{ t('dashboardPage.hero.upgrade') }}
+        </KButton>
+        <span v-else class="plan-pill"><i class="mdi mdi-star"></i> {{ t('dashboardPage.hero.plan', { tier }) }}</span>
         <KButton variant="glass" size="sm" to="/faq" icon="mdi-help-circle-outline">{{ t('faq.link') }}</KButton>
         <KButton v-if="showDeposit" variant="white" size="sm" icon="mdi-plus-circle" @click="emit('deposit')">
           {{ t('dashboardPage.actions.depositPaycheck') }}

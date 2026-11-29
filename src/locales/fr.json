@@ -1342,6 +1342,7 @@
       "greetingNoName": "Bonjour",
       "tagline": "Voici où en est ton budget, en un coup d'œil.",
       "plan": "Forfait {tier}",
+      "upgrade": "Passer à un forfait payant",
       "available": "Disponible",
       "deficit": "Déficit",
       "availableHint": "Soldes des comptes moins les enveloppes",

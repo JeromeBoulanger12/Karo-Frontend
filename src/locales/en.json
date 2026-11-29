@@ -1258,6 +1258,7 @@
       "greetingNoName": "Hello",
       "tagline": "Here is where your budget stands, at a glance.",
       "plan": "{tier} plan",
+      "upgrade": "Upgrade to a paid plan",
       "available": "Available",
       "deficit": "Deficit",
       "availableHint": "Account balances minus the envelopes",
