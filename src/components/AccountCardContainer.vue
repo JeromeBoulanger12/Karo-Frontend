@@ -238,7 +238,7 @@ const toggleExpand = () => {
           </div>
         </div>
         <div class="balance-actions">
-          <KButton variant="secondary" size="sm" @click.stop="emit('edit-balance', account)">
+          <KButton variant="white" size="sm" @click.stop="emit('edit-balance', account)">
             {{ t('dashboard.account.adjustBalance') }}
           </KButton>
           <!-- The rarer actions sit behind one « ⋯ » button, so the header stays readable -->
@@ -308,18 +308,14 @@ const toggleExpand = () => {
 </template>
 
 <style scoped>
-
+/* The account wears the hero's gradient; its envelopes stay on white, where a list reads best */
 .account-container {
   background: white;
   border-radius: var(--radius-xl);
   overflow: visible;
   margin-bottom: 1.5rem;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xl);
   transition: box-shadow var(--transition-base);
-}
-
-.account-container:hover {
-  box-shadow: var(--shadow-md);
 }
 
 .account-header-main {
@@ -329,16 +325,12 @@ const toggleExpand = () => {
   gap: 1.5rem;
   cursor: pointer;
   border-radius: var(--radius-xl);
-  transition: background var(--transition-fast);
-}
-
-.account-header-main:hover {
-  background: var(--tint);
+  background: var(--gradient-deep);
+  color: #ffffff;
 }
 
 .account-header-main.expanded {
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  border-bottom: 1px solid var(--border-light);
 }
 
 .account-info {
@@ -351,7 +343,7 @@ const toggleExpand = () => {
 }
 
 .credit-usage {
-  --usage-color: #16a34a;
+  --usage-color: #6ee7b7;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -360,11 +352,11 @@ const toggleExpand = () => {
 }
 
 .credit-usage.is-warning {
-  --usage-color: #ca8a04;
+  --usage-color: #fde68a;
 }
 
 .credit-usage.is-danger {
-  --usage-color: #dc2626;
+  --usage-color: #fca5a5;
 }
 
 .credit-usage-text {
@@ -372,7 +364,7 @@ const toggleExpand = () => {
   justify-content: space-between;
   gap: 0.75rem;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .credit-usage-percent {
@@ -383,20 +375,20 @@ const toggleExpand = () => {
 .credit-usage-track {
   height: 8px;
   border-radius: 4px;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.2);
   overflow: hidden;
 }
 
 .credit-usage-fill {
   height: 100%;
   background: var(--usage-color);
-  transition: width 0.3s ease;
+  transition: width var(--transition-slow);
 }
 
 .credit-usage-missing {
   margin-top: 0.5rem;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.72);
   font-style: italic;
 }
 
@@ -416,6 +408,7 @@ const toggleExpand = () => {
   justify-content: center;
   font-size: 1.5rem;
   flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
 }
 
 .account-info-text {
@@ -427,15 +420,16 @@ const toggleExpand = () => {
 
 .account-name {
   font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
 }
 
 .account-meta {
   display: flex;
   gap: 1rem;
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .account-balance-section {
@@ -452,22 +446,25 @@ const toggleExpand = () => {
 }
 
 .account-balance-label {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .balance-freshness {
   margin-top: 0.25rem;
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .balance-freshness.is-stale {
-  color: var(--warning);
+  color: #fde68a;
   font-weight: 600;
 }
 
-/* Surplus / deficit of the account: a boxed callout, so it reads at a glance */
+/* Surplus / deficit: a solid light chip, so it pops on the gradient */
 .surplus-box {
   margin-top: 0.5rem;
   display: inline-flex;
@@ -475,6 +472,7 @@ const toggleExpand = () => {
   gap: 0.5rem;
   padding: 0.35rem 0.85rem 0.35rem 0.6rem;
   border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
 }
 
 .surplus-box > .mdi {
@@ -500,13 +498,13 @@ const toggleExpand = () => {
 }
 
 .surplus-box.is-surplus {
-  background: #ecfdf5;
-  color: #047857;
+  background: #d1fae5;
+  color: #065f46;
 }
 
 .surplus-box.is-deficit {
-  background: #fef2f2;
-  color: #b91c1c;
+  background: #ffe4e6;
+  color: #9f1239;
 }
 
 .surplus-box.is-deficit .surplus-amount::before {
@@ -514,14 +512,14 @@ const toggleExpand = () => {
 }
 
 .account-balance-amount {
-  font-size: 1.75rem;
+  font-size: 1.85rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .account-balance-amount.is-debt {
-  color: var(--danger);
+  color: #fecaca;
 }
 
 .balance-actions {
@@ -542,10 +540,13 @@ const toggleExpand = () => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  color: var(--text-muted);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
   font-size: 1.25rem;
   cursor: pointer;
+  transition: background var(--transition-fast);
 }
 
 .more-menu summary::-webkit-details-marker {
@@ -554,8 +555,7 @@ const toggleExpand = () => {
 
 .more-menu summary:hover,
 .more-menu[open] summary {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .more-menu-list {
@@ -600,20 +600,20 @@ const toggleExpand = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 6px;
-  background: transparent;
-  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   cursor: pointer;
-  color: var(--primary);
-  transition: all 0.3s ease;
-  font-size: 1.5rem;
+  color: #ffffff;
+  transition: background var(--transition-fast), transform var(--transition-base);
+  font-size: 1.35rem;
   flex-shrink: 0;
 }
 
 .expand-toggle:hover {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .expand-toggle.rotated {

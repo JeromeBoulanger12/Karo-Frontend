@@ -5,7 +5,8 @@ import { RouterLink } from 'vue-router'
 // The one button of the app: the same shape, sizes and states everywhere, in the landing's language
 // (gradient primary, soft outline secondary). A `to` renders a router link that looks the same.
 const props = withDefaults(defineProps<{
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  // white and glass are for the gradient cards (hero, calendar, accounts, jobs)
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'white' | 'glass'
   size?: 'sm' | 'md' | 'lg'
   icon?: string
   to?: string
@@ -116,6 +117,26 @@ const tag = computed(() => (props.to ? RouterLink : 'button'))
 
 .is-danger:hover {
   background: #dc2626;
+}
+
+.is-white {
+  color: #1e3a8a;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+}
+
+.is-white:hover {
+  background: var(--primary-soft);
+}
+
+.is-glass {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.is-glass:hover {
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .is-sm {
