@@ -1,0 +1,9 @@
+# Security headers sent by Cloudflare on every response. The Content Security Policy stays in the <meta> tag added
+# by vite.config.ts; frame-ancestors only works as a header, hence X-Frame-Options and the CSP line below.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://js.stripe.com")

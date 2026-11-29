@@ -1,0 +1,12 @@
+// Cloudflare Workers (static assets): serves the Vite build of karobudget.ca.
+// "name" must match the project name in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "karobudget",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths (F5 on /dashboard) get index.html, so deep links load the SPA instead of a 404
+    "not_found_handling": "single-page-application"
+  }
+}
