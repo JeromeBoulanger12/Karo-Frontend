@@ -2039,5 +2039,144 @@
     "paidSubscriptions": "Abonnements payés",
     "cancellations": "{count} annulation(s)",
     "saving": "Enregistrement…"
+  },
+  "envelopeWizard": {
+    "progress": "Étapes",
+    "close": "Fermer",
+    "change": "Modifier",
+    "next": "Suivant",
+    "back": "Retour",
+    "create": "Créer l’enveloppe",
+    "steps": {
+      "what": "Quoi",
+      "when": "Combien et quand",
+      "pay": "Paiement",
+      "fund": "Ta paie",
+      "review": "Résumé"
+    },
+    "what": {
+      "question": "C’est pour quoi, cette enveloppe ?",
+      "name": "Donne-lui un nom",
+      "examples": {
+        "Bill": "Hydro, téléphone, assurances",
+        "Mortgage": "Ton paiement de logement",
+        "SavingsGoal": "Voyage, auto, fonds d’urgence",
+        "WeeklyExpenses": "Épicerie, essence, sorties",
+        "GeneralReserve": "De l’argent de côté, sans but précis",
+        "DebtPayment": "Rembourser une carte de crédit"
+      },
+      "placeholders": {
+        "Bill": "Ex. Hydro-Québec",
+        "Mortgage": "Ex. Loyer",
+        "SavingsGoal": "Ex. Voyage d’été",
+        "WeeklyExpenses": "Ex. Épicerie",
+        "GeneralReserve": "Ex. Coussin",
+        "DebtPayment": "Ex. Carte Visa"
+      }
+    },
+    "when": {
+      "billQuestion": "Combien, et quand c’est dû ?",
+      "billAmount": "Montant de la facture",
+      "howOften": "À quelle fréquence ?",
+      "schedules": {
+        "Monthly": "Chaque mois",
+        "BiWeekly": "Aux 2 semaines",
+        "AnnualScheduled": "Dates précises"
+      },
+      "whichDay": "Quel jour du mois ?",
+      "dayPrefix": "Le",
+      "daySuffix": "de chaque mois",
+      "nextDate": "Prochaine date de paiement",
+      "nextDateHint": "Les suivantes reviennent aux 14 jours.",
+      "dates": "Dates de paiement dans l’année",
+      "debtQuestion": "Quelle carte veux-tu rembourser ?",
+      "debtDate": "Date visée (facultatif)",
+      "debtInfo": "Tu rembourses la carte quand tu veux, avec le bouton « Payer » de l’enveloppe.",
+      "goalQuestion": "Combien veux-tu mettre de côté ?",
+      "otherQuestion": "As-tu un montant en tête ?",
+      "goalAmount": "Montant à atteindre",
+      "otherAmount": "Montant visé (facultatif)",
+      "goalDate": "Pour quand ? (facultatif)",
+      "goalDateHint": "Avec une date, Karo peut calculer combien mettre à chaque paie.",
+      "otherWithdrawal": "Un montant sort tout seul de mon compte pour cette enveloppe (ex. un abonnement prélevé par la banque)"
+    },
+    "summary": {
+      "monthly": "{amount} le {day} de chaque mois",
+      "biWeekly": "{amount} aux 2 semaines, à partir du {date}",
+      "annual": "{amount} à {count} date dans l’année | {amount} à {count} dates dans l’année"
+    },
+    "errors": {
+      "dayRequired": "Indique le jour du mois où la facture est due (1 à 31)."
+    },
+    "pay": {
+      "question": "Comment cette facture est-elle payée ?",
+      "recommended": "Recommandé",
+      "karo": {
+        "title": "Karo la paie pour moi à l’échéance",
+        "text": "Le jour de l’échéance, Karo la paie à même l’enveloppe, si elle contient assez d’argent. Sinon, tu reçois un courriel."
+      },
+      "bank": {
+        "title": "Elle sort toute seule de mon compte",
+        "text": "Un prélèvement automatique de ta banque. L’enveloppe reçoit le montant à chaque paie, puis le prélèvement le retire."
+      },
+      "manual": {
+        "title": "Je la paie moi-même",
+        "text": "Quand tu l’as payée, tu cliques sur « Payé » dans l’enveloppe."
+      },
+      "karoPaidHint": "Le paiement automatique par Karo est offert avec un forfait payant.",
+      "bankFrequency": "À quelle fréquence la banque la prélève ?",
+      "advanced": "Option avancée"
+    },
+    "fund": {
+      "question": "Quelle paie remplit cette enveloppe ?",
+      "noPlans": "Tu n’as pas encore ajouté de paie. Tu pourras lier cette enveloppe à ta paie plus tard, depuis la carte de ton emploi.",
+      "paycheck": "Paie",
+      "main": "principale",
+      "howMuch": "Combien à chaque paie ?",
+      "perPaycheck": "$ par paie",
+      "link": "Lier à une paie",
+      "another": "Une autre paie remplit aussi cette enveloppe",
+      "later": "Facultatif : tu peux aussi le faire plus tard.",
+      "types": {
+        "BillProrated": {
+          "title": "Karo calcule la part de la facture",
+          "text": "Le montant est réparti sur tes paies d’ici chaque échéance.",
+          "short": "part calculée par Karo"
+        },
+        "GoalProrated": {
+          "title": "Karo calcule la part de l’objectif",
+          "text": "Ce qui manque, réparti sur tes paies d’ici la date visée.",
+          "short": "part calculée par Karo"
+        },
+        "Automatic": {
+          "title": "Le montant du prélèvement",
+          "text": "L’enveloppe reçoit son montant à chaque paie, pour le prélèvement.",
+          "short": "montant du prélèvement"
+        },
+        "FixedAmount": {
+          "title": "Un montant fixe",
+          "text": "Le même montant à chaque paie.",
+          "short": "montant fixe"
+        },
+        "Percentage": {
+          "title": "Un pourcentage de la paie",
+          "text": "Une part de chaque paie, selon son montant.",
+          "short": "pourcentage"
+        }
+      }
+    },
+    "review": {
+      "question": "Tout est beau ?",
+      "payKaro": "Payée par Karo à l’échéance",
+      "payBank": "Prélevée par la banque ({frequency})",
+      "payManual": "Tu la paies toi-même (bouton « Payé »)",
+      "payDebt": "Tu rembourses la carte toi-même (bouton « Payer »)",
+      "fundLine": "Remplie par « {plan} » : {how}",
+      "noFund": "Pas encore liée à une paie",
+      "debt": "Rembourse {card} · {amount}",
+      "goal": "Objectif : {amount}",
+      "goalWithDate": "Objectif : {amount} d’ici le {date}",
+      "noTarget": "Aucun montant visé"
+    }
   }
 }

@@ -1955,5 +1955,144 @@
     "paidSubscriptions": "Paid subscriptions",
     "cancellations": "{count} cancellation(s)",
     "saving": "Saving…"
+  },
+  "envelopeWizard": {
+    "progress": "Steps",
+    "close": "Close",
+    "change": "Change",
+    "next": "Next",
+    "back": "Back",
+    "create": "Create the envelope",
+    "steps": {
+      "what": "What",
+      "when": "How much & when",
+      "pay": "Payment",
+      "fund": "Paycheck",
+      "review": "Summary"
+    },
+    "what": {
+      "question": "What is this envelope for?",
+      "name": "Give it a name",
+      "examples": {
+        "Bill": "Hydro, phone, insurance",
+        "Mortgage": "Your housing payment",
+        "SavingsGoal": "Trip, car, emergency fund",
+        "WeeklyExpenses": "Groceries, gas, outings",
+        "GeneralReserve": "Money set aside, no set purpose",
+        "DebtPayment": "Pay down a credit card"
+      },
+      "placeholders": {
+        "Bill": "E.g. Hydro-Québec",
+        "Mortgage": "E.g. Rent",
+        "SavingsGoal": "E.g. Summer trip",
+        "WeeklyExpenses": "E.g. Groceries",
+        "GeneralReserve": "E.g. Cushion",
+        "DebtPayment": "E.g. Visa card"
+      }
+    },
+    "when": {
+      "billQuestion": "How much, and when is it due?",
+      "billAmount": "Bill amount",
+      "howOften": "How often?",
+      "schedules": {
+        "Monthly": "Every month",
+        "BiWeekly": "Every 2 weeks",
+        "AnnualScheduled": "Specific dates"
+      },
+      "whichDay": "Which day of the month?",
+      "dayPrefix": "On the",
+      "daySuffix": "of each month",
+      "nextDate": "Next payment date",
+      "nextDateHint": "The next ones come every 14 days.",
+      "dates": "Payment dates in the year",
+      "debtQuestion": "Which card do you want to pay down?",
+      "debtDate": "Target date (optional)",
+      "debtInfo": "You pay the card whenever you want, with the envelope’s “Pay” button.",
+      "goalQuestion": "How much do you want to set aside?",
+      "otherQuestion": "Do you have an amount in mind?",
+      "goalAmount": "Amount to reach",
+      "otherAmount": "Target amount (optional)",
+      "goalDate": "By when? (optional)",
+      "goalDateHint": "With a date, Karo can work out how much to put in each paycheck.",
+      "otherWithdrawal": "An amount leaves my account on its own for this envelope (e.g. a subscription the bank withdraws)"
+    },
+    "summary": {
+      "monthly": "{amount} on day {day} of each month",
+      "biWeekly": "{amount} every 2 weeks, starting {date}",
+      "annual": "{amount} on {count} date in the year | {amount} on {count} dates in the year"
+    },
+    "errors": {
+      "dayRequired": "Enter the day of the month the bill is due (1 to 31)."
+    },
+    "pay": {
+      "question": "How is this bill paid?",
+      "recommended": "Recommended",
+      "karo": {
+        "title": "Karo pays it for me when due",
+        "text": "On the due date, Karo pays it from the envelope if it holds enough money. Otherwise, you get an email."
+      },
+      "bank": {
+        "title": "It leaves my account on its own",
+        "text": "A pre-authorized withdrawal by your bank. The envelope gets the amount every payday, then the withdrawal takes it out."
+      },
+      "manual": {
+        "title": "I pay it myself",
+        "text": "Once paid, you click “Paid” in the envelope."
+      },
+      "karoPaidHint": "Automatic payment by Karo comes with a paid plan.",
+      "bankFrequency": "How often does the bank withdraw it?",
+      "advanced": "Advanced option"
+    },
+    "fund": {
+      "question": "Which paycheck fills this envelope?",
+      "noPlans": "You haven’t added a paycheck yet. You can link this envelope to your paycheck later, from your job’s card.",
+      "paycheck": "Paycheck",
+      "main": "main",
+      "howMuch": "How much each paycheck?",
+      "perPaycheck": "$ per paycheck",
+      "link": "Link to a paycheck",
+      "another": "Another paycheck also fills this envelope",
+      "later": "Optional: you can also do it later.",
+      "types": {
+        "BillProrated": {
+          "title": "Karo works out the bill’s share",
+          "text": "The amount is spread over your paychecks before each due date.",
+          "short": "share worked out by Karo"
+        },
+        "GoalProrated": {
+          "title": "Karo works out the goal’s share",
+          "text": "What is missing, spread over your paychecks until the target date.",
+          "short": "share worked out by Karo"
+        },
+        "Automatic": {
+          "title": "The withdrawal amount",
+          "text": "The envelope gets its amount every payday, for the withdrawal.",
+          "short": "withdrawal amount"
+        },
+        "FixedAmount": {
+          "title": "A fixed amount",
+          "text": "The same amount every paycheck.",
+          "short": "fixed amount"
+        },
+        "Percentage": {
+          "title": "A percentage of the paycheck",
+          "text": "A share of each paycheck, based on its amount.",
+          "short": "percentage"
+        }
+      }
+    },
+    "review": {
+      "question": "All good?",
+      "payKaro": "Paid by Karo on the due date",
+      "payBank": "Withdrawn by the bank ({frequency})",
+      "payManual": "You pay it yourself (“Paid” button)",
+      "payDebt": "You pay the card yourself (“Pay” button)",
+      "fundLine": "Filled by “{plan}”: {how}",
+      "noFund": "Not linked to a paycheck yet",
+      "debt": "Pays down {card} · {amount}",
+      "goal": "Goal: {amount}",
+      "goalWithDate": "Goal: {amount} by {date}",
+      "noTarget": "No target amount"
+    }
   }
 }
