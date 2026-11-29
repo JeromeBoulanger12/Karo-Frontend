@@ -42,7 +42,6 @@ function refreshAccessToken(): Promise<string | null> {
 // Add JWT token to all requests
 client.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
-  console.log('[API Client] Request to', config.url, '- Token:', token ? `${token.substring(0, 20)}...` : 'MISSING')
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   } else {
