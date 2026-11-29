@@ -53,7 +53,11 @@ const error = ref('')
 // keeps the user's input (its form only resets when opened with no error)
 const submitError = ref('')
 const reopenWithError = (err: any, fallback: string, reopen: () => void) => {
-  submitError.value = err?.response?.data?.message || err?.message || fallback
+  const data = err?.response?.data
+  // Plan refusals from the server get a translated message
+  if (data?.code === 'plan_limit_reached') submitError.value = t('dashboard.errors.planLimit')
+  else if (data?.code === 'paid_plan_required') submitError.value = t('dashboard.errors.paidPlan')
+  else submitError.value = data?.message || err?.message || fallback
   reopen()
 }
 
