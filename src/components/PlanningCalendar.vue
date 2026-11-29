@@ -304,10 +304,11 @@ const shift = (delta: number) => {
   color: #9f1239;
 }
 
+/* Paychecks: amber, apart from bills (rose) and paid bills (mint) */
 .cal-event.pay {
-  background: #d1fae5;
-  border-left-color: #10b981;
-  color: #065f46;
+  background: #fef3c7;
+  border-left-color: #f59e0b;
+  color: #92400e;
 }
 
 /* A bill already paid for this due date: mint, with a check before its name */
@@ -369,8 +370,8 @@ const shift = (delta: number) => {
 }
 
 .dot.pay {
-  background: #d1fae5;
-  box-shadow: 0 0 0 2px #10b981;
+  background: #fef3c7;
+  box-shadow: 0 0 0 2px #f59e0b;
 }
 
 .dot.paid {

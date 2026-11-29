@@ -126,10 +126,12 @@ const statusLines = computed(() => {
   gap: 1rem;
   padding: 0.75rem 0.9rem;
   margin-bottom: 0.5rem;
-  background: var(--tint);
+  /* Light blue with a grey frame, so each envelope of the account stands out */
+  background: #eaf2ff;
+  border: 1px solid #cbd5e1;
   border-radius: 14px;
   cursor: pointer;
-  transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .envelope-row:last-child {
@@ -138,6 +140,7 @@ const statusLines = computed(() => {
 
 .envelope-row:hover {
   background: #ffffff;
+  border-color: #94a3b8;
   box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
