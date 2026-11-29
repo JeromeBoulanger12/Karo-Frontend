@@ -328,25 +328,11 @@ const closeModal = () => {
 </script>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .admin-tax-rates-page {
   padding: 2rem;
   background: #f8fafc;
   min-height: 100vh;
-}
-
-.page-header {
-  margin-bottom: 2rem;
-}
-
-.page-header h1 {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-  color: #0f172a;
-}
-
-.page-header p {
-  color: #64748b;
-  font-size: 0.95rem;
 }
 
 .controls-section {
@@ -384,36 +370,6 @@ const closeModal = () => {
   outline: none;
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-.btn-primary {
-  background-color: #3b82f6;
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.3s;
-  white-space: nowrap;
-}
-
-.btn-primary:hover {
-  background-color: #2563eb;
-}
-
-.tax-rates-table {
-  background: white;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  overflow: hidden;
-}
-
-.table-wrapper {
-  overflow-x: auto;
 }
 
 table {
@@ -486,41 +442,6 @@ td {
   gap: 0.5rem;
 }
 
-.btn-icon {
-  padding: 0.5rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  background: white;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-}
-
-.btn-icon:hover {
-  border-color: #3b82f6;
-  color: #3b82f6;
-}
-
-.btn-icon.deactivate:hover {
-  border-color: #ef4444;
-  color: #ef4444;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 3rem;
-  color: #64748b;
-}
-
-.empty-state i {
-  font-size: 3rem;
-  display: block;
-  margin-bottom: 1rem;
-  opacity: 0.5;
-}
-
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -558,19 +479,6 @@ td {
   color: #0f172a;
 }
 
-.btn-close {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: #64748b;
-  transition: color 0.2s;
-}
-
-.btn-close:hover {
-  color: #1e293b;
-}
-
 .form {
   padding: 1.5rem;
   display: flex;
@@ -590,49 +498,10 @@ td {
   gap: 1rem;
 }
 
-.form-group label {
-  font-weight: 600;
-  color: #1e293b;
-  font-size: 0.9rem;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  padding: 0.75rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  font-size: 0.95rem;
-  font-family: inherit;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
 .form-actions {
   display: flex;
   gap: 1rem;
   margin-top: 1rem;
-}
-
-.btn-secondary {
-  background-color: #f1f5f9;
-  color: #1e293b;
-  padding: 0.75rem 1.5rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s;
-}
-
-.btn-secondary:hover {
-  background-color: #e2e8f0;
 }
 
 .form-actions .btn-primary {

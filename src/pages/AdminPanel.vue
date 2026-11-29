@@ -136,147 +136,130 @@ const isActive = (section: string): boolean => {
 </script>
 
 <style scoped>
+/* Admin: a white sidebar card with pill links beside the page, on the tinted background */
 .admin-panel-layout {
   display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
   min-height: 100vh;
-  background-color: #f5f5f5;
+  padding: 2rem;
+  padding-top: 5rem;
+  background: var(--tint);
 }
 
-/* Sidebar */
 .admin-sidebar {
-  width: 260px;
-  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-  color: white;
-  padding: 2rem 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  position: fixed;
-  height: 100vh;
-  overflow-y: auto;
+  position: sticky;
+  top: 5rem;
+  width: 250px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
 }
 
 .admin-header {
-  padding: 0 1.5rem 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .admin-header h2 {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1e3a8a;
 }
 
 .admin-subtitle {
-  margin: 0.5rem 0 0;
-  font-size: 0.85rem;
-  opacity: 0.7;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }
 
-/* Navigation */
 .admin-nav {
-  flex: 1;
-  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.5rem;
-  color: rgba(255, 255, 255, 0.7);
+  gap: 0.65rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: all 0.3s ease;
-  border-left: 3px solid transparent;
-  font-size: 0.95rem;
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .nav-item:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: white;
+  background: var(--primary-soft);
+  color: var(--primary);
+  text-decoration: none;
 }
 
 .nav-item.active {
-  background-color: rgba(59, 130, 246, 0.2);
-  color: #3b82f6;
-  border-left-color: #3b82f6;
+  background: var(--gradient);
+  color: #ffffff;
+  box-shadow: var(--shadow-primary);
 }
 
 .nav-item i {
-  font-size: 1.3rem;
-  width: 24px;
+  font-size: 1.15rem;
+  width: 1.5rem;
   text-align: center;
 }
 
-/* Footer */
 .admin-footer {
-  padding: 1rem 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
 }
 
 .back-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  color: rgba(255, 255, 255, 0.7);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
   text-decoration: none;
-  font-size: 0.9rem;
-  border-radius: 4px;
-  transition: all 0.3s ease;
 }
 
 .back-link:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: white;
+  background: var(--tint);
+  color: var(--primary);
+  text-decoration: none;
 }
 
-/* Main Content */
 .admin-content {
   flex: 1;
-  margin-left: 260px;
-  padding: 2rem;
-  overflow-y: auto;
+  min-width: 0;
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .admin-panel-layout {
     flex-direction: column;
+    padding: 1rem;
+    padding-top: 5rem;
   }
 
   .admin-sidebar {
-    position: relative;
+    position: static;
     width: 100%;
-    height: auto;
-    padding: 1rem 0;
-  }
-
-  .admin-content {
-    margin-left: 0;
-    padding: 1rem;
   }
 
   .admin-nav {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding: 1rem;
-  }
-
-  .nav-item {
-    flex: 0 0 auto;
-    padding: 0.75rem 1rem;
-  }
-
-  .admin-header {
-    padding: 0 1rem 1rem;
-  }
-
-  .admin-footer {
-    padding: 1rem;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 }
 </style>

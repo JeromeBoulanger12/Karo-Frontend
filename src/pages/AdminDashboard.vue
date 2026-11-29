@@ -193,6 +193,7 @@ const formatDate = (dateString: string) => {
 </script>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .admin-dashboard-container {
   padding: 2rem;
   max-width: 1400px;
@@ -229,17 +230,6 @@ const formatDate = (dateString: string) => {
   gap: 1.5rem;
 }
 
-.metric-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 1.5rem;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
 .metric-label {
   font-size: 0.85rem;
   opacity: 0.9;
@@ -251,20 +241,6 @@ const formatDate = (dateString: string) => {
 .metric-value {
   font-size: 2rem;
   font-weight: bold;
-}
-
-.card {
-  background: white;
-  border-radius: 8px;
-  padding: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.card h2 {
-  margin-top: 0;
-  margin-bottom: 1.5rem;
-  color: #333;
-  font-size: 1.3rem;
 }
 
 .subscription-grid {
@@ -372,10 +348,6 @@ const formatDate = (dateString: string) => {
   color: #1976d2;
 }
 
-.signups-table {
-  overflow-x: auto;
-}
-
 table {
   width: 100%;
   border-collapse: collapse;
@@ -407,10 +379,6 @@ tbody tr:hover {
 @media (max-width: 768px) {
   .metrics-row {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .metric-card {
-    padding: 1rem;
   }
 
   .metric-value {

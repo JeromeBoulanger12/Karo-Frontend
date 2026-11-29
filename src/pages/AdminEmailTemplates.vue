@@ -275,15 +275,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.page-header h1 {
-  margin: 0;
-  font-size: 1.75rem;
-}
-
-.subtitle {
-  margin: 0.25rem 0 1.5rem;
-  color: #64748b;
-}
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 
 .layout {
   display: grid;
@@ -329,13 +321,6 @@ onMounted(async () => {
   color: #1e40af;
   padding: 0.15rem 0.45rem;
   border-radius: 999px;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .variables code {
@@ -437,34 +422,6 @@ textarea {
   gap: 0.75rem;
   flex-wrap: wrap;
   margin-top: 1rem;
-}
-
-.btn {
-  padding: 0.6rem 1.1rem;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-primary {
-  background: #2d6a4f;
-  color: white;
-}
-
-.btn-secondary {
-  background: #e2e8f0;
-  color: #1e293b;
-}
-
-.btn-danger {
-  background: #fee2e2;
-  color: #991b1b;
 }
 
 .preview {

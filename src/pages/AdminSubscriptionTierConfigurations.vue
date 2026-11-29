@@ -1,6 +1,6 @@
 <template>
   <div class="page-container">
-    <div class="admin-header">
+    <div class="admin-header page-header">
       <h1>{{ t('admin.tier_configurations') }}</h1>
       <p class="subtitle">{{ t('admin.tier_configurations_subtitle') }}</p>
     </div>
@@ -530,24 +530,9 @@ const resetNewTierForm = () => {
 </script>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .page-container {
   padding: 20px;
-}
-
-.admin-header {
-  margin-bottom: 30px;
-}
-
-.admin-header h1 {
-  margin: 0;
-  font-size: 2rem;
-  color: #333;
-}
-
-.admin-header .subtitle {
-  margin: 5px 0 0 0;
-  color: #666;
-  font-size: 0.95rem;
 }
 
 .admin-section {
@@ -649,14 +634,6 @@ const resetNewTierForm = () => {
   margin-bottom: 10px;
 }
 
-.form-group label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #666;
-  margin-bottom: 3px;
-}
-
 .form-control {
   width: 100%;
   padding: 6px 8px;
@@ -695,59 +672,6 @@ const resetNewTierForm = () => {
   flex-wrap: wrap;
   padding-top: 10px;
   border-top: 1px solid #ddd;
-}
-
-.btn {
-  padding: 6px 12px;
-  border: none;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.3s;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-primary {
-  background: #007bff;
-  color: white;
-}
-
-.btn-primary:hover {
-  background: #0056b3;
-}
-
-.btn-secondary {
-  background: #6c757d;
-  color: white;
-}
-
-.btn-secondary:hover {
-  background: #5a6268;
-}
-
-.btn-success {
-  background: #28a745;
-  color: white;
-}
-
-.btn-success:hover {
-  background: #218838;
-}
-
-.btn-danger {
-  background: #dc3545;
-  color: white;
-}
-
-.btn-danger:hover {
-  background: #c82333;
-}
-
-.btn-sm {
-  padding: 4px 8px;
-  font-size: 0.8rem;
 }
 
 .modal-overlay {
@@ -819,11 +743,6 @@ const resetNewTierForm = () => {
 }
 
 .loading,
-.empty-state {
-  text-align: center;
-  padding: 40px;
-  color: #999;
-}
 
 .loading i {
   margin-right: 10px;

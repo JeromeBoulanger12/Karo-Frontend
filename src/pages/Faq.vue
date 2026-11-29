@@ -38,7 +38,7 @@ onMounted(async () => {
 
 <template>
   <div class="faq">
-    <header class="faq-header">
+    <header class="faq-header page-header">
       <router-link to="/dashboard" class="back-link">
         <i class="mdi mdi-arrow-left"></i>
         {{ t('faq.back') }}
@@ -57,6 +57,7 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .faq {
   max-width: 720px;
   margin: 0 auto;
@@ -64,12 +65,6 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-}
-
-.faq-header h1 {
-  font-size: 1.75rem;
-  color: var(--text-primary);
-  margin: 0.5rem 0 0.25rem;
 }
 
 .intro {

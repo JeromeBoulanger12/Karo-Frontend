@@ -1,6 +1,6 @@
 <template>
   <div class="admin-promo-codes-container">
-    <div class="promo-codes-header">
+    <div class="promo-codes-header page-header">
       <div>
         <h1>{{ t('admin.promo_codes') }}</h1>
         <p class="subtitle">{{ t('admin.promo_codes_subtitle') }}</p>
@@ -389,46 +389,10 @@ const deactivatePromoCode = async (code: PromoCode) => {
 </script>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .admin-promo-codes-container {
   max-width: 1400px;
   margin: 0 auto;
-}
-
-.promo-codes-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 2rem;
-}
-
-.promo-codes-header h1 {
-  margin: 0;
-  font-size: 2rem;
-  color: #1e293b;
-}
-
-.subtitle {
-  margin: 0.5rem 0 0;
-  color: #64748b;
-  font-size: 1rem;
-}
-
-.btn {
-  padding: 0.75rem 1.5rem;
-  background-color: #3b82f6;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: background-color 0.3s ease;
-}
-
-.btn-primary:hover {
-  background-color: #2563eb;
 }
 
 .loading {
@@ -441,13 +405,6 @@ const deactivatePromoCode = async (code: PromoCode) => {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-}
-
-.promo-codes-table-wrapper {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  padding: 1.5rem;
 }
 
 .table-header {
@@ -475,34 +432,6 @@ const deactivatePromoCode = async (code: PromoCode) => {
   outline: none;
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-.promo-codes-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.promo-codes-table thead {
-  background-color: #f8fafc;
-}
-
-.promo-codes-table th {
-  padding: 1rem;
-  text-align: left;
-  font-weight: 600;
-  color: #475569;
-  border-bottom: 2px solid #e2e8f0;
-}
-
-.promo-codes-table td {
-  padding: 1rem;
-  border-bottom: 1px solid #e2e8f0;
-  color: #1e293b;
-}
-
-.promo-codes-table tbody tr:hover {
-  background-color: #f8fafc;
 }
 
 .code-badge {
@@ -568,37 +497,6 @@ const deactivatePromoCode = async (code: PromoCode) => {
   gap: 0.5rem;
 }
 
-.btn-small {
-  width: 32px;
-  height: 32px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-}
-
-.btn-edit {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.btn-edit:hover {
-  background-color: #fde68a;
-}
-
-.btn-deactivate {
-  background-color: #fee2e2;
-  color: #991b1b;
-}
-
-.btn-deactivate:hover {
-  background-color: #fecaca;
-}
-
 .no-results {
   padding: 2rem;
   text-align: center;
@@ -622,13 +520,6 @@ const deactivatePromoCode = async (code: PromoCode) => {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
-}
-
-.stat-card {
-  padding: 1.5rem;
-  background-color: #f8fafc;
-  border-radius: 6px;
-  border: 1px solid #e2e8f0;
 }
 
 .stat-label {
@@ -683,47 +574,12 @@ const deactivatePromoCode = async (code: PromoCode) => {
   color: #1e293b;
 }
 
-.btn-close {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: #64748b;
-}
-
-.btn-close:hover {
-  color: #1e293b;
-}
-
 .modal-content {
   padding: 1.5rem;
 }
 
 .form-group {
   margin-bottom: 1.5rem;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  color: #1e293b;
-  font-size: 0.95rem;
-}
-
-.form-input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  font-family: inherit;
-}
-
-.form-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 textarea.form-input {
@@ -738,26 +594,7 @@ textarea.form-input {
   border-top: 1px solid #e2e8f0;
 }
 
-.btn-secondary {
-  background-color: #f1f5f9;
-  color: #1e293b;
-  border: 1px solid #cbd5e1;
-}
-
-.btn-secondary:hover {
-  background-color: #e2e8f0;
-}
-
 @media (max-width: 768px) {
-  .promo-codes-header {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .btn {
-    width: 100%;
-    justify-content: center;
-  }
 
   .stats-grid {
     grid-template-columns: 1fr;
