@@ -121,53 +121,16 @@
             <div class="features-section">
               <h4>{{ t('admin.features') }}</h4>
               <div class="checkbox-group">
-                <label>
+                <label v-for="flag in FEATURE_FLAGS" :key="flag.key">
                   <input
-                    v-model="tier.allowSharedExpenses"
+                    v-model="tier[flag.key]"
                     type="checkbox"
                     :disabled="editingId !== tier.id"
                   />
-                  {{ t('admin.shared_expenses') }}
-                </label>
-                <label>
-                  <input
-                    v-model="tier.allowAdvancedReporting"
-                    type="checkbox"
-                    :disabled="editingId !== tier.id"
-                  />
-                  {{ t('admin.advanced_reporting') }}
-                </label>
-                <label>
-                  <input
-                    v-model="tier.allowCustomCategories"
-                    type="checkbox"
-                    :disabled="editingId !== tier.id"
-                  />
-                  {{ t('admin.custom_categories') }}
-                </label>
-                <label>
-                  <input
-                    v-model="tier.prioritySupport"
-                    type="checkbox"
-                    :disabled="editingId !== tier.id"
-                  />
-                  {{ t('admin.priority_support') }}
-                </label>
-                <label>
-                  <input
-                    v-model="tier.allowMembers"
-                    type="checkbox"
-                    :disabled="editingId !== tier.id"
-                  />
-                  {{ t('admin.members_access') }}
-                </label>
-                <label>
-                  <input
-                    v-model="tier.allowHousehold"
-                    type="checkbox"
-                    :disabled="editingId !== tier.id"
-                  />
-                  {{ t('admin.household_access') }}
+                  <span>
+                    {{ t(`admin.tierFeatures.${flag.label}`) }}
+                    <small class="feature-hint">{{ t(`admin.tierFeatures.${flag.label}_hint`) }}</small>
+                  </span>
                 </label>
               </div>
             </div>
@@ -278,29 +241,12 @@
 
           <h3>{{ t('admin.features') }}</h3>
           <div class="checkbox-group">
-            <label>
-              <input v-model="newTier.allowSharedExpenses" type="checkbox" />
-              {{ t('admin.shared_expenses') }}
-            </label>
-            <label>
-              <input v-model="newTier.allowAdvancedReporting" type="checkbox" />
-              {{ t('admin.advanced_reporting') }}
-            </label>
-            <label>
-              <input v-model="newTier.allowCustomCategories" type="checkbox" />
-              {{ t('admin.custom_categories') }}
-            </label>
-            <label>
-              <input v-model="newTier.prioritySupport" type="checkbox" />
-              {{ t('admin.priority_support') }}
-            </label>
-            <label>
-              <input v-model="newTier.allowMembers" type="checkbox" />
-              {{ t('admin.members_access') }}
-            </label>
-            <label>
-              <input v-model="newTier.allowHousehold" type="checkbox" />
-              {{ t('admin.household_access') }}
+            <label v-for="flag in FEATURE_FLAGS" :key="flag.key">
+              <input v-model="newTier[flag.key]" type="checkbox" />
+              <span>
+                {{ t(`admin.tierFeatures.${flag.label}`) }}
+                <small class="feature-hint">{{ t(`admin.tierFeatures.${flag.label}_hint`) }}</small>
+              </span>
             </label>
           </div>
         </div>
@@ -332,16 +278,24 @@ interface SubscriptionTier {
   maxEnvelopes: number
   maxPaycheckJobs: number
   maxSharedHouseholds: number
-  allowSharedExpenses: boolean
-  allowAdvancedReporting: boolean
-  allowCustomCategories: boolean
-  prioritySupport: boolean
   allowMembers: boolean
   allowHousehold: boolean
+  allowBalanceHistory: boolean
+  allowPlanning: boolean
   description: string
   isActive: boolean
   updatedAt: string
 }
+
+type FeatureFlag = 'allowPlanning' | 'allowBalanceHistory' | 'allowMembers' | 'allowHousehold'
+
+// The flags the app checks, each with what it opens (admin.tierFeatures.*)
+const FEATURE_FLAGS: { key: FeatureFlag; label: string }[] = [
+  { key: 'allowPlanning', label: 'planning' },
+  { key: 'allowBalanceHistory', label: 'balanceHistory' },
+  { key: 'allowMembers', label: 'members' },
+  { key: 'allowHousehold', label: 'household' }
+]
 
 const tiers = ref<SubscriptionTier[]>([])
 const loading = ref(false)
@@ -357,12 +311,10 @@ const newTier = ref({
   maxEnvelopes: 0,
   maxPaycheckJobs: 0,
   maxSharedHouseholds: 0,
-  allowSharedExpenses: false,
-  allowAdvancedReporting: false,
-  allowCustomCategories: false,
-  prioritySupport: false,
   allowMembers: false,
   allowHousehold: false,
+  allowBalanceHistory: false,
+  allowPlanning: false,
   description: ''
 })
 
@@ -437,12 +389,10 @@ const saveEdit = async (tier: SubscriptionTier) => {
         maxEnvelopes: tier.maxEnvelopes,
         maxPaycheckJobs: tier.maxPaycheckJobs,
         maxSharedHouseholds: tier.maxSharedHouseholds,
-        allowSharedExpenses: tier.allowSharedExpenses,
-        allowAdvancedReporting: tier.allowAdvancedReporting,
-        allowCustomCategories: tier.allowCustomCategories,
-        prioritySupport: tier.prioritySupport,
         allowMembers: tier.allowMembers,
-        allowHousehold: tier.allowHousehold
+        allowHousehold: tier.allowHousehold,
+        allowBalanceHistory: tier.allowBalanceHistory,
+        allowPlanning: tier.allowPlanning
       })
     })
 
@@ -518,12 +468,10 @@ const resetNewTierForm = () => {
     maxEnvelopes: 0,
     maxPaycheckJobs: 0,
     maxSharedHouseholds: 0,
-    allowSharedExpenses: false,
-    allowAdvancedReporting: false,
-    allowCustomCategories: false,
-    prioritySupport: false,
     allowMembers: false,
     allowHousehold: false,
+    allowBalanceHistory: false,
+    allowPlanning: false,
     description: ''
   }
 }
@@ -655,15 +603,22 @@ const resetNewTierForm = () => {
 
 .checkbox-group label {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   font-size: 0.9rem;
   cursor: pointer;
   margin: 0;
 }
 
 .checkbox-group input[type="checkbox"] {
-  margin-right: 8px;
+  margin: 3px 8px 0 0;
   cursor: pointer;
+}
+
+.feature-hint {
+  display: block;
+  color: #64748b;
+  font-size: 0.8rem;
+  line-height: 1.35;
 }
 
 .tier-actions {
