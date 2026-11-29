@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { useAuth, paymentRoute } from '../composables/useAuth'
 import { billingApi, type BillingInterval, type PaidTier } from '../api/billing'
 import { LEGAL_VERSION } from '../legal/version'
-import { FALLBACK_PLANS, knownPlans, planFeatures, type PlanTier, type PublicPlan } from '../utils/plans'
+import { FALLBACK_PLANS, FREE_TIER, knownPlans, planFeatures, planIcon, planName, type PlanTier, type PublicPlan } from '../utils/plans'
 import AuthLayout from '../components/AuthLayout.vue'
 
 // Sign-up for a paid plan: the account is created here, then Karo's payment page opens (Stripe)
@@ -40,15 +40,17 @@ const canSubmit = computed(() =>
   form.value.agreeToTerms
 )
 
-// The plan from ?plan=pro|family (anything else is Free), with its prices and features from the tier configuration
-const TIERS: Record<string, PlanTier> = { free: 'Free', pro: 'Pro', family: 'Family' }
-const tier = computed<PlanTier>(() => TIERS[(route.query.plan as string)?.toLowerCase()] ?? 'Free')
-const paidTier = computed<PaidTier | null>(() => (tier.value === 'Free' ? null : tier.value))
-const isPaidPlan = computed(() => paidTier.value !== null)
-
+// The plan from ?plan=pro (any active plan's key, any case; anything else is Free), with its prices and features
+// from the tier configuration
 const plans = ref<PublicPlan[]>(FALLBACK_PLANS)
-const plan = computed(() => plans.value.find(p => p.tier === tier.value) ?? FALLBACK_PLANS[0])
-const features = computed(() => planFeatures(plan.value, t))
+const plan = computed(() => {
+  const wanted = String(route.query.plan ?? '').toLowerCase()
+  return plans.value.find(p => p.tier.toLowerCase() === wanted) ?? plans.value.find(p => p.tier === FREE_TIER) ?? FALLBACK_PLANS[0]
+})
+const tier = computed<PlanTier>(() => plan.value.tier)
+const paidTier = computed<PaidTier | null>(() => (tier.value === FREE_TIER ? null : tier.value))
+const isPaidPlan = computed(() => paidTier.value !== null)
+const features = computed(() => planFeatures(plan.value, t, plans.value, locale.value))
 
 const interval = ref<BillingInterval>(route.query.interval === 'year' ? 'year' : 'month')
 const yearlyAvailable = computed(() => !!plan.value.stripeAnnualPriceId)
@@ -122,14 +124,14 @@ onMounted(() => {
   <AuthLayout brand-on-mobile>
     <!-- Brand panel: the chosen plan, its price and what it includes -->
     <template #brand>
-      <h2 class="kauth-brand-title">{{ t('checkoutPage.heroTitle', { plan: t(`billing.tiers.${tier}`) }) }}</h2>
+      <h2 class="kauth-brand-title">{{ t('checkoutPage.heroTitle', { plan: planName(plan, locale) }) }}</h2>
       <p class="kauth-brand-subtitle">{{ t('checkoutPage.heroSubtitle') }}</p>
 
       <div class="kauth-glass plan">
         <div class="plan-head">
           <span class="plan-name">
-            <i class="mdi" :class="tier === 'Family' ? 'mdi-account-group' : tier === 'Pro' ? 'mdi-crown' : 'mdi-leaf'"></i>
-            {{ t(`billing.tiers.${tier}`) }}
+            <i class="mdi" :class="planIcon(plan)"></i>
+            {{ planName(plan, locale) }}
           </span>
           <span class="plan-price">{{ formatMoney(planPrice) }} <small>/ {{ perLabel }}</small></span>
         </div>

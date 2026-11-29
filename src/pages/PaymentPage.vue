@@ -4,12 +4,14 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { loadStripe, type StripeEmbeddedCheckout } from '@stripe/stripe-js'
 import { billingApi, billingErrorMessage, type BillingInterval, type PaidTier, type PlanPrice } from '../api/billing'
+import { planName } from '../utils/plans'
 
 const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 
-const tier = computed<PaidTier>(() => (route.query.tier === 'Family' ? 'Family' : 'Pro'))
+// Any paid plan key; the server refuses one that does not exist or is not sold
+const tier = computed<PaidTier>(() => (typeof route.query.tier === 'string' && route.query.tier ? route.query.tier : 'Pro'))
 const interval = computed<BillingInterval>(() => (route.query.interval === 'year' ? 'year' : 'month'))
 
 const plan = ref<PlanPrice | null>(null)
@@ -77,7 +79,7 @@ const cancel = () => router.push({ path: '/profile', query: { checkout: 'cancell
         </button>
 
         <p class="eyebrow">{{ t('payment.title') }}</p>
-        <h1>Karo {{ t(`billing.tiers.${tier}`) }}</h1>
+        <h1>Karo {{ planName(plan ?? { tier }, locale) }}</h1>
         <p v-if="price !== null" class="price">
           {{ formatMoney(price) }}
           <span>/ {{ interval === 'year' ? t('billing.perYear') : t('billing.perMonth') }}</span>

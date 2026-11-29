@@ -13,6 +13,8 @@
         </button>
       </div>
 
+      <p v-if="error" class="error-banner">{{ error }}</p>
+
       <div v-if="loading" class="loading">
         <i class="fas fa-spinner fa-spin"></i> {{ t('common.loading') }}...
       </div>
@@ -24,13 +26,37 @@
       <div v-else class="tiers-grid">
         <div v-for="tier in tiers" :key="tier.id" class="tier-card">
           <div class="tier-header">
-            <h3>{{ tier.tier }}</h3>
+            <h3>{{ planName(tier, locale) }} <small class="tier-key">{{ tier.tier }}</small></h3>
             <span class="badge" :class="{ 'badge-active': tier.isActive, 'badge-inactive': !tier.isActive }">
               {{ tier.isActive ? t('common.active') : t('common.inactive') }}
             </span>
           </div>
 
           <div class="tier-content">
+            <div class="identity-section">
+              <h4>{{ t('admin.plan_identity') }}</h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>{{ t('admin.name_fr') }}</label>
+                  <input v-model.trim="tier.nameFr" type="text" maxlength="50" :disabled="editingId !== tier.id" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label>{{ t('admin.name_en') }}</label>
+                  <input v-model.trim="tier.nameEn" type="text" maxlength="50" :disabled="editingId !== tier.id" class="form-control" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>{{ t('admin.sort_order') }}</label>
+                  <input v-model.number="tier.sortOrder" type="number" :disabled="editingId !== tier.id" class="form-control" />
+                </div>
+                <label class="inline-check">
+                  <input v-model="tier.isFeatured" type="checkbox" :disabled="editingId !== tier.id" />
+                  <span>{{ t('admin.featured') }}</span>
+                </label>
+              </div>
+            </div>
+
             <div class="pricing-section">
               <h4>{{ t('admin.pricing') }}</h4>
               <div class="form-group">
@@ -53,7 +79,7 @@
                   class="form-control"
                 />
               </div>
-              <template v-if="tier.tier !== 'Free'">
+              <template v-if="tier.tier !== FREE_TIER">
                 <div class="form-group">
                   <label>{{ t('billing.stripeMonthlyPriceId') }}</label>
                   <input
@@ -110,19 +136,30 @@
             </div>
 
             <div class="features-section">
-              <h4>{{ t('admin.features') }}</h4>
+              <h4>{{ t('admin.plan_options') }}</h4>
               <div class="checkbox-group">
-                <label v-for="flag in FEATURE_FLAGS" :key="flag.key">
+                <label v-for="feature in PLAN_FEATURES" :key="feature">
                   <input
-                    v-model="tier[flag.key]"
+                    v-model="tier.features"
+                    :value="feature"
                     type="checkbox"
                     :disabled="editingId !== tier.id"
                   />
                   <span>
-                    {{ t(`admin.tierFeatures.${flag.label}`) }}
-                    <small class="feature-hint">{{ t(`admin.tierFeatures.${flag.label}_hint`) }}</small>
+                    {{ t(`admin.tierFeatures.${feature}`) }}
+                    <small class="feature-hint">{{ t(`admin.tierFeatures.${feature}_hint`) }}</small>
                   </span>
                 </label>
+              </div>
+              <div v-if="tier.features.includes('Members')" class="form-group member-tier">
+                <label>{{ t('admin.member_tier') }}</label>
+                <select v-model="tier.memberTier" :disabled="editingId !== tier.id" class="form-control">
+                  <option :value="null">{{ t('admin.member_tier_none') }}</option>
+                  <option v-for="other in tiers.filter(p => p.tier !== tier.tier)" :key="other.tier" :value="other.tier">
+                    {{ planName(other, locale) }}
+                  </option>
+                </select>
+                <small class="feature-hint">{{ t('admin.member_tier_hint') }}</small>
               </div>
             </div>
 
@@ -159,13 +196,14 @@
             >
               <i class="fas fa-times"></i> {{ t('common.cancel') }}
             </button>
-            <button
-              class="btn btn-sm btn-danger"
-              @click="deleteTier(tier)"
-              v-if="tier.isActive"
-            >
-              <i class="fas fa-trash"></i> {{ t('admin.deactivate') }}
-            </button>
+            <template v-if="tier.tier !== FREE_TIER && editingId !== tier.id">
+              <button v-if="tier.isActive" class="btn btn-sm btn-danger" @click="setActive(tier, false)">
+                <i class="fas fa-trash"></i> {{ t('admin.deactivate') }}
+              </button>
+              <button v-else class="btn btn-sm btn-success" @click="setActive(tier, true)">
+                <i class="fas fa-check"></i> {{ t('admin.activate') }}
+              </button>
+            </template>
           </div>
         </div>
       </div>
@@ -182,30 +220,50 @@
         </div>
 
         <div class="modal-body">
-          <div class="form-group">
-            <label>Tier Name</label>
-            <select v-model="newTier.tier" class="form-control">
-              <option value="">{{ t('common.select') }}...</option>
-              <option value="Startup">Startup</option>
-              <option value="Professional">Professional</option>
-              <option value="Enterprise">Enterprise</option>
-              <option value="Custom">Custom</option>
-            </select>
-          </div>
+          <p v-if="error" class="error-banner">{{ error }}</p>
 
           <div class="form-group">
-            <label>{{ t('admin.monthly_price') }}</label>
-            <input v-model.number="newTier.monthlyPrice" type="number" step="0.01" class="form-control" />
+            <label>{{ t('admin.plan_key') }}</label>
+            <input v-model.trim="newTier.tier" type="text" maxlength="30" class="form-control" />
+            <small class="feature-hint">{{ t('admin.plan_key_hint') }}</small>
           </div>
 
-          <div class="form-group">
-            <label>{{ t('admin.annual_price') }}</label>
-            <input v-model.number="newTier.annualPrice" type="number" step="0.01" class="form-control" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>{{ t('admin.name_fr') }}</label>
+              <input v-model.trim="newTier.nameFr" type="text" maxlength="50" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>{{ t('admin.name_en') }}</label>
+              <input v-model.trim="newTier.nameEn" type="text" maxlength="50" class="form-control" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>{{ t('admin.sort_order') }}</label>
+              <input v-model.number="newTier.sortOrder" type="number" class="form-control" />
+            </div>
+            <label class="inline-check">
+              <input v-model="newTier.isFeatured" type="checkbox" />
+              <span>{{ t('admin.featured') }}</span>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>{{ t('admin.monthly_price') }}</label>
+              <input v-model.number="newTier.monthlyPrice" type="number" step="0.01" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>{{ t('admin.annual_price') }}</label>
+              <input v-model.number="newTier.annualPrice" type="number" step="0.01" class="form-control" />
+            </div>
           </div>
 
           <div class="form-group">
             <label>{{ t('admin.description') }}</label>
-            <textarea v-model="newTier.description" class="form-control" rows="3"></textarea>
+            <textarea v-model="newTier.description" class="form-control" rows="2"></textarea>
           </div>
 
           <h3>{{ t('admin.limits_unlimited') }}</h3>
@@ -226,15 +284,23 @@
             </div>
           </div>
 
-          <h3>{{ t('admin.features') }}</h3>
+          <h3>{{ t('admin.plan_options') }}</h3>
           <div class="checkbox-group">
-            <label v-for="flag in FEATURE_FLAGS" :key="flag.key">
-              <input v-model="newTier[flag.key]" type="checkbox" />
+            <label v-for="feature in PLAN_FEATURES" :key="feature">
+              <input v-model="newTier.features" :value="feature" type="checkbox" />
               <span>
-                {{ t(`admin.tierFeatures.${flag.label}`) }}
-                <small class="feature-hint">{{ t(`admin.tierFeatures.${flag.label}_hint`) }}</small>
+                {{ t(`admin.tierFeatures.${feature}`) }}
+                <small class="feature-hint">{{ t(`admin.tierFeatures.${feature}_hint`) }}</small>
               </span>
             </label>
+          </div>
+          <div v-if="newTier.features.includes('Members')" class="form-group member-tier">
+            <label>{{ t('admin.member_tier') }}</label>
+            <select v-model="newTier.memberTier" class="form-control">
+              <option :value="null">{{ t('admin.member_tier_none') }}</option>
+              <option v-for="other in tiers" :key="other.tier" :value="other.tier">{{ planName(other, locale) }}</option>
+            </select>
+            <small class="feature-hint">{{ t('admin.member_tier_hint') }}</small>
           </div>
         </div>
 
@@ -251,12 +317,18 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { apiUrl } from '../api/client'
+import { FREE_TIER, PLAN_FEATURES, planName } from '../utils/plans'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
+// A plan as the admin sees it: every field of the tier configuration
 interface SubscriptionTier {
   id: string
   tier: string
+  nameFr: string
+  nameEn: string
+  sortOrder: number
+  isFeatured: boolean
   monthlyPrice: number
   annualPrice: number
   stripeMonthlyPriceId: string | null
@@ -264,76 +336,72 @@ interface SubscriptionTier {
   maxAccounts: number
   maxEnvelopes: number
   maxPaycheckJobs: number
-  allowMembers: boolean
-  allowHousehold: boolean
-  allowBalanceHistory: boolean
-  allowPlanning: boolean
+  features: string[]
+  memberTier: string | null
   description: string
   isActive: boolean
   updatedAt: string
 }
 
-type FeatureFlag = 'allowPlanning' | 'allowBalanceHistory' | 'allowMembers' | 'allowHousehold'
-
-// The flags the app checks, each with what it opens (admin.tierFeatures.*)
-const FEATURE_FLAGS: { key: FeatureFlag; label: string }[] = [
-  { key: 'allowPlanning', label: 'planning' },
-  { key: 'allowBalanceHistory', label: 'balanceHistory' },
-  { key: 'allowMembers', label: 'members' },
-  { key: 'allowHousehold', label: 'household' }
-]
-
 const tiers = ref<SubscriptionTier[]>([])
 const loading = ref(false)
+const error = ref<string | null>(null)
 const editingId = ref<string | null>(null)
 const showCreateModal = ref(false)
 const originalTier = ref<SubscriptionTier | null>(null)
 
-const newTier = ref({
+const emptyTier = () => ({
   tier: '',
+  nameFr: '',
+  nameEn: '',
+  sortOrder: 10,
+  isFeatured: false,
   monthlyPrice: 0,
   annualPrice: 0,
   maxAccounts: 0,
   maxEnvelopes: 0,
   maxPaycheckJobs: 0,
-  allowMembers: false,
-  allowHousehold: false,
-  allowBalanceHistory: false,
-  allowPlanning: false,
+  features: [] as string[],
+  memberTier: null as string | null,
   description: ''
 })
+
+const newTier = ref(emptyTier())
+
+const authHeaders = (json = false): Record<string, string> => ({
+  Authorization: `Bearer ${localStorage.getItem('token')}`,
+  ...(json ? { 'Content-Type': 'application/json' } : {})
+})
+
+// The server answers { error } on a refused change
+const failure = async (response: Response) => {
+  const body = await response.json().catch(() => null)
+  error.value = t('admin.plan_save_failed', { error: body?.error ?? response.statusText })
+}
+
+const byRank = (a: SubscriptionTier, b: SubscriptionTier) => a.sortOrder - b.sortOrder
+
+// Lowest rank first, the inactive plans too (an admin can put one back on sale)
+const loadTiers = async () => {
+  const response = await fetch(apiUrl('/admin/subscription-tier-configurations?includeInactive=true'), { headers: authHeaders() })
+  if (response.ok) tiers.value = await response.json()
+}
 
 onMounted(async () => {
   loading.value = true
   try {
-    const token = localStorage.getItem('token')
-    const response = await fetch(apiUrl('/admin/subscription-tier-configurations'), {
-      headers: { 'Authorization': `Bearer ${token}` }
-    })
-    if (response.ok) {
-      tiers.value = await response.json()
+    await loadTiers()
 
-      // If no tiers found, initialize defaults
-      if (tiers.value.length === 0) {
-        console.log('No tiers found, initializing defaults...')
-        const initResponse = await fetch(apiUrl('/admin/subscription-tier-configurations/initialize'), {
-          method: 'POST',
-          headers: { 'Authorization': `Bearer ${token}` }
-        })
-
-        if (initResponse.ok) {
-          // Reload tiers after initialization
-          const reloadResponse = await fetch(apiUrl('/admin/subscription-tier-configurations'), {
-            headers: { 'Authorization': `Bearer ${token}` }
-          })
-          if (reloadResponse.ok) {
-            tiers.value = await reloadResponse.json()
-          }
-        }
-      }
+    // If no tiers found, initialize defaults
+    if (tiers.value.length === 0) {
+      const initResponse = await fetch(apiUrl('/admin/subscription-tier-configurations/initialize'), {
+        method: 'POST',
+        headers: authHeaders()
+      })
+      if (initResponse.ok) await loadTiers()
     }
-  } catch (error) {
-    console.error('Error loading tier configurations:', error)
+  } catch (err) {
+    console.error('Error loading tier configurations:', err)
   } finally {
     loading.value = false
   }
@@ -342,6 +410,7 @@ onMounted(async () => {
 const startEdit = (tier: SubscriptionTier) => {
   originalTier.value = JSON.parse(JSON.stringify(tier))
   editingId.value = tier.id
+  error.value = null
 }
 
 const cancelEdit = () => {
@@ -356,106 +425,87 @@ const cancelEdit = () => {
 }
 
 const saveEdit = async (tier: SubscriptionTier) => {
+  error.value = null
   try {
-    const token = localStorage.getItem('token')
     const response = await fetch(apiUrl(`/admin/subscription-tier-configurations/${tier.tier}`), {
       method: 'PUT',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      },
+      headers: authHeaders(true),
       body: JSON.stringify({
+        nameFr: tier.nameFr,
+        nameEn: tier.nameEn,
+        sortOrder: tier.sortOrder,
+        isFeatured: tier.isFeatured,
+        description: tier.description,
         monthlyPrice: tier.monthlyPrice,
         annualPrice: tier.annualPrice,
-        // Blank clears a price (the backend reads null as unchanged)
+        // Blank clears a price or the member plan (the backend reads null as unchanged)
         stripeMonthlyPriceId: tier.stripeMonthlyPriceId ?? '',
         stripeAnnualPriceId: tier.stripeAnnualPriceId ?? '',
         maxAccounts: tier.maxAccounts,
         maxEnvelopes: tier.maxEnvelopes,
         maxPaycheckJobs: tier.maxPaycheckJobs,
-        allowMembers: tier.allowMembers,
-        allowHousehold: tier.allowHousehold,
-        allowBalanceHistory: tier.allowBalanceHistory,
-        allowPlanning: tier.allowPlanning
+        features: tier.features,
+        memberTier: tier.memberTier ?? ''
       })
     })
 
     if (response.ok) {
-      console.log('Tier configuration updated successfully')
+      const saved: SubscriptionTier = await response.json()
+      const index = tiers.value.findIndex(t => t.id === saved.id)
+      if (index !== -1) tiers.value[index] = saved
+      tiers.value.sort(byRank)
       editingId.value = null
       originalTier.value = null
     } else {
-      console.error('Failed to update tier configuration')
-      cancelEdit()
+      await failure(response)
     }
-  } catch (error) {
-    console.error('Error updating tier configuration:', error)
-    cancelEdit()
+  } catch (err) {
+    console.error('Error updating tier configuration:', err)
+    error.value = t('admin.plan_save_failed', { error: String(err) })
   }
 }
 
 const createTier = async () => {
+  error.value = null
   try {
-    const token = localStorage.getItem('token')
     const response = await fetch(apiUrl('/admin/subscription-tier-configurations'), {
       method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      },
+      headers: authHeaders(true),
       body: JSON.stringify(newTier.value)
     })
 
     if (response.ok) {
-      const createdTier = await response.json()
-      tiers.value.push(createdTier)
+      tiers.value.push(await response.json())
+      tiers.value.sort(byRank)
       showCreateModal.value = false
-      resetNewTierForm()
-      console.log('Tier created successfully')
+      newTier.value = emptyTier()
     } else {
-      console.error('Failed to create tier')
+      await failure(response)
     }
-  } catch (error) {
-    console.error('Error creating tier:', error)
+  } catch (err) {
+    console.error('Error creating tier:', err)
+    error.value = t('admin.plan_save_failed', { error: String(err) })
   }
 }
 
-const deleteTier = async (tier: SubscriptionTier) => {
-  if (!confirm(`Are you sure you want to deactivate ${tier.tier} tier?`)) {
-    return
-  }
-
+// Off sale, or back on sale: the subscribers of an inactive plan keep it
+const setActive = async (tier: SubscriptionTier, active: boolean) => {
+  if (!active && !confirm(`${t('admin.deactivate')} : ${planName(tier, locale.value)} ?`)) return
+  error.value = null
   try {
-    const token = localStorage.getItem('token')
     const response = await fetch(apiUrl(`/admin/subscription-tier-configurations/${tier.tier}`), {
-      method: 'DELETE',
-      headers: { 'Authorization': `Bearer ${token}` }
+      method: 'PUT',
+      headers: authHeaders(true),
+      body: JSON.stringify({ isActive: active })
     })
-
     if (response.ok) {
-      tier.isActive = false
-      console.log('Tier deactivated successfully')
+      tier.isActive = active
     } else {
-      console.error('Failed to deactivate tier')
+      await failure(response)
     }
-  } catch (error) {
-    console.error('Error deactivating tier:', error)
-  }
-}
-
-const resetNewTierForm = () => {
-  newTier.value = {
-    tier: '',
-    monthlyPrice: 0,
-    annualPrice: 0,
-    maxAccounts: 0,
-    maxEnvelopes: 0,
-    maxPaycheckJobs: 0,
-    allowMembers: false,
-    allowHousehold: false,
-    allowBalanceHistory: false,
-    allowPlanning: false,
-    description: ''
+  } catch (err) {
+    console.error('Error changing tier state:', err)
+    error.value = t('admin.plan_save_failed', { error: String(err) })
   }
 }
 </script>
@@ -543,6 +593,7 @@ const resetNewTierForm = () => {
   margin-bottom: 15px;
 }
 
+.identity-section,
 .pricing-section,
 .limits-section,
 .features-section,
@@ -550,6 +601,7 @@ const resetNewTierForm = () => {
   margin-bottom: 15px;
 }
 
+.identity-section h4,
 .pricing-section h4,
 .limits-section h4,
 .features-section h4,
@@ -595,6 +647,34 @@ const resetNewTierForm = () => {
 .checkbox-group input[type="checkbox"] {
   margin: 3px 8px 0 0;
   cursor: pointer;
+}
+
+.tier-key {
+  margin-left: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.inline-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+.member-tier {
+  margin-top: 12px;
+}
+
+.error-banner {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
 }
 
 .feature-hint {

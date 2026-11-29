@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 
 interface TierBadge {
-  tier: 'Free' | 'Pro' | 'Family'
+  tier: string
   price?: string
 }
 

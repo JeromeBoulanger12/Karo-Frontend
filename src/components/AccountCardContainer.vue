@@ -9,6 +9,7 @@ import HelpTip from './HelpTip.vue'
 import { useI18n } from 'vue-i18n'
 import type { EnvelopeSummary } from '../utils/envelopes'
 import { accountTypeKey, canTransferBetween, isCreditAccount, showsSurplus } from '../utils/accounts'
+import { hasFeature } from '../utils/plans'
 
 interface Account {
   id: string
@@ -102,12 +103,12 @@ const isExpanded = ref(false)
 const showHistory = ref(false)
 
 // Balance history visuals are part of the paid tiers; provided by App.vue from the subscription
-const subscriptionFeatures = inject('subscriptionFeatures', ref({ allowBalanceHistory: false, allowPlanning: false }))
-const canShowHistory = computed(() => !!subscriptionFeatures.value.allowBalanceHistory)
+const subscriptionFeatures = inject('subscriptionFeatures', ref({ features: [] as string[] }))
+const canShowHistory = computed(() => hasFeature(subscriptionFeatures.value, 'BalanceHistory'))
 
 // Free plan: the envelopes stay in their order but cannot be dragged. Declared after subscriptionFeatures,
 // because the watch below reads it during setup.
-const canArrange = computed(() => !!subscriptionFeatures.value.allowPlanning)
+const canArrange = computed(() => hasFeature(subscriptionFeatures.value, 'EnvelopeCustomization'))
 watch(canArrange, (allowed) => sortable?.option('disabled', !allowed))
 
 const accountBalance = computed(() => {
@@ -120,7 +121,7 @@ const isCredit = computed(() => isCreditAccount(props.account.type))
 const showSurplus = computed(() => showsSurplus(props.account.type))
 
 // Transfers are a paid-tier feature, and never from a credit card or another debt account
-const canTransfer = computed(() => !!subscriptionFeatures.value.allowPlanning && canTransferBetween(props.account.type))
+const canTransfer = computed(() => hasFeature(subscriptionFeatures.value, 'Transfers') && canTransferBetween(props.account.type))
 
 // The account type in the user's language; an unknown type is shown as it is
 const typeLabel = computed(() => {

@@ -5,7 +5,7 @@ import { useAuth } from '../composables/useAuth'
 import { resetRedirectFlag } from '../api/client'
 import { billingApi } from '../api/billing'
 import { LEGAL_VERSION } from '../legal/version'
-import { FALLBACK_PLANS, knownPlans, planFeatures, type PublicPlan } from '../utils/plans'
+import { FALLBACK_PLANS, FREE_TIER, knownPlans, planFeatures, planName, type PublicPlan } from '../utils/plans'
 import AuthLayout from '../components/AuthLayout.vue'
 
 const { t, locale } = useI18n()
@@ -30,8 +30,8 @@ const canSubmit = computed(() =>
 
 // The Free plan as configured in the admin, shown in the brand panel
 const plans = ref<PublicPlan[]>(FALLBACK_PLANS)
-const freePlan = computed(() => plans.value.find(p => p.tier === 'Free') ?? FALLBACK_PLANS[0])
-const freeFeatures = computed(() => planFeatures(freePlan.value, t))
+const freePlan = computed(() => plans.value.find(p => p.tier === FREE_TIER) ?? FALLBACK_PLANS[0])
+const freeFeatures = computed(() => planFeatures(freePlan.value, t, plans.value, locale.value))
 
 const handleSignup = async () => {
   if (!canSubmit.value) return
@@ -68,7 +68,7 @@ onMounted(() => {
 
       <div class="kauth-glass plan">
         <div class="plan-head">
-          <span class="plan-name">{{ t('billing.tiers.Free') }}</span>
+          <span class="plan-name">{{ planName(freePlan, locale) }}</span>
           <span class="plan-price">0 $ <small>{{ t('signupPage.forever') }}</small></span>
         </div>
         <ul class="plan-features">

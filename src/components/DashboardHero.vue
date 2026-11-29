@@ -15,7 +15,8 @@ interface Money {
 const props = defineProps<{
   available: Money | null
   nextPayday: { date: string; amount: Money | null; name: string } | null
-  tier: 'Free' | 'Pro' | 'Family'
+  tier: string
+  planName?: string
   showDeposit: boolean
 }>()
 
@@ -74,7 +75,7 @@ const availableText = computed(() =>
         <KButton v-if="tier === 'Free'" variant="white" size="sm" to="/profile#abonnement" icon="mdi-star">
           {{ t('dashboardPage.hero.upgrade') }}
         </KButton>
-        <span v-else class="plan-pill"><i class="mdi mdi-star"></i> {{ t('dashboardPage.hero.plan', { tier }) }}</span>
+        <span v-else class="plan-pill"><i class="mdi mdi-star"></i> {{ t('dashboardPage.hero.plan', { tier: planName || tier }) }}</span>
         <KButton variant="glass" size="sm" to="/faq" icon="mdi-help-circle-outline">{{ t('faq.link') }}</KButton>
         <KButton v-if="showDeposit" variant="white" size="sm" icon="mdi-plus-circle" @click="emit('deposit')">
           {{ t('dashboardPage.actions.depositPaycheck') }}

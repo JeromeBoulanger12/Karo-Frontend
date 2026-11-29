@@ -2,6 +2,7 @@
 import { ref, computed, watch, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatRuleAmount, type DistributionRule } from '../utils/distributionRules'
+import { hasFeature } from '../utils/plans'
 
 interface Job {
   id?: string
@@ -24,8 +25,8 @@ interface JobSavePayload extends Omit<Job, 'fixedAmount'> {
 const validationError = ref<string>('')
 
 // Fixed pay: deposited automatically on each payday, instead of entered by hand (paid plans only)
-const subscriptionFeatures = inject('subscriptionFeatures', ref({ allowPlanning: false }))
-const canUseFixedPay = computed(() => !!subscriptionFeatures.value.allowPlanning)
+const subscriptionFeatures = inject('subscriptionFeatures', ref({ features: [] as string[] }))
+const canUseFixedPay = computed(() => hasFeature(subscriptionFeatures.value, 'AutomaticPaychecks'))
 const isIrregular = computed(() => formData.value.frequency === 'irregular')
 const fixedPayEnabled = ref(false)
 const fixedPayAmount = ref<number | null>(null)

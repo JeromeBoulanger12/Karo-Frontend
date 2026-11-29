@@ -26,6 +26,7 @@ import { jobsApi } from '../api/jobs'
 import { dashboardAPI } from '../api/dashboard'
 import { isBillPurpose } from '../utils/envelopes'
 import { isCreditAccount } from '../utils/accounts'
+import { FREE_TIER, hasFeature, planName } from '../utils/plans'
 import PlanningCalendar from '../components/PlanningCalendar.vue'
 import '../styles/dashboard.css'
 
@@ -105,9 +106,9 @@ const accountSurpluses = computed(() => {
   })
 })
 
-// The planning calendar is a paid-tier feature, provided by App.vue
-const subscriptionFeatures = inject('subscriptionFeatures', ref({ allowPlanning: false }))
-const canPlan = computed(() => !!subscriptionFeatures.value.allowPlanning)
+// The plan the user gets, provided by App.vue. The planning calendar comes with the alerts option
+const subscriptionFeatures = inject('subscriptionFeatures', ref({ tier: '', nameFr: '', nameEn: '', features: [] as string[] }))
+const canPlan = computed(() => hasFeature(subscriptionFeatures.value, 'Notifications'))
 
 // Inputs for the calendar: bills with their schedule, and jobs with their last paycheck
 const calendarBills = computed(() =>
@@ -146,18 +147,11 @@ const heroNextPayday = computed(() => {
   return { date: next.nextPaydayDate as string, amount: next.fixedAmount ?? next.lastPaycheck?.amount ?? null, name: next.name as string }
 })
 
-const tierBadge = computed(() => {
-  const tier = dashboardStats.value?.subscriptionTier || 'Free'
-  const priceMap: Record<string, string> = {
-    Free: '$0',
-    Pro: t('dashboardPage.tierPrice.pro'),
-    Family: t('dashboardPage.tierPrice.family')
-  }
-  return {
-    tier: tier as 'Free' | 'Pro' | 'Family',
-    price: priceMap[tier] || '$0'
-  }
-})
+// The plan shown in the hero: Free offers the upgrade instead
+const heroPlan = computed(() => ({
+  tier: subscriptionFeatures.value.tier || FREE_TIER,
+  name: planName(subscriptionFeatures.value, locale.value)
+}))
 
 // Group envelopes by account
 const getAccountEnvelopes = (accountId: string) => {
@@ -776,7 +770,8 @@ onMounted(() => {
       <DashboardHero
         :available="heroAvailable"
         :next-payday="heroNextPayday"
-        :tier="tierBadge.tier"
+        :tier="heroPlan.tier"
+        :plan-name="heroPlan.name"
         :show-deposit="!hasAutomaticPaycheck"
         @deposit="openDepositPaycheckModal"
       />
