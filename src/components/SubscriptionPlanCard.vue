@@ -90,7 +90,7 @@ const manage = async () => {
 </script>
 
 <template>
-  <div class="card">
+  <div id="abonnement" class="card">
     <div class="card-header">
       <i class="mdi mdi-star"></i>
       <h2>{{ t('profile.subscription') }}</h2>
