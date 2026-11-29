@@ -72,8 +72,8 @@ const availableText = computed(() =>
       </div>
       <div class="hero-actions">
         <span class="plan-pill"><i class="mdi mdi-star"></i> {{ t('dashboardPage.hero.plan', { tier }) }}</span>
-        <KButton variant="ghost" size="sm" to="/faq" icon="mdi-help-circle-outline" class="on-dark">{{ t('faq.link') }}</KButton>
-        <KButton v-if="showDeposit" size="sm" icon="mdi-plus-circle" class="on-dark-primary" @click="emit('deposit')">
+        <KButton variant="glass" size="sm" to="/faq" icon="mdi-help-circle-outline">{{ t('faq.link') }}</KButton>
+        <KButton v-if="showDeposit" variant="white" size="sm" icon="mdi-plus-circle" @click="emit('deposit')">
           {{ t('dashboardPage.actions.depositPaycheck') }}
         </KButton>
       </div>
@@ -178,22 +178,6 @@ h1 {
   border: 1px solid rgba(255, 255, 255, 0.25);
   font-size: 0.8rem;
   font-weight: 600;
-}
-
-/* The shared buttons, on a dark background */
-.hero :deep(.on-dark) {
-  color: #ffffff;
-}
-
-.hero :deep(.on-dark:hover) {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-}
-
-.hero :deep(.on-dark-primary) {
-  color: #1e3a8a;
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
 }
 
 .tiles {

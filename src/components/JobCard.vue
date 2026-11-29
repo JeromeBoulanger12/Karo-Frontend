@@ -231,13 +231,13 @@ const formatDate = (dateString: string | undefined) => {
 
     <div class="job-actions">
       <!-- With a fixed pay the paycheck arrives on its own: no manual deposit -->
-      <KButton v-if="!job.fixedAmount" size="sm" icon="mdi-plus" @click="emit('deposit', job)">
+      <KButton v-if="!job.fixedAmount" variant="white" size="sm" icon="mdi-plus" @click="emit('deposit', job)">
         {{ t('jobCard.deposit') }}
       </KButton>
-      <KButton v-else size="sm" icon="mdi-tune-variant" @click="emit('adjust', job)">
+      <KButton v-else variant="white" size="sm" icon="mdi-tune-variant" @click="emit('adjust', job)">
         {{ t('jobCard.adjust') }}
       </KButton>
-      <KButton variant="secondary" size="sm" icon="mdi-pencil" @click="emit('edit', job)">
+      <KButton variant="glass" size="sm" icon="mdi-pencil" @click="emit('edit', job)">
         {{ t('common.edit') }}
       </KButton>
     </div>
@@ -245,20 +245,33 @@ const formatDate = (dateString: string | undefined) => {
 </template>
 
 <style scoped>
-
+/* The job card wears the hero's gradient: white text, glass chips, solid light chips for what must pop */
 .job-card {
-  background: white;
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-deep);
+  color: #ffffff;
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base);
+  box-shadow: var(--shadow-xl);
 }
 
-.job-card:hover {
-  box-shadow: var(--shadow-md);
+.job-card::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 70%;
+  height: 90%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), transparent);
+  pointer-events: none;
+}
+
+.job-card > * {
+  position: relative;
 }
 
 .job-header {
@@ -270,8 +283,9 @@ const formatDate = (dateString: string | undefined) => {
 
 .job-name {
   font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
   flex: 1;
   display: flex;
   align-items: center;
@@ -287,11 +301,11 @@ const formatDate = (dateString: string | undefined) => {
 .btn-star {
   background: transparent;
   border: none;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
   font-size: 1.25rem;
   padding: 0;
-  transition: all 0.3s ease;
+  transition: color var(--transition-fast), transform var(--transition-fast);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -300,12 +314,12 @@ const formatDate = (dateString: string | undefined) => {
 }
 
 .btn-star:hover {
-  color: #f59e0b;
+  color: #fbbf24;
   transform: scale(1.1);
 }
 
 .btn-star.is-main {
-  color: #f59e0b;
+  color: #fbbf24;
 }
 
 .badge-main {
@@ -315,9 +329,9 @@ const formatDate = (dateString: string | undefined) => {
   padding: 0.25rem 0.5rem;
   background: #fef3c7;
   color: #92400e;
-  border-radius: 4px;
+  border-radius: 999px;
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -333,8 +347,9 @@ const formatDate = (dateString: string | undefined) => {
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
   white-space: nowrap;
 }
 
@@ -342,31 +357,34 @@ const formatDate = (dateString: string | undefined) => {
   font-size: 0.75rem;
 }
 
+/* Amount and date side by side; the date goes under the amount when the column is too narrow */
 .job-amount {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem 1rem;
   padding: 1rem 0;
-  border-top: 1px solid var(--border-light);
-  border-bottom: 1px solid var(--border-light);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .job-label {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .job-value {
   font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .job-value-empty {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .job-last-amount {
@@ -380,7 +398,7 @@ const formatDate = (dateString: string | undefined) => {
   white-space: nowrap;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .job-details {
@@ -388,7 +406,7 @@ const formatDate = (dateString: string | undefined) => {
   flex-direction: column;
   gap: 0.5rem;
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .job-rules {
@@ -411,7 +429,7 @@ const formatDate = (dateString: string | undefined) => {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .job-rule-row strong {
@@ -423,7 +441,7 @@ const formatDate = (dateString: string | undefined) => {
   width: calc(100% + 0.5rem);
   background: none;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 0.125rem 0.25rem;
   margin: 0 -0.25rem;
   font: inherit;
@@ -432,14 +450,14 @@ const formatDate = (dateString: string | undefined) => {
 }
 
 .job-rule-button i {
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.7);
   opacity: 0;
   transition: opacity 0.15s ease;
 }
 
 .job-rule-button:hover,
 .job-rule-button:focus-visible {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .job-rule-button:hover i,
@@ -459,19 +477,19 @@ const formatDate = (dateString: string | undefined) => {
   flex-direction: column;
   gap: 0.25rem;
   padding-top: 0.5rem;
-  border-top: 1px dashed var(--border);
+  border-top: 1px dashed rgba(255, 255, 255, 0.35);
 }
 
 .job-preview-total strong {
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .job-preview-surplus.is-surplus strong {
-  color: var(--success);
+  color: #a7f3d0;
 }
 
 .job-preview-surplus.is-deficit strong {
-  color: var(--danger, #dc2626);
+  color: #fecaca;
 }
 
 .job-preview-surplus.is-deficit strong::before {
@@ -481,7 +499,7 @@ const formatDate = (dateString: string | undefined) => {
 .job-preview-hint {
   margin: 0;
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .job-rules-empty {
@@ -489,7 +507,7 @@ const formatDate = (dateString: string | undefined) => {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  color: var(--warning, #b45309);
+  color: #fde68a;
 }
 
 .job-detail-item {
@@ -498,8 +516,12 @@ const formatDate = (dateString: string | undefined) => {
 }
 
 .job-detail-item strong {
-  color: var(--text-primary);
+  color: #ffffff;
   font-weight: 600;
+}
+
+.job-detail-item.fixed-pay strong {
+  color: #a7f3d0;
 }
 
 /* The card sits in the narrow paycheck column: when both buttons do not fit side by side, the second one
@@ -527,8 +549,5 @@ const formatDate = (dateString: string | undefined) => {
   .job-actions {
     flex-direction: column;
   }
-}
-.job-detail-item.fixed-pay strong {
-  color: var(--success);
 }
 </style>

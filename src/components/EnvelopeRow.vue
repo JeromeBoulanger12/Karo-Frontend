@@ -217,5 +217,11 @@ const statusLines = computed(() => {
   .row-status {
     grid-column: 1 / -1;
   }
+
+  /* The pencil stays beside the name instead of ending up alone on a last row */
+  .edit-button {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 </style>
