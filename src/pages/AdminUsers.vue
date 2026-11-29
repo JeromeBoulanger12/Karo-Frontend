@@ -82,8 +82,8 @@
                 </span>
               </td>
               <td>
-                <span class="tier-badge" :class="user.subscriptionTier.toLowerCase()">
-                  {{ user.subscriptionTier }}
+                <span class="tier-badge" :class="tierKind(user.subscriptionTier)">
+                  {{ tierName(user.subscriptionTier) }}
                 </span>
                 <span
                   v-if="user.isManualAccess"
@@ -214,7 +214,7 @@
             <div class="form-group">
               <label>{{ t('admin.subscription_tier') }}</label>
               <select v-model="editTier">
-                <option v-for="tier in TIERS" :key="tier" :value="tier">{{ tier }}</option>
+                <option v-for="plan in allPlans" :key="plan.tier" :value="plan.tier">{{ planName(plan, locale) }}</option>
               </select>
             </div>
             <div v-if="editTier !== 'Free'" class="form-group">
@@ -257,8 +257,17 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { apiUrl } from '../api/client'
+import { billingApi, type PlanPrice } from '../api/billing'
+import { planKind, planName } from '../utils/plans'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+// Every plan, the inactive ones too: an admin may grant a plan before it is on sale
+const allPlans = ref<PlanPrice[]>([])
+billingApi.getAllPlans().then(plans => (allPlans.value = plans)).catch(() => {})
+const planOf = (tier: string) => allPlans.value.find(p => p.tier === tier) ?? { tier, features: [] }
+const tierName = (tier: string) => planName(planOf(tier), locale.value)
+const tierKind = (tier: string) => planKind(planOf(tier))
 
 const loading = ref(true)
 const searchQuery = ref('')
@@ -361,7 +370,6 @@ const openAddUserModal = () => {
 }
 
 // User modal: details (view) or subscription tier change (edit)
-const TIERS = ['Free', 'Pro', 'Family']
 const selectedUser = ref<any>(null)
 const modalMode = ref<'view' | 'edit'>('view')
 const editTier = ref('')
@@ -572,12 +580,12 @@ const saveUserTier = async () => {
   color: #92400e;
 }
 
-.tier-badge.pro {
+.tier-badge.paid {
   background-color: #dbeafe;
   color: #1e40af;
 }
 
-.tier-badge.family {
+.tier-badge.members {
   background-color: #d1fae5;
   color: #065f46;
 }

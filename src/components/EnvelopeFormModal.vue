@@ -3,6 +3,7 @@ import { ref, computed, watch, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isCreditAccount } from '../utils/accounts'
 import { isBillPurpose } from '../utils/envelopes'
+import { hasFeature } from '../utils/plans'
 import HelpTip from './HelpTip.vue'
 
 /*
@@ -12,10 +13,12 @@ import HelpTip from './HelpTip.vue'
  */
 
 // Colour and arrangement of envelopes are paid features: the palette is locked on the free plan
-const subscriptionFeatures = inject('subscriptionFeatures', ref({ allowPlanning: false, allowMembers: false }))
-const canCustomize = computed(() => !!subscriptionFeatures.value.allowPlanning)
+const subscriptionFeatures = inject('subscriptionFeatures', ref({ features: [] as string[] }))
+const canCustomize = computed(() => hasFeature(subscriptionFeatures.value, 'EnvelopeCustomization'))
+// Karo paying the bill by itself on its due date
+const canAutoPay = computed(() => hasFeature(subscriptionFeatures.value, 'BillAutoPay'))
 // Sharing with household members needs the Family plan (members); without it the option is not offered
-const canShareWithMembers = computed(() => !!subscriptionFeatures.value.allowMembers)
+const canShareWithMembers = computed(() => hasFeature(subscriptionFeatures.value, 'Members'))
 const colorChoices = ['#1F7A4D', '#2563EB', '#D97706', '#DC2626', '#7C3AED', '#DB2777', '#0891B2', '#64748B']
 
 type PlanAllocationType = 'BillProrated' | 'GoalProrated' | 'Automatic' | 'FixedAmount' | 'Percentage'
@@ -704,8 +707,8 @@ const amountLine = computed(() => {
               :key="method.value"
               type="button"
               class="choice"
-              :class="{ selected: payMethod === method.value, locked: method.paid && !canCustomize }"
-              :disabled="method.paid && !canCustomize"
+              :class="{ selected: payMethod === method.value, locked: method.paid && !canAutoPay }"
+              :disabled="method.paid && !canAutoPay"
               :aria-pressed="payMethod === method.value"
               @click="payMethod = method.value"
             >
@@ -713,14 +716,14 @@ const amountLine = computed(() => {
               <span class="choice-text">
                 <strong>
                   {{ t(`envelopeWizard.pay.${method.value}.title`) }}
-                  <span v-if="method.paid" class="badge">{{ canCustomize ? t('envelopeWizard.pay.recommended') : 'Pro' }}</span>
+                  <span v-if="method.paid" class="badge">{{ canAutoPay ? t('envelopeWizard.pay.recommended') : 'Pro' }}</span>
                 </strong>
                 <small>{{ t(`envelopeWizard.pay.${method.value}.text`) }}</small>
               </span>
               <i class="mdi choice-radio" :class="payMethod === method.value ? 'mdi-radiobox-marked' : 'mdi-radiobox-blank'"></i>
             </button>
           </div>
-          <p v-if="!canCustomize" class="hint">{{ t('envelopeWizard.pay.karoPaidHint') }}</p>
+          <p v-if="!canAutoPay" class="hint">{{ t('envelopeWizard.pay.karoPaidHint') }}</p>
 
           <!-- The bank takes it: how often, and (rarely) where the money goes -->
           <div v-if="payMethod === 'bank'" class="sub-panel">

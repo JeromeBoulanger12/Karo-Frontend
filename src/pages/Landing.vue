@@ -256,11 +256,11 @@
           </button>
         </div>
 
-        <div class="plans">
-          <article v-for="plan in plans" :key="plan.tier" class="plan" :class="{ 'plan--featured': plan.tier === 'Pro' }">
-            <span v-if="plan.tier === 'Pro'" class="plan-badge">{{ t('homepage.pricing.popular') }}</span>
-            <h3>{{ t(`homepage.pricing.${plan.tier.toLowerCase()}_name`) }}</h3>
-            <p class="plan-desc">{{ t(`homepage.pricing.${plan.tier.toLowerCase()}_desc`) }}</p>
+        <div class="plans" :style="{ '--plan-count': plans.length }">
+          <article v-for="plan in plans" :key="plan.tier" class="plan" :class="{ 'plan--featured': plan.isFeatured }">
+            <span v-if="plan.isFeatured" class="plan-badge">{{ t('homepage.pricing.popular') }}</span>
+            <h3>{{ planName(plan, locale) }}</h3>
+            <p v-if="planDesc(plan)" class="plan-desc">{{ planDesc(plan) }}</p>
 
             <p class="plan-price">
               <template v-if="plan.monthlyPrice === 0">{{ t('homepage.pricing.free_price') }}</template>
@@ -281,8 +281,8 @@
               <li v-for="(item, idx) in planFeatures(plan)" :key="idx"><i class="mdi mdi-check"></i>{{ item }}</li>
             </ul>
 
-            <router-link :to="planLink(plan)" :class="['btn', 'btn-block', plan.tier === 'Pro' ? 'btn-primary' : 'btn-outline']">
-              {{ plan.monthlyPrice === 0 ? t('homepage.pricing.free_cta') : t('homepage.pricing.paid_cta', { plan: t(`homepage.pricing.${plan.tier.toLowerCase()}_name`) }) }}
+            <router-link :to="planLink(plan)" :class="['btn', 'btn-block', plan.isFeatured ? 'btn-primary' : 'btn-outline']">
+              {{ plan.monthlyPrice === 0 ? t('homepage.pricing.free_cta') : t('homepage.pricing.paid_cta', { plan: planName(plan, locale) }) }}
             </router-link>
           </article>
         </div>
@@ -357,9 +357,9 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { billingApi, type BillingInterval } from '../api/billing'
-import { FALLBACK_PLANS, knownPlans, planFeatures as planFeatureLines, type PublicPlan } from '../utils/plans'
+import { FALLBACK_PLANS, knownPlans, planFeatures as planFeatureLines, planName, type PublicPlan } from '../utils/plans'
 
-const { t, locale } = useI18n()
+const { t, te, locale } = useI18n()
 
 const setLang = (lang: 'fr' | 'en') => {
   locale.value = lang
@@ -463,7 +463,13 @@ const formatPrice = (amount: number) =>
   new Intl.NumberFormat(locale.value === 'en' ? 'en-CA' : 'fr-CA', { style: 'currency', currency: 'CAD' }).format(amount)
 
 // Same lines as the sign-up pages (utils/plans)
-const planFeatures = (plan: Plan) => planFeatureLines(plan, t)
+const planFeatures = (plan: Plan) => planFeatureLines(plan, t, plans.value, locale.value)
+
+// A plan's short description, when one is written for its key (homepage.pricing.<key>_desc)
+const planDesc = (plan: Plan) => {
+  const key = `homepage.pricing.${plan.tier.toLowerCase()}_desc`
+  return te(key) ? t(key) : ''
+}
 
 const planLink = (plan: Plan) => {
   if (plan.monthlyPrice === 0) return '/signup'
@@ -1544,7 +1550,8 @@ const planLink = (plan: Plan) => {
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* One column per plan, however many are on sale */
+  grid-template-columns: repeat(var(--plan-count, 3), minmax(0, 1fr));
   gap: 1.5rem;
   margin-top: 2.5rem;
   align-items: stretch;

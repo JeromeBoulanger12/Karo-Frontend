@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { billingApi, billingErrorMessage, type BillingInterval, type MySubscription, type PaidTier, type PlanPrice } from '../api/billing'
+import { FREE_TIER, planIcon, planName } from '../utils/plans'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -16,24 +17,23 @@ const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const interval = ref<BillingInterval>('month')
 
-const paidTiers: PaidTier[] = ['Pro', 'Family']
-
-// Only the tiers and intervals that have a Stripe price can be bought
+// Every active paid plan, lowest first; only the intervals that have a Stripe price can be bought
 const offers = computed(() =>
-  paidTiers
-    .map(tier => plans.value.find(p => p.tier === tier))
-    .filter((plan): plan is PlanPrice => !!plan)
+  plans.value
+    .filter(plan => plan.tier !== FREE_TIER)
     .filter(plan => (interval.value === 'month' ? plan.stripeMonthlyPriceId : plan.stripeAnnualPriceId))
 )
-const yearlyAvailable = computed(() => plans.value.some(p => p.tier !== 'Free' && p.stripeAnnualPriceId))
+const yearlyAvailable = computed(() => plans.value.some(p => p.tier !== FREE_TIER && p.stripeAnnualPriceId))
 
 const formatMoney = (amount: number) =>
   new Intl.NumberFormat(locale.value, { style: 'currency', currency: 'CAD' }).format(amount)
 const formatDate = (value: string) => new Date(value).toLocaleDateString(locale.value)
-const tierName = (tier: string) => t(`billing.tiers.${tier}`)
 
-// Same icons as the plan badge in the header
-const PLAN_ICONS: Record<string, string> = { Free: 'mdi-leaf', Pro: 'mdi-crown', Family: 'mdi-account-group' }
+// A plan taken off sale is not in the list any more: its key stands in for its name
+const planOf = (tier: string) => plans.value.find(p => p.tier === tier) ?? { tier, features: [] }
+const tierName = (tier: string) => planName(planOf(tier), locale.value)
+// Same icon as the plan badge in the header
+const tierIcon = (tier: string) => planIcon(planOf(tier))
 
 const planStatus = computed(() => {
   const current = subscription.value
@@ -100,11 +100,11 @@ const switchOffers = computed(() => {
   if (!current?.isPaid) return []
   const options: { tier: PaidTier; interval: BillingInterval; price: number }[] = []
   for (const plan of plans.value) {
-    if (plan.tier === 'Free') continue
+    if (plan.tier === FREE_TIER) continue
     if (plan.stripeMonthlyPriceId && !(plan.tier === current.tier && current.billingInterval === 'month'))
-      options.push({ tier: plan.tier as PaidTier, interval: 'month', price: plan.monthlyPrice })
+      options.push({ tier: plan.tier, interval: 'month', price: plan.monthlyPrice })
     if (plan.stripeAnnualPriceId && !(plan.tier === current.tier && current.billingInterval === 'year'))
-      options.push({ tier: plan.tier as PaidTier, interval: 'year', price: plan.annualPrice })
+      options.push({ tier: plan.tier, interval: 'year', price: plan.annualPrice })
   }
   return options
 })
@@ -181,7 +181,7 @@ const manage = async () => {
         <div v-if="subscription" class="current-plan">
           <!-- The current plan, as a banner in the plan's colours -->
           <div class="plan-hero" :class="`plan-hero--${subscription.tier.toLowerCase()}`">
-            <span class="plan-hero-icon"><i class="mdi" :class="PLAN_ICONS[subscription.tier] ?? 'mdi-star'"></i></span>
+            <span class="plan-hero-icon"><i class="mdi" :class="tierIcon(subscription.tier)"></i></span>
             <div class="plan-hero-text">
               <span class="plan-hero-label">{{ t('billing.currentPlan') }}</span>
               <span class="plan-name">{{ tierName(subscription.tier) }}</span>
@@ -252,7 +252,7 @@ const manage = async () => {
                 {{ formatMoney(interval === 'month' ? plan.monthlyPrice : plan.annualPrice) }}
                 <span>/ {{ interval === 'month' ? t('billing.perMonth') : t('billing.perYear') }}</span>
               </div>
-              <button type="button" class="btn-primary" :disabled="redirecting" @click="subscribe(plan.tier as PaidTier)">
+              <button type="button" class="btn-primary" :disabled="redirecting" @click="subscribe(plan.tier)">
                 {{ t('billing.choose', { plan: tierName(plan.tier) }) }}
               </button>
             </div>

@@ -8,6 +8,7 @@ import { householdsAPI } from './api/households'
 import { notificationsApi } from './api/notifications'
 import { userSettingsApi } from './api/userSettings'
 import client from './api/client'
+import { hasFeature, planIcon, planKind, planName } from './utils/plans'
 import ConsentDialog from './components/ConsentDialog.vue'
 import { supabase } from './api/supabase'
 
@@ -19,10 +20,9 @@ const drawer = ref(true)
 const userMenuOpen = ref(false)
 const userRole = ref(null)
 const isLoadingRole = ref(true)
-const features = ref({ tier: '', allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false })
-
-// The icon of each plan, in the header badge
-const PLAN_ICONS = { Free: 'mdi-leaf', Pro: 'mdi-crown', Family: 'mdi-account-group' }
+// The plan the user gets: its key, names and options (keys of PLAN_FEATURES, read with hasFeature)
+const NO_FEATURES = { tier: '', nameFr: '', nameEn: '', features: [] }
+const features = ref({ ...NO_FEATURES })
 
 // Tier features, shared with the dashboard components that gate a feature by plan
 provide('subscriptionFeatures', features)
@@ -57,14 +57,13 @@ const loadFeatures = async () => {
     const response = await client.get('/subscriptions/my-features')
     features.value = {
       tier: String(response.data?.tier ?? ''),
-      allowMembers: !!response.data?.allowMembers,
-      allowHousehold: !!response.data?.allowHousehold,
-      allowBalanceHistory: !!response.data?.allowBalanceHistory,
-      allowPlanning: !!response.data?.allowPlanning
+      nameFr: String(response.data?.nameFr ?? ''),
+      nameEn: String(response.data?.nameEn ?? ''),
+      features: Array.isArray(response.data?.features) ? response.data.features : []
     }
   } catch (err) {
     console.error('[App.vue] Failed to load subscription features:', err)
-    features.value = { tier: '', allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false }
+    features.value = { ...NO_FEATURES }
   }
 }
 
@@ -132,7 +131,7 @@ watch(() => user.value?.id, (userId) => {
     loadNotifications()
   } else {
     userRole.value = null
-    features.value = { tier: '', allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false }
+    features.value = { ...NO_FEATURES }
     userPreferences.value = { notificationsEnabled: true }
     needsConsent.value = false
     notifications.value = []
@@ -268,7 +267,7 @@ const notificationIcon = (item) => ({
         </v-btn>
 
         <v-btn
-          v-if="features.allowMembers"
+          v-if="hasFeature(features, 'Members')"
           to="/members"
           :active="route.path === '/members'"
           variant="text"
@@ -279,7 +278,7 @@ const notificationIcon = (item) => ({
         </v-btn>
 
         <v-btn
-          v-if="features.allowHousehold"
+          v-if="hasFeature(features, 'Household')"
           to="/household"
           :active="route.path === '/household'"
           variant="text"
@@ -325,7 +324,7 @@ const notificationIcon = (item) => ({
       <v-spacer></v-spacer>
 
       <!-- Notifications: paid plans that kept them on; refreshed each time the list opens -->
-      <v-menu v-if="user && features.allowPlanning && userPreferences.notificationsEnabled" location="bottom end" @update:model-value="(open) => open && loadNotifications()">
+      <v-menu v-if="user && hasFeature(features, 'Notifications') && userPreferences.notificationsEnabled" location="bottom end" @update:model-value="(open) => open && loadNotifications()">
         <template #activator="{ props }">
           <v-btn icon variant="text" :aria-label="t('notifications.title')" v-bind="props">
             <v-badge
@@ -397,13 +396,13 @@ const notificationIcon = (item) => ({
             </template>
             <v-list-item-title>{{ t('common.dashboard') }}</v-list-item-title>
           </v-list-item>
-          <v-list-item v-if="features.allowMembers" to="/members" @click="drawer = false">
+          <v-list-item v-if="hasFeature(features, 'Members')" to="/members" @click="drawer = false">
             <template #prepend>
               <v-icon>mdi-account-multiple</v-icon>
             </template>
             <v-list-item-title>{{ t('common.members') }}</v-list-item-title>
           </v-list-item>
-          <v-list-item v-if="features.allowHousehold" to="/household" @click="drawer = false">
+          <v-list-item v-if="hasFeature(features, 'Household')" to="/household" @click="drawer = false">
             <template #prepend>
               <v-icon>mdi-home-group</v-icon>
             </template>
@@ -444,11 +443,11 @@ const notificationIcon = (item) => ({
         v-if="user && features.tier"
         to="/profile#abonnement"
         class="plan-badge"
-        :class="`plan-badge--${features.tier.toLowerCase()}`"
+        :class="`plan-badge--${planKind(features)}`"
         :title="t('billing.currentPlan')"
       >
-        <i class="mdi" :class="PLAN_ICONS[features.tier] ?? 'mdi-star'"></i>
-        <span>{{ t(`billing.tiers.${features.tier}`) }}</span>
+        <i class="mdi" :class="planIcon(features)"></i>
+        <span>{{ planName(features, locale) }}</span>
       </router-link>
 
       <!-- User Menu -->
@@ -568,13 +567,13 @@ const notificationIcon = (item) => ({
   color: #475569;
 }
 
-.plan-badge--pro {
+.plan-badge--paid {
   background: var(--gradient);
   color: #ffffff;
   box-shadow: var(--shadow-primary);
 }
 
-.plan-badge--family {
+.plan-badge--members {
   background: linear-gradient(135deg, #7c3aed, #db2777);
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(219, 39, 119, 0.3);

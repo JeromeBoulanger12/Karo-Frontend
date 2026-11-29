@@ -192,9 +192,7 @@
             <label>{{ t('admin.target_tier') }}</label>
             <select v-model="formData.targetTier" class="form-input">
               <option :value="null">{{ t('admin.all_tiers') }}</option>
-              <option value="Free">{{ t('admin.free') }}</option>
-              <option value="Pro">{{ t('admin.pro') }}</option>
-              <option value="Family">{{ t('admin.family') }}</option>
+              <option v-for="plan in allPlans" :key="plan.tier" :value="plan.tier">{{ planName(plan, locale) }}</option>
             </select>
           </div>
 
@@ -236,8 +234,14 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { apiUrl } from '../api/client'
+import { billingApi, type PlanPrice } from '../api/billing'
+import { planName } from '../utils/plans'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+// Every plan, the inactive ones too: an admin may grant a plan before it is on sale
+const allPlans = ref<PlanPrice[]>([])
+billingApi.getAllPlans().then(plans => (allPlans.value = plans)).catch(() => {})
 
 const loading = ref(true)
 const saving = ref(false)

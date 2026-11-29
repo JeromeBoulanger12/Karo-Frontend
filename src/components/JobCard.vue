@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { jobsApi } from '../api/jobs'
 import HelpTip from './HelpTip.vue'
 import { formatRuleAmount, type DistributionRule, type PaycheckPreview } from '../utils/distributionRules'
+import { hasFeature } from '../utils/plans'
 
 interface Money {
   amount: number
@@ -49,8 +50,8 @@ const emit = defineEmits<{
 const { t, locale } = useI18n()
 
 // The total taken by the rules and the surplus left on each paycheck are a paid-tier feature
-const subscriptionFeatures = inject('subscriptionFeatures', ref({ allowPlanning: false }))
-const canPlan = computed(() => !!subscriptionFeatures.value.allowPlanning)
+const subscriptionFeatures = inject('subscriptionFeatures', ref({ features: [] as string[] }))
+const canPlan = computed(() => hasFeature(subscriptionFeatures.value, 'PaycheckPreview'))
 
 // Amounts come from the backend: bill and goal shares depend on the envelopes and the next payday.
 // The dashboard rebuilds the job object on each reload, so a new object means the amounts may have changed.

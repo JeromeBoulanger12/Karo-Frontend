@@ -6,6 +6,7 @@ import client from '../api/client'
 import { userSettingsApi, listTimeZones } from '../api/userSettings'
 import SubscriptionPlanCard from '../components/SubscriptionPlanCard.vue'
 import KButton from '../components/KButton.vue'
+import { hasFeature } from '../utils/plans'
 import '../styles/dashboard.css'
 
 const { t, locale } = useI18n()
@@ -68,9 +69,9 @@ const error = ref<string | null>(null)
 const success = ref<string | null>(null)
 
 // Time zone and notifications
-const subscriptionFeatures = inject('subscriptionFeatures', ref({ allowPlanning: false }))
+const subscriptionFeatures = inject('subscriptionFeatures', ref({ features: [] as string[] }))
 const userPreferences = inject<{ value: { notificationsEnabled: boolean } }>('userPreferences', ref({ notificationsEnabled: true }))
-const canUseNotifications = computed(() => !!subscriptionFeatures.value.allowPlanning)
+const canUseNotifications = computed(() => hasFeature(subscriptionFeatures.value, 'Notifications'))
 const timeZones = listTimeZones()
 const timeZoneId = ref('America/Toronto')
 const notificationsEnabled = ref(true)

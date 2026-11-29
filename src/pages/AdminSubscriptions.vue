@@ -17,7 +17,7 @@
           <div v-for="tier in subscriptionTiers" :key="tier.id" class="tier-card">
             <div class="tier-header">
               <h3>{{ tier.name }}</h3>
-              <span class="tier-badge" :class="tier.id.toLowerCase()">{{ tier.id }}</span>
+              <span class="tier-badge" :class="tierKind(tier.id)">{{ tier.id }}</span>
             </div>
 
             <div class="tier-price">
@@ -61,9 +61,7 @@
             />
             <select v-model="filterTier" class="filter-select">
               <option value="">{{ t('admin.all_tiers') }}</option>
-              <option value="Free">{{ t('admin.free') }}</option>
-              <option value="Pro">{{ t('admin.pro') }}</option>
-              <option value="Family">{{ t('admin.family') }}</option>
+              <option v-for="plan in allPlans" :key="plan.tier" :value="plan.tier">{{ planName(plan, locale) }}</option>
             </select>
           </div>
         </div>
@@ -93,8 +91,8 @@
                 </td>
                 <td>{{ sub.email }}</td>
                 <td>
-                  <span class="tier-badge" :class="sub.tier.toLowerCase()">
-                    {{ sub.tier }}
+                  <span class="tier-badge" :class="tierKind(sub.tier)">
+                    {{ tierName(sub.tier) }}
                   </span>
                 </td>
                 <td>
@@ -172,9 +170,7 @@
           <div class="form-group">
             <label>{{ t('admin.subscription_tier') }}</label>
             <select v-model="grant.tier" class="form-control">
-              <option value="Free">Free</option>
-              <option value="Pro">Pro</option>
-              <option value="Family">Family</option>
+              <option v-for="plan in allPlans" :key="plan.tier" :value="plan.tier">{{ planName(plan, locale) }}</option>
             </select>
           </div>
 
@@ -203,6 +199,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { apiUrl } from '../api/client'
+import { FREE_TIER, planKind, planName, type PublicPlan } from '../utils/plans'
 
 interface SubscriptionRow {
   id: string
@@ -227,7 +224,7 @@ interface GrantForm {
   endDate: string
 }
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const router = useRouter()
 
 const loading = ref(true)
@@ -245,28 +242,40 @@ const grantError = ref('')
 
 const authHeaders = () => ({ 'Authorization': `Bearer ${localStorage.getItem('token')}` })
 
+// Every plan, the inactive ones too: an admin may grant a plan before it is on sale
+const allPlans = ref<PublicPlan[]>([])
+const planOf = (tier: string) => allPlans.value.find(p => p.tier === tier) ?? { tier, features: [] }
+const tierName = (tier: string) => planName(planOf(tier), locale.value)
+const tierKind = (tier: string) => planKind(planOf(tier))
+
 onMounted(async () => {
   try {
-    const [statsResponse, subsResponse, usersResponse] = await Promise.all([
+    const [statsResponse, subsResponse, usersResponse, plansResponse] = await Promise.all([
       fetch(apiUrl('/admin/subscriptions/stats'), { headers: authHeaders() }),
       fetch(apiUrl('/admin/subscriptions'), { headers: authHeaders() }),
-      fetch(apiUrl('/admin/users'), { headers: authHeaders() })
+      fetch(apiUrl('/admin/users'), { headers: authHeaders() }),
+      fetch(apiUrl('/admin/subscription-tier-configurations?includeInactive=true'), { headers: authHeaders() })
     ])
     if (statsResponse.ok) stats.value = await statsResponse.json()
     if (subsResponse.ok) subscriptions.value = await subsResponse.json()
     if (usersResponse.ok) users.value = await usersResponse.json()
+    if (plansResponse.ok) allPlans.value = await plansResponse.json()
 
     // Per tier: price from the tier configuration, users and revenue from the stats
     const breakdown: any[] = Object.values((stats.value as any).tierBreakdown ?? {})
     const breakdownFor = (tier: string) =>
       breakdown.find(b => b.tier === tier) ?? { userCount: 0, monthlyRevenue: 0, monthlyPrice: 0 }
 
-    subscriptionTiers.value = [
+    subscriptionTiers.value = allPlans.value.map(plan => plan.tier === FREE_TIER
       // Free users have no paid subscription row; the backend counts them from the user table
-      { id: 'Free', name: t('admin.free'), price: 0, userCount: (stats.value as any).freeUserCount ?? 0, monthlyRevenue: 0 },
-      { id: 'Pro', name: 'Pro', price: breakdownFor('Pro').monthlyPrice, userCount: breakdownFor('Pro').userCount, monthlyRevenue: breakdownFor('Pro').monthlyRevenue },
-      { id: 'Family', name: t('admin.family'), price: breakdownFor('Family').monthlyPrice, userCount: breakdownFor('Family').userCount, monthlyRevenue: breakdownFor('Family').monthlyRevenue }
-    ]
+      ? { id: plan.tier, name: planName(plan, locale.value), price: 0, userCount: (stats.value as any).freeUserCount ?? 0, monthlyRevenue: 0 }
+      : {
+          id: plan.tier,
+          name: planName(plan, locale.value),
+          price: breakdownFor(plan.tier).monthlyPrice,
+          userCount: breakdownFor(plan.tier).userCount,
+          monthlyRevenue: breakdownFor(plan.tier).monthlyRevenue
+        })
   } catch (error) {
     console.error('Error loading subscription data:', error)
   } finally {
@@ -442,12 +451,12 @@ const saveGrant = async () => {
   color: #92400e;
 }
 
-.tier-badge.pro {
+.tier-badge.paid {
   background-color: #dbeafe;
   color: #1e40af;
 }
 
-.tier-badge.family {
+.tier-badge.members {
   background-color: #d1fae5;
   color: #065f46;
 }

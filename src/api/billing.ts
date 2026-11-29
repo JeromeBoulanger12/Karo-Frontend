@@ -1,11 +1,13 @@
 import client from './client'
+import { knownPlans, type PlanTier, type PublicPlan } from '../utils/plans'
 
-export type PaidTier = 'Pro' | 'Family'
+// Any plan but Free: plans are data (Admin > Plans)
+export type PaidTier = PlanTier
 export type BillingInterval = 'month' | 'year'
 
 // Mirrors the backend SubscriptionDto (camelCase JSON)
 export interface MySubscription {
-  tier: 'Free' | PaidTier
+  tier: PlanTier
   status: string
   startDate: string
   renewalDate: string
@@ -17,14 +19,8 @@ export interface MySubscription {
   cancelAtPeriodEnd: boolean
 }
 
-// The public part of a tier configuration: its prices and whether each interval is sold
-export interface PlanPrice {
-  tier: 'Free' | PaidTier
-  monthlyPrice: number
-  annualPrice: number
-  stripeMonthlyPriceId: string | null
-  stripeAnnualPriceId: string | null
-}
+// A plan as the public tier endpoint returns it: prices, whether each interval is sold, limits and options
+export type PlanPrice = PublicPlan
 
 // Stripe sends the user back here once the payment is done or abandoned (?checkout=success|cancelled)
 export const profileReturnUrl = () => `${window.location.origin}${import.meta.env.BASE_URL}profile`
@@ -34,7 +30,13 @@ export const billingApi = {
     return client.get<MySubscription>('/subscriptions/my-subscription').then(r => r.data)
   },
   getPlans() {
-    return client.get<PlanPrice[]>('/admin/subscription-tier-configurations').then(r => r.data)
+    return client.get<PlanPrice[]>('/admin/subscription-tier-configurations').then(r => knownPlans(r.data))
+  },
+  // Admin pages: every plan, the inactive ones too (an admin may grant a plan before it is on sale)
+  getAllPlans() {
+    return client
+      .get<PlanPrice[]>('/admin/subscription-tier-configurations', { params: { includeInactive: true } })
+      .then(r => knownPlans(r.data))
   },
   // Returns the Stripe checkout page; the tier changes once Stripe confirms the payment
   startCheckout(tier: PaidTier, interval: BillingInterval, returnUrl = profileReturnUrl()) {
