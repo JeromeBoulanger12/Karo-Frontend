@@ -152,6 +152,20 @@
       </div>
     </section>
 
+    <!-- Call to action right after « Pourquoi Karo »: the visitor has just recognised themselves -->
+    <section class="cta cta--bridge">
+      <div class="cta-inner">
+        <h2>{{ t('homepage.cta.title') }}</h2>
+        <p>{{ t('homepage.cta.text') }}</p>
+        <div class="cta-buttons">
+          <router-link to="/signup" class="btn btn-white">
+            {{ t('homepage.hero.cta') }} <i class="mdi mdi-arrow-right"></i>
+          </router-link>
+          <a href="#pricing" class="btn btn-ghost">{{ t('homepage.cta.see_plans') }}</a>
+        </div>
+      </div>
+    </section>
+
     <!-- How it works: three connected steps, each with a small example -->
     <section id="how" class="section section--tinted">
       <div class="section-inner">
@@ -299,15 +313,13 @@
       </div>
     </section>
 
-    <!-- Final call to action -->
-    <section class="cta">
-      <div class="cta-inner">
-        <h2>{{ t('homepage.cta.title') }}</h2>
-        <p>{{ t('homepage.cta.text') }}</p>
-        <router-link to="/signup" class="btn btn-white">
-          {{ t('homepage.hero.cta') }} <i class="mdi mdi-arrow-right"></i>
-        </router-link>
-      </div>
+    <!-- Closing line after the FAQ: one last, simple way in -->
+    <section class="closing">
+      <h2>{{ t('homepage.cta.closing_title') }}</h2>
+      <router-link to="/signup" class="btn btn-primary">
+        {{ t('homepage.hero.cta') }} <i class="mdi mdi-arrow-right"></i>
+      </router-link>
+      <p><i class="mdi mdi-check-circle"></i>{{ t('homepage.cta.text') }}</p>
     </section>
 
     <footer class="footer">
@@ -1044,11 +1056,12 @@ const planLink = (plan: Plan) => {
   background: #2563eb;
 }
 
+/* Kept clear of the bottom edge: the call to action below continues the band in plain navy */
 .why-glow--two {
   width: 480px;
   height: 480px;
-  bottom: -200px;
-  right: -120px;
+  top: 40%;
+  right: -160px;
   background: #7c3aed;
 }
 
@@ -1697,7 +1710,8 @@ const planLink = (plan: Plan) => {
 }
 
 .cta h2 {
-  margin: 0 0 0.75rem;
+  max-width: 820px;
+  margin: 0 auto 0.75rem;
   color: #ffffff;
   font-size: clamp(1.8rem, 3.2vw, 2.4rem);
   font-weight: 800;
@@ -1710,6 +1724,55 @@ const planLink = (plan: Plan) => {
   font-size: 1.1rem;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.88);
+}
+
+/* Bridges the dark « Pourquoi Karo » band and the tinted steps section: half on each */
+.cta--bridge {
+  padding: 0 1.5rem;
+  background: linear-gradient(180deg, #0b1220 50%, var(--tint) 50%);
+}
+
+.cta--bridge .cta-inner {
+  max-width: 1040px;
+  box-shadow: 0 30px 70px rgba(37, 99, 235, 0.35);
+}
+
+.cta--bridge + .section {
+  padding-top: 4.5rem;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+/* Closing line after the FAQ */
+.closing {
+  padding: 0 1.5rem 6rem;
+  text-align: center;
+}
+
+.closing h2 {
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.closing p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
+.closing p i {
+  color: #10b981;
 }
 
 /* Footer */
