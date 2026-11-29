@@ -61,16 +61,17 @@
     },
     "demo": {
       "kicker": "Démo",
-      "title": "Regarde Karo travailler pour toi",
+      "title": "Regarde Karo travailler pour toi.",
       "lead": "Ta paie se répartit, tes factures se paient, et un achat imprévu se règle en ajustant ton solde. Tout ça en 25 secondes.",
       "label": "Démonstration animée de Karo : la paie se répartit dans les enveloppes, le loyer se paie tout seul, puis un achat imprévu est réglé en ajustant le solde.",
       "cta": "Essayer gratuitement",
-      "note": "Aucune carte de crédit requise"
+      "note": "Aucune carte de crédit requise",
+      "title_hl": "25 secondes, c’est tout."
     },
     "why": {
       "kicker": "Pourquoi Karo",
-      "title": "Tu as déjà abandonné une app de budget ? Tu n’es pas seul.",
-      "lead": "La plupart des apps te demandent d’entrer chaque dépense. Il suffit d’oublier quelques jours pour que tout devienne impossible à suivre. Karo enlève cette étape.",
+      "title": "Tu as déjà lâché une app de budget ?",
+      "lead": "Elles te demandent d’entrer chaque café, chaque plein d’essence. Trois jours d’oubli, et plus rien ne balance. Karo part de ton solde, pas de tes reçus.",
       "old_title": "Les apps de budget habituelles",
       "old_1": "Entrer et classer chaque achat, chaque jour",
       "old_2": "Un oubli, et les chiffres ne veulent plus rien dire",
@@ -78,38 +79,51 @@
       "karo_title": "Avec Karo",
       "karo_1": "Tu ajustes ton solde quand il change, c’est tout",
       "karo_2": "Ta paie se répartit toute seule dans tes enveloppes",
-      "karo_3": "Ton budget reste juste, même après une semaine sans y toucher"
+      "karo_3": "Ton budget reste juste, même après une semaine sans y toucher",
+      "title_hl": "Ce n’était pas ta faute.",
+      "for_you_title": "Karo est fait pour toi si…",
+      "for_you_1": "Tu as déjà abandonné un budget après deux semaines",
+      "for_you_2": "À chaque paie, tu te demandes combien garder pour les factures",
+      "for_you_3": "Une facture t’a déjà pris par surprise",
+      "for_you_4": "Tu veux savoir ce que tu peux dépenser, sans tableur"
     },
     "how": {
       "kicker": "Comment ça marche",
-      "title": "Trois étapes, puis Karo s’occupe du reste",
+      "title": "Prêt en quelques minutes.",
       "step1_title": "Ajoute tes comptes",
-      "step1_text": "Ton compte chèques, ton épargne, tes cartes de crédit. Entre simplement leur solde actuel.",
+      "step1_text": "Chèques, épargne, cartes de crédit. Entre leur solde actuel, rien d’autre.",
       "step2_title": "Crée tes enveloppes",
-      "step2_text": "Une enveloppe par facture ou par objectif : loyer, épicerie, assurances, voyage, fonds d’urgence.",
+      "step2_text": "Une par facture ou par objectif : loyer, épicerie, voyage, fonds d’urgence.",
       "step3_title": "Ajoute ta paie",
-      "step3_text": "Karo calcule combien mettre dans chaque enveloppe à chaque paie, selon tes factures et leur fréquence.",
-      "note": "Ensuite ? Quand ton solde change, ajuste-le. C’est tout."
+      "step3_text": "Karo calcule combien mettre dans chaque enveloppe, selon tes factures et leur fréquence.",
+      "note": "Ensuite ? Quand ton solde change, ajuste-le. C’est tout.",
+      "title_hl": "Ensuite, ça roule tout seul.",
+      "step3_chip": "Paie",
+      "see_demo": "Voir la démo"
     },
     "features": {
       "kicker": "Fonctionnalités",
-      "title": "Tout ce qu’il faut pour savoir où tu en es",
-      "balance_title": "Ajuster le solde",
-      "balance_text": "Pas de saisie de dépenses : corrige ton solde en un geste, et garde l’historique des ajustements.",
-      "envelopes_title": "Enveloppes par objectif",
-      "envelopes_text": "Chaque dollar a sa place. Tu vois d’un coup d’œil ce qui est prêt et ce qu’il reste à mettre de côté.",
-      "paycheck_title": "Paie répartie automatiquement",
-      "paycheck_text": "À chaque paie, la bonne part va dans chaque enveloppe, et même ta paie peut être déposée automatiquement.",
-      "bills_title": "Factures et échéances",
-      "bills_text": "Mensuelles, aux deux semaines, annuelles : Karo suit les échéances, te prévient et peut les payer pour toi.",
-      "cards_title": "Cartes de crédit et dettes",
-      "cards_text": "Suis le solde et l’utilisation de tes cartes, et paie-les depuis une enveloppe dédiée.",
-      "family_title": "Budget à deux ou en famille",
-      "family_text": "Partage un ménage, choisis quelles enveloppes sont communes et répartissez les dépenses partagées."
+      "title": "Tout ce qu’il faut.",
+      "balance_title": "Ton solde a changé ? Ajuste-le, c’est tout.",
+      "balance_text": "Pas de reçus, pas de catégories. Un geste, et ton budget est à jour. Chaque ajustement est gardé dans l’historique.",
+      "envelopes_title": "Chaque dollar a sa place",
+      "envelopes_text": "Loyer, épicerie, voyage : tu vois d’un coup d’œil ce qui est prêt et ce qu’il reste à mettre de côté.",
+      "paycheck_title": "Ta paie se répartit toute seule",
+      "paycheck_text": "À chaque paie, Karo calcule la bonne part pour chaque enveloppe. Avec Pro, ta paie se dépose même automatiquement.",
+      "bills_title": "Fini les factures surprises",
+      "bills_text": "Mensuelles, aux deux semaines, annuelles : Karo suit les échéances et te prévient. Avec Pro, il les paie pour toi.",
+      "cards_title": "Tes cartes de crédit, sous contrôle",
+      "cards_text": "Suis le solde et l’utilisation de tes cartes, et rembourse-les depuis une enveloppe dédiée.",
+      "family_title": "À deux ou en famille",
+      "family_text": "Invite jusqu’à 4 personnes, chacune avec Pro. Choisis quelles enveloppes sont partagées ; chacun garde les siennes.",
+      "title_hl": "Rien de trop.",
+      "lead": "Pas de graphiques à décoder ni de catégories à entretenir. Juste ce qui t’aide à payer tes factures à temps et à mettre de côté.",
+      "balance_note": "Aucune dépense à entrer",
+      "family_badge": "Forfait Famille"
     },
     "pricing": {
       "kicker": "Tarifs",
-      "title": "Commence gratuitement, évolue quand tu veux",
+      "title": "Commence gratuitement.",
       "lead": "Le forfait gratuit suffit pour découvrir Karo. Les forfaits payants ajoutent l’automatisation et le partage.",
       "monthly": "Mensuel",
       "yearly": "Annuel",
@@ -146,13 +160,15 @@
       "item_shared_envelopes": "Enveloppes partagées avec les membres",
       "free_cta": "Commencer gratuitement",
       "paid_cta": "Choisir {plan}",
-      "footnote": "Prix en dollars canadiens. Les taxes applicables sont calculées au paiement. Tu peux annuler en tout temps."
+      "footnote": "Prix en dollars canadiens. Les taxes applicables sont calculées au paiement. Tu peux annuler en tout temps.",
+      "title_hl": "Évolue quand tu veux."
     },
     "faq": {
       "kicker": "Questions",
-      "title": "Les questions qu’on nous pose",
+      "title": "Tes questions,",
       "tracking_question": "Pourquoi je n’ai pas à entrer mes dépenses ?",
-      "tracking_answer": "Parce que c’est la raison numéro un pour laquelle on abandonne un budget. Dans Karo, tu ajustes simplement le solde de ton compte quand il change. Tes enveloppes te disent ce qui est prêt pour tes factures et tes objectifs, sans que tu aies à classer chaque achat."
+      "tracking_answer": "Parce que c’est la raison numéro un pour laquelle on abandonne un budget. Dans Karo, tu ajustes simplement le solde de ton compte quand il change. Tes enveloppes te disent ce qui est prêt pour tes factures et tes objectifs, sans que tu aies à classer chaque achat.",
+      "title_hl": "nos réponses."
     },
     "cta": {
       "title": "Prêt à reprendre le contrôle, sans te compliquer la vie ?",
