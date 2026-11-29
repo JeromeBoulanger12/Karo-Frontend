@@ -107,15 +107,6 @@
                   class="form-control"
                 />
               </div>
-              <div class="form-group">
-                <label>{{ t('admin.max_shared_households') }}</label>
-                <input
-                  v-model.number="tier.maxSharedHouseholds"
-                  type="number"
-                  :disabled="editingId !== tier.id"
-                  class="form-control"
-                />
-              </div>
             </div>
 
             <div class="features-section">
@@ -233,10 +224,6 @@
               <label>{{ t('admin.max_paycheck_jobs') }}</label>
               <input v-model.number="newTier.maxPaycheckJobs" type="number" class="form-control" />
             </div>
-            <div class="form-group">
-              <label>{{ t('admin.max_shared_households') }}</label>
-              <input v-model.number="newTier.maxSharedHouseholds" type="number" class="form-control" />
-            </div>
           </div>
 
           <h3>{{ t('admin.features') }}</h3>
@@ -277,7 +264,6 @@ interface SubscriptionTier {
   maxAccounts: number
   maxEnvelopes: number
   maxPaycheckJobs: number
-  maxSharedHouseholds: number
   allowMembers: boolean
   allowHousehold: boolean
   allowBalanceHistory: boolean
@@ -310,7 +296,6 @@ const newTier = ref({
   maxAccounts: 0,
   maxEnvelopes: 0,
   maxPaycheckJobs: 0,
-  maxSharedHouseholds: 0,
   allowMembers: false,
   allowHousehold: false,
   allowBalanceHistory: false,
@@ -388,7 +373,6 @@ const saveEdit = async (tier: SubscriptionTier) => {
         maxAccounts: tier.maxAccounts,
         maxEnvelopes: tier.maxEnvelopes,
         maxPaycheckJobs: tier.maxPaycheckJobs,
-        maxSharedHouseholds: tier.maxSharedHouseholds,
         allowMembers: tier.allowMembers,
         allowHousehold: tier.allowHousehold,
         allowBalanceHistory: tier.allowBalanceHistory,
@@ -467,7 +451,6 @@ const resetNewTierForm = () => {
     maxAccounts: 0,
     maxEnvelopes: 0,
     maxPaycheckJobs: 0,
-    maxSharedHouseholds: 0,
     allowMembers: false,
     allowHousehold: false,
     allowBalanceHistory: false,
