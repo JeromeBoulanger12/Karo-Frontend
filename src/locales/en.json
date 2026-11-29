@@ -59,6 +59,14 @@
       "toast_title": "Paycheck deposited: $1,300",
       "toast_text": "Split into 5 envelopes"
     },
+    "demo": {
+      "kicker": "Demo",
+      "title": "Watch Karo work for you",
+      "lead": "Your paycheck splits itself, your bills pay themselves, and an unplanned purchase is just a balance adjustment. All in 25 seconds.",
+      "label": "Animated Karo demo: the paycheck splits into envelopes, rent pays itself, then an unplanned purchase is handled by adjusting the balance.",
+      "cta": "Try it for free",
+      "note": "No credit card required"
+    },
     "why": {
       "kicker": "Why Karo",
       "title": "Ever given up on a budget app? You are not alone.",
