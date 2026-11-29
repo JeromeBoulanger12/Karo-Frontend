@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, computed, watch, provide } from 'vue'
+import KButton from './components/KButton.vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAuth } from './composables/useAuth'
@@ -241,16 +242,12 @@ const notificationIcon = (item) => ({
 
 <template>
   <v-app>
-    <v-app-bar v-if="showAppBar" elevation="1" color="surface" class="navbar-custom">
-      <!-- Logo -->
-      <v-toolbar-title
-        style="cursor: pointer; min-width: 120px; display: flex; align-items: center; gap: 0.5rem"
-        @click="goHome"
-        class="font-weight-bold"
-      >
-        <img src="/images/karo-icon.svg" alt="" aria-hidden="true" class="navbar-logo-icon" />
-        <span class="navbar-logo-word">Karo</span>
-      </v-toolbar-title>
+    <!-- Frosted-glass bar in the landing's language: gradient mark, ink wordmark, pill navigation -->
+    <v-app-bar v-if="showAppBar" flat color="transparent" class="navbar-custom">
+      <button type="button" class="navbar-brand" @click="goHome">
+        <img src="/images/karo-mark.svg" alt="" aria-hidden="true" class="navbar-logo-icon" />
+        <span class="navbar-logo-word">Karo<span class="navbar-logo-dot">.</span></span>
+      </button>
 
       <!-- Desktop Navigation (hidden on mobile) -->
       <div v-if="$vuetify.display.mdAndUp && user" class="navbar-nav">
@@ -374,14 +371,8 @@ const notificationIcon = (item) => ({
       </v-btn-group>
 
       <!-- Login Button (shown when not authenticated) -->
-      <div v-if="!user" class="auth-buttons">
-        <v-btn
-          to="/login"
-          variant="text"
-          prepend-icon="mdi-login"
-        >
-          {{ t('auth.login') }}
-        </v-btn>
+      <div v-if="!user && $vuetify.display.mdAndUp" class="auth-buttons">
+        <KButton size="sm" to="/login" icon="mdi-login">{{ t('auth.login') }}</KButton>
       </div>
 
       <!-- Mobile Menu Button (shown on mobile) -->
@@ -445,12 +436,9 @@ const notificationIcon = (item) => ({
       <!-- User Menu -->
       <v-menu v-model="userMenuOpen" v-if="user">
         <template #activator="{ props }">
-          <v-btn
-            icon="mdi-account-circle"
-            size="large"
-            v-bind="props"
-            variant="text"
-          ></v-btn>
+          <button type="button" class="navbar-avatar" :aria-label="t('common.profile')" v-bind="props">
+            {{ (user.email || '?').charAt(0).toUpperCase() }}
+          </button>
         </template>
 
         <v-list>
@@ -483,18 +471,57 @@ const notificationIcon = (item) => ({
 </template>
 
 <style scoped>
-/* Logo: the wallet icon with the wordmark, larger than the default toolbar title */
+/* Brand: the gradient mark (same as the browser-tab icon) with the wordmark */
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 0.5rem;
+  padding: 0.25rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
 .navbar-logo-icon {
-  height: 44px;
-  width: 44px;
+  height: 36px;
+  width: 36px;
   flex-shrink: 0;
+  border-radius: 10px;
+  box-shadow: var(--shadow-primary);
 }
 
 .navbar-logo-word {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #3b82f6;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1e3a8a;
   line-height: 1;
+}
+
+.navbar-logo-dot {
+  color: var(--secondary);
+}
+
+/* The user's initial on the brand gradient */
+.navbar-avatar {
+  width: 38px;
+  height: 38px;
+  margin: 0 0.5rem 0 0.25rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-primary);
+  transition: transform var(--transition-fast);
+}
+
+.navbar-avatar:hover {
+  transform: translateY(-1px);
 }
 
 /* Notification list: fits the screen, scrolls when long, and wraps long titles instead of cutting them */
@@ -527,40 +554,66 @@ const notificationIcon = (item) => ({
 }
 
 .navbar-custom {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 .navbar-nav {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0 2rem;
+  gap: 0.25rem;
+  margin: 0 1.5rem;
 }
 
+/* Navigation pills: soft tint when active, like the landing's language switch */
 .nav-btn {
   text-transform: none;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  transition: all 0.2s ease;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .nav-btn:hover {
-  background-color: var(--surface);
+  background-color: var(--tint);
   color: var(--primary);
 }
 
 .nav-btn.v-btn--active {
-  background-color: #e3f2fd;
+  background-color: var(--primary-soft);
   color: var(--primary);
-  font-weight: 600;
+}
+
+.nav-btn :deep(.v-btn__overlay) {
+  display: none;
 }
 
 .lang-toggle {
-  margin-right: 1rem;
+  margin-right: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lang-toggle :deep(.v-btn) {
+  min-width: 0;
+  padding: 0 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 0;
+}
+
+.lang-toggle :deep(.v-btn--active) {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.lang-toggle :deep(.v-btn__overlay) {
+  display: none;
 }
 
 .auth-buttons {
