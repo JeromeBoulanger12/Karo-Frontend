@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import KButton from './KButton.vue'
 import { useI18n } from 'vue-i18n'
 
 // Checklist of the first things to set up. Each item checks itself from the dashboard data, so it also
@@ -87,9 +88,9 @@ const visible = computed(() => !dismissed.value && doneCount.value < items.value
           <strong>{{ t(`gettingStarted.items.${item.key}.title`) }}</strong>
           <span>{{ t(`gettingStarted.items.${item.key}.why`) }}</span>
         </div>
-        <button v-if="!item.done" type="button" class="btn-do" @click="item.action()">
+        <KButton v-if="!item.done" size="sm" class="btn-do" @click="item.action()">
           {{ t(`gettingStarted.items.${item.key}.action`) }}
-        </button>
+        </KButton>
       </li>
     </ol>
 
@@ -104,7 +105,7 @@ const visible = computed(() => !dismissed.value && doneCount.value < items.value
 .getting-started {
   background: white;
   border: 2px solid var(--primary);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 1.25rem;
   margin-bottom: 1.5rem;
   display: flex;
@@ -185,17 +186,6 @@ h2 {
   color: var(--text-muted);
 }
 
-.btn-do {
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 0.5rem 0.875rem;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  cursor: pointer;
-  white-space: nowrap;
-}
 
 footer {
   display: flex;

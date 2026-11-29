@@ -2,6 +2,7 @@
 import { ref, onMounted, computed, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '../components/PageHeader.vue'
+import KButton from '../components/KButton.vue'
 import AccountCardContainer from '../components/AccountCardContainer.vue'
 import JobCard from '../components/JobCard.vue'
 import AdjustPaycheckModal from '../components/AdjustPaycheckModal.vue'
@@ -746,7 +747,7 @@ onMounted(() => {
         <i class="mdi mdi-alert-circle"></i>
         {{ error }}
       </div>
-      <button class="btn-retry" @click="loadDashboard">{{ t('common.retry') }}</button>
+      <KButton @click="loadDashboard">{{ t('common.retry') }}</KButton>
     </div>
 
     <!-- Main content -->
@@ -757,14 +758,10 @@ onMounted(() => {
         :tierBadge="tierBadge"
       >
         <template #actions>
-          <router-link to="/faq" class="btn-faq">
-            <i class="mdi mdi-help-circle-outline"></i>
-            {{ t('faq.link') }}
-          </router-link>
-          <button v-if="!hasAutomaticPaycheck" class="btn-deposit-paycheck" @click="openDepositPaycheckModal">
-            <i class="mdi mdi-plus-circle"></i>
+          <KButton variant="secondary" to="/faq" icon="mdi-help-circle-outline">{{ t('faq.link') }}</KButton>
+          <KButton v-if="!hasAutomaticPaycheck" size="lg" icon="mdi-plus-circle" @click="openDepositPaycheckModal">
             {{ t('dashboardPage.actions.depositPaycheck') }}
-          </button>
+          </KButton>
         </template>
       </PageHeader>
 
@@ -802,19 +799,15 @@ onMounted(() => {
             <i class="mdi mdi-bank"></i>
             {{ t('dashboardPage.sections.accounts') }}
           </h2>
-          <button class="btn-add-account" @click="openAddAccountModal">
-            <i class="mdi mdi-plus"></i>
+          <KButton variant="secondary" size="sm" icon="mdi-plus" @click="openAddAccountModal">
             {{ t('dashboardPage.actions.addAccount') }}
-          </button>
+          </KButton>
         </div>
 
         <div v-if="accounts.length === 0" class="empty-state">
           <i class="mdi mdi-inbox-outline"></i>
           <p>{{ t('dashboard.noAccounts') }}</p>
-          <button class="btn-create" @click="openAddAccountModal">
-            <i class="mdi mdi-plus"></i>
-            {{ t('dashboardPage.actions.createAccount') }}
-          </button>
+          <KButton icon="mdi-plus" @click="openAddAccountModal">{{ t('dashboardPage.actions.createAccount') }}</KButton>
         </div>
 
         <div v-else class="accounts-list">
@@ -845,17 +838,16 @@ onMounted(() => {
             <i class="mdi mdi-calendar-multiple"></i>
             {{ t('dashboardPage.sections.paycheck') }}
           </h2>
-          <button class="btn-add-paycheck" @click="openDepositPaycheckModal">
-            <i class="mdi mdi-plus-circle"></i>
+          <KButton variant="secondary" size="sm" icon="mdi-plus-circle" @click="openDepositPaycheckModal">
             {{ t('dashboardPage.actions.depositPaycheck') }}
-          </button>
+          </KButton>
         </div>
 
         <div v-if="jobs.length === 0" class="jobs-grid">
           <div class="add-job-card" @click="openAddJobModal('')">
             <i class="mdi mdi-plus"></i>
             <p>{{ t('dashboardPage.jobs.addSource') }}</p>
-            <button class="btn-create">{{ t('dashboardPage.jobs.add') }}</button>
+            <KButton size="sm">{{ t('dashboardPage.jobs.add') }}</KButton>
           </div>
         </div>
 
@@ -873,7 +865,7 @@ onMounted(() => {
           <div class="add-job-card" @click="openAddJobModal('')">
             <i class="mdi mdi-plus"></i>
             <p>{{ t('dashboardPage.jobs.addSource') }}</p>
-            <button class="btn-create">{{ t('dashboardPage.jobs.add') }}</button>
+            <KButton size="sm">{{ t('dashboardPage.jobs.add') }}</KButton>
           </div>
         </div>
       </section>
@@ -1079,21 +1071,6 @@ onMounted(() => {
   font-size: 1.5rem;
 }
 
-.btn-retry {
-  padding: 0.75rem 1.5rem;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s ease;
-}
-
-.btn-retry:hover {
-  background: #2563eb;
-}
-
 /* Main Content */
 .dashboard-content {
   width: 100%;
@@ -1156,101 +1133,9 @@ onMounted(() => {
   margin: 0;
 }
 
-.btn-add-account {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-}
-
-.btn-add-account:hover {
-  background: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
-}
-
 .section-title i {
   font-size: 1.75rem;
   color: var(--primary);
-}
-
-.btn-add-paycheck {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 0.95rem;
-  white-space: nowrap;
-}
-
-.btn-add-paycheck:hover {
-  background: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
-}
-.btn-faq {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: white;
-  color: var(--text-primary);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.btn-faq:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-.btn-deposit-paycheck {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 2rem;
-  background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-  white-space: nowrap;
-}
-
-.btn-deposit-paycheck:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
-}
-
-.btn-deposit-paycheck:active {
-  transform: translateY(0);
-}
-
-.btn-deposit-paycheck i {
-  font-size: 1.25rem;
 }
 
 /* Accounts take 3/4 of the width and paychecks 1/4; stacked on narrow screens */
@@ -1293,7 +1178,7 @@ onMounted(() => {
 .add-job-card {
   background: white;
   border: 2px dashed var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 2rem;
   display: flex;
   flex-direction: column;
@@ -1320,30 +1205,12 @@ onMounted(() => {
   margin-bottom: 1rem;
 }
 
-.btn-create {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--primary);
-  color: white;
-  border-radius: 6px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.btn-create:hover {
-  background: #2563eb;
-  transform: translateY(-2px);
-}
-
 /* Empty State */
 .empty-state {
   text-align: center;
   padding: 3rem 2rem;
   background: white;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border);
 }
 
@@ -1360,13 +1227,6 @@ onMounted(() => {
 }
 
 /* Responsive */
-@media (max-width: 768px) {
-  .btn-deposit-paycheck {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.95rem;
-  }
-}
-
 @media (max-width: 640px) {
   .dashboard-container {
     padding: 1rem;
@@ -1378,11 +1238,6 @@ onMounted(() => {
 
   .section-title {
     font-size: 1.25rem;
-  }
-
-  .btn-deposit-paycheck {
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
   }
 }
 </style>

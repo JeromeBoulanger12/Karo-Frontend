@@ -6,6 +6,7 @@ import { rememberReturnPath, takeReturnPath } from './composables/returnPath'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import 'vuetify/styles'
+import '@fontsource-variable/inter'
 import '@mdi/font/css/materialdesignicons.css'
 import './styles/globals.css'
 
@@ -185,8 +186,8 @@ const vuetify = createVuetify({
         colors: {
           background: '#FFFFFF',
           surface: '#FFFFFF',
-          primary: '#1B6EC2',
-          secondary: '#0088CC',
+          primary: '#2563EB',
+          secondary: '#7C3AED',
           error: '#EF4444',
           warning: '#F59E0B',
           success: '#10B981',
