@@ -10,6 +10,7 @@ import '@fontsource-variable/inter'
 import '@mdi/font/css/materialdesignicons.css'
 import './styles/globals.css'
 import './styles/modal.css'
+import './styles/pages.css'
 
 import App from './App.vue'
 import fr from './locales/fr.json'

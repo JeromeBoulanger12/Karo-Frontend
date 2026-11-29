@@ -1,6 +1,6 @@
 <template>
   <div class="feedback-admin">
-    <div class="feedback-admin-header">
+    <div class="feedback-admin-header page-header">
       <div>
         <h1>{{ t('feedback.admin.title') }}</h1>
         <p class="feedback-admin-subtitle">{{ t('feedback.admin.subtitle') }}</p>
@@ -98,22 +98,9 @@ onMounted(load)
 </script>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .feedback-admin {
   max-width: 900px;
-}
-
-.feedback-admin-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
-}
-
-.feedback-admin-header h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
 }
 
 .feedback-admin-subtitle {

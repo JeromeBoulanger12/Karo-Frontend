@@ -347,44 +347,14 @@ onMounted(load)
 </script>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .incidents-container {
   max-width: 1100px;
-}
-
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.page-header h1 {
-  margin: 0;
-  font-size: 1.75rem;
-}
-
-.subtitle {
-  margin: 0.25rem 0 0;
-  color: #64748b;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  margin-bottom: 1.5rem;
 }
 
 .empty,
 .loading {
   color: #64748b;
-}
-
-.table-card {
-  padding: 0;
-  overflow-x: auto;
 }
 
 table {
@@ -527,33 +497,6 @@ input[type='datetime-local'] {
 
 textarea {
   display: block;
-}
-
-.btn {
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-primary {
-  background: #2563eb;
-  color: white;
-}
-
-.btn-secondary {
-  background: white;
-  border-color: #cbd5e1;
-  color: #1e293b;
 }
 
 .message {

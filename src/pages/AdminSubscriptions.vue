@@ -1,6 +1,6 @@
 <template>
   <div class="admin-subscriptions-container">
-    <div class="subscriptions-header">
+    <div class="subscriptions-header page-header">
       <h1>{{ t('admin.subscriptions') }}</h1>
       <p class="subtitle">{{ t('admin.subscriptions_subtitle') }}</p>
     </div>
@@ -372,25 +372,10 @@ const saveGrant = async () => {
 </script>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .admin-subscriptions-container {
   max-width: 1400px;
   margin: 0 auto;
-}
-
-.subscriptions-header {
-  margin-bottom: 2rem;
-}
-
-.subscriptions-header h1 {
-  margin: 0;
-  font-size: 2rem;
-  color: #1e293b;
-}
-
-.subtitle {
-  margin: 0.5rem 0 0;
-  color: #64748b;
-  font-size: 1rem;
 }
 
 .loading {
@@ -532,26 +517,6 @@ const saveGrant = async () => {
   color: #1e293b;
 }
 
-.btn-edit {
-  width: 100%;
-  padding: 0.75rem;
-  background-color: #3b82f6;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.btn-edit:hover {
-  background-color: #2563eb;
-}
-
 /* Active Subscriptions */
 .active-subscriptions {
   background: white;
@@ -591,38 +556,6 @@ const saveGrant = async () => {
   outline: none;
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-.table-container {
-  overflow-x: auto;
-}
-
-.subscriptions-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.subscriptions-table thead {
-  background-color: #f8fafc;
-}
-
-.subscriptions-table th {
-  padding: 1rem;
-  text-align: left;
-  font-weight: 600;
-  color: #475569;
-  border-bottom: 2px solid #e2e8f0;
-}
-
-.subscriptions-table td {
-  padding: 1rem;
-  border-bottom: 1px solid #e2e8f0;
-  color: #1e293b;
-}
-
-.subscriptions-table tbody tr:hover {
-  background-color: #f8fafc;
 }
 
 .user-info {
@@ -670,46 +603,6 @@ const saveGrant = async () => {
   gap: 0.5rem;
 }
 
-.btn-small {
-  width: 32px;
-  height: 32px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-}
-
-.btn-view {
-  background-color: #dbeafe;
-  color: #1e40af;
-}
-
-.btn-view:hover {
-  background-color: #bfdbfe;
-}
-
-.btn-edit {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.btn-edit:hover {
-  background-color: #fde68a;
-}
-
-.btn-cancel {
-  background-color: #fee2e2;
-  color: #991b1b;
-}
-
-.btn-cancel:hover {
-  background-color: #fecaca;
-}
-
 /* Revenue Analytics */
 .revenue-analytics {
   background: white;
@@ -728,13 +621,6 @@ const saveGrant = async () => {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
-}
-
-.analytics-card {
-  padding: 1.5rem;
-  background-color: #f8fafc;
-  border-radius: 6px;
-  border: 1px solid #e2e8f0;
 }
 
 .analytics-label {
@@ -858,14 +744,6 @@ const saveGrant = async () => {
   margin-bottom: 15px;
 }
 
-.form-group label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #1e293b;
-  margin-bottom: 5px;
-}
-
 .form-control {
   width: 100%;
   padding: 8px 12px;
@@ -889,37 +767,6 @@ const saveGrant = async () => {
   border-top: 1px solid #e5e7eb;
 }
 
-.btn {
-  padding: 8px 16px;
-  border: none;
-  border-radius: 4px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-primary {
-  background: #3b82f6;
-  color: white;
-}
-
-.btn-primary:hover {
-  background: #2563eb;
-}
-
-.btn-secondary {
-  background: #e5e7eb;
-  color: #1e293b;
-}
-
-.btn-secondary:hover {
-  background: #d1d5db;
-}
-
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -938,11 +785,6 @@ const saveGrant = async () => {
 .status-badge.free {
   background-color: #f1f5f9;
   color: #475569;
-}
-
-.btn-small:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
 }
 
 .hint {

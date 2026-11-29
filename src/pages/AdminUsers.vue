@@ -1,6 +1,6 @@
 <template>
   <div class="admin-users-container">
-    <div class="users-header">
+    <div class="users-header page-header">
       <div>
         <h1>{{ t('admin.users_management') }}</h1>
         <p class="subtitle">{{ t('admin.users_management_subtitle') }}</p>
@@ -419,48 +419,12 @@ const saveUserTier = async () => {
 </script>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .admin-users-container {
   max-width: 1400px;
   margin: 0 auto;
   padding: 2rem;
   padding-top: 5rem;
-}
-
-.users-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 2rem;
-}
-
-.users-header h1 {
-  margin: 0;
-  font-size: 2rem;
-  color: #1e293b;
-}
-
-.subtitle {
-  margin: 0.5rem 0 0;
-  color: #64748b;
-  font-size: 1rem;
-}
-
-.btn {
-  padding: 0.75rem 1.5rem;
-  background-color: #3b82f6;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: background-color 0.3s ease;
-}
-
-.btn-primary:hover {
-  background-color: #2563eb;
 }
 
 .loading {
@@ -507,40 +471,6 @@ const saveUserTier = async () => {
 }
 
 /* Table */
-.users-table-wrapper {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  overflow-x: auto;
-}
-
-.users-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.users-table thead {
-  background-color: #f8fafc;
-}
-
-.users-table th {
-  padding: 1rem;
-  text-align: left;
-  font-weight: 600;
-  color: #475569;
-  border-bottom: 2px solid #e2e8f0;
-}
-
-.users-table td {
-  padding: 1rem;
-  border-bottom: 1px solid #e2e8f0;
-  color: #1e293b;
-}
-
-.users-table tbody tr:hover {
-  background-color: #f8fafc;
-}
 
 .user-cell {
   display: flex;
@@ -614,46 +544,6 @@ const saveUserTier = async () => {
   gap: 0.5rem;
 }
 
-.btn-small {
-  width: 32px;
-  height: 32px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-}
-
-.btn-view {
-  background-color: #dbeafe;
-  color: #1e40af;
-}
-
-.btn-view:hover {
-  background-color: #bfdbfe;
-}
-
-.btn-edit {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.btn-edit:hover {
-  background-color: #fde68a;
-}
-
-.btn-more {
-  background-color: #f3f4f6;
-  color: #374151;
-}
-
-.btn-more:hover {
-  background-color: #e5e7eb;
-}
-
 .no-results {
   padding: 2rem;
   text-align: center;
@@ -667,29 +557,6 @@ const saveUserTier = async () => {
   align-items: center;
   gap: 1rem;
   margin-top: 1.5rem;
-}
-
-.btn-pagination {
-  width: 36px;
-  height: 36px;
-  border: 1px solid #cbd5e1;
-  background-color: white;
-  border-radius: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-
-.btn-pagination:hover:not(:disabled) {
-  border-color: #3b82f6;
-  background-color: #eff6ff;
-}
-
-.btn-pagination:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .page-info {
@@ -715,13 +582,6 @@ const saveUserTier = async () => {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
-}
-
-.stat-card {
-  padding: 1.5rem;
-  background-color: #f8fafc;
-  border-radius: 6px;
-  border: 1px solid #e2e8f0;
 }
 
 .stat-label {
@@ -753,10 +613,6 @@ const saveUserTier = async () => {
 }
 
 @media (max-width: 768px) {
-  .users-header {
-    flex-direction: column;
-    gap: 1rem;
-  }
 
   .filters-section {
     flex-direction: column;
@@ -770,14 +626,6 @@ const saveUserTier = async () => {
     grid-template-columns: 1fr;
   }
 
-  .users-table {
-    font-size: 0.8rem;
-  }
-
-  .users-table th,
-  .users-table td {
-    padding: 0.75rem 0.5rem;
-  }
 }
 
 /* Admin-granted access */

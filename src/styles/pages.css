@@ -1,0 +1,322 @@
+/* Shared page primitives in the dashboard's language: the gradient page band, cards, section titles,
+   tables, fields, buttons and empty states. Pages adopt them by dropping their own copies of these rules. */
+
+/* Page band: any .page-header becomes the gradient band */
+.page-header {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  padding: 1.5rem 2rem;
+  border-radius: var(--radius-xl);
+  background: var(--gradient-deep);
+  color: #ffffff;
+  box-shadow: var(--shadow-xl);
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 55%;
+  height: 160%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.18), transparent);
+  pointer-events: none;
+}
+
+.page-header > * {
+  position: relative;
+}
+
+.page-header h1,
+.page-header .page-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.page-header p,
+.page-header .page-subtitle,
+.page-header .subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.page-header .btn-primary,
+.page-header .btn-create {
+  color: #1e3a8a;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+}
+
+.page-header .btn-secondary {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Section titles: navy with a gradient icon badge */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1e3a8a;
+}
+
+.section-title i {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-primary);
+}
+
+/* Cards */
+.card,
+.table-card,
+.stat-card,
+.settings-card,
+.analytics-card,
+.content-card,
+.metric-card {
+  background: #ffffff;
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.card-header i {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-primary);
+}
+
+.card-header h2,
+.card-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+/* Tables */
+.table-card,
+.table-wrapper,
+.table-container,
+.users-table-wrapper,
+.promo-codes-table-wrapper {
+  overflow: hidden;
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.modern-table,
+.users-table,
+.subscriptions-table,
+.promo-codes-table,
+.tax-rates-table,
+.signups-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+.modern-table th,
+.users-table th,
+.subscriptions-table th,
+.promo-codes-table th,
+.tax-rates-table th,
+.signups-table th {
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: transparent;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.modern-table td,
+.users-table td,
+.subscriptions-table td,
+.promo-codes-table td,
+.tax-rates-table td,
+.signups-table td {
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+}
+
+.modern-table tbody tr:hover td,
+.users-table tbody tr:hover td,
+.subscriptions-table tbody tr:hover td,
+.promo-codes-table tbody tr:hover td,
+.tax-rates-table tbody tr:hover td,
+.signups-table tbody tr:hover td {
+  background: var(--tint);
+}
+
+/* Fields */
+.form-input,
+.form-group input:not([type='checkbox']):not([type='radio']),
+.form-group select,
+.form-group textarea {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-input:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Buttons */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-create,
+.btn-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.btn-primary,
+.btn-create,
+.btn-retry {
+  color: #ffffff;
+  background: var(--gradient);
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-create:hover,
+.btn-retry:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-primary-hover);
+}
+
+.btn-secondary {
+  color: var(--primary);
+  background: #ffffff;
+  border-color: var(--primary-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--primary-soft);
+}
+
+.btn-danger {
+  color: #ffffff;
+  background: linear-gradient(135deg, #be123c 0%, #f43f5e 100%);
+  box-shadow: 0 8px 20px rgba(244, 63, 94, 0.28);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Empty states */
+.empty-state,
+.empty-placeholder {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: #ffffff;
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-muted);
+}
+
+.empty-state i,
+.empty-placeholder i {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .page-header {
+    padding: 1.25rem;
+  }
+
+  .page-header h1,
+  .page-header .page-title {
+    font-size: 1.4rem;
+  }
+}

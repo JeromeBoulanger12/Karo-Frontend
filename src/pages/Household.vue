@@ -278,6 +278,7 @@ const deleteInvitation = async (invitationId: string, email: string) => {
 </template>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .household-container {
   background: var(--surface);
   min-height: 100vh;
@@ -350,51 +351,13 @@ const deleteInvitation = async (invitationId: string, email: string) => {
 }
 
 /* Page Header */
-.page-header {
-  margin-bottom: 2.5rem;
-}
-
-.page-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 0.5rem 0;
-}
-
-.page-subtitle {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  margin: 0;
-}
 
 /* Section */
 .section {
   margin-bottom: 2.5rem;
 }
 
-.section-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.section-title i {
-  font-size: 1.5rem;
-  color: var(--primary);
-}
-
 /* Card */
-.card {
-  background: white;
-  border-radius: 8px;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--border);
-}
 
 /* Form */
 .form {
@@ -409,90 +372,7 @@ const deleteInvitation = async (invitationId: string, email: string) => {
   gap: 0.5rem;
 }
 
-.form-group label {
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 0.9rem;
-}
-
-.form-input {
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.95rem;
-  transition: border-color var(--transition-fast);
-  font-family: inherit;
-}
-
-.form-input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-.btn-primary {
-  align-self: flex-start;
-  padding: 0.75rem 1.5rem;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  font-size: 0.95rem;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-}
-
-.btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 /* Table Card */
-.table-card {
-  background: white;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--border);
-}
-
-.modern-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-.modern-table thead {
-  background: var(--surface);
-  border-bottom: 2px solid var(--border);
-}
-
-.modern-table th {
-  padding: 1rem;
-  text-align: left;
-  font-weight: 600;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.modern-table td {
-  padding: 1rem;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-primary);
-}
-
-.modern-table tbody tr:hover {
-  background: var(--surface);
-}
 
 .name-cell {
   display: flex;
@@ -521,30 +401,6 @@ const deleteInvitation = async (invitationId: string, email: string) => {
 .actions-cell {
   display: flex;
   justify-content: center;
-}
-
-.btn-action {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 0.9rem;
-}
-
-.btn-action.btn-danger {
-  color: #dc2626;
-  background: #fee2e2;
-}
-
-.btn-action.btn-danger:hover {
-  background: #fecaca;
-  color: #991b1b;
 }
 
 /* Invitations Grid */
@@ -610,67 +466,12 @@ const deleteInvitation = async (invitationId: string, email: string) => {
   gap: 0.5rem;
 }
 
-.btn-accept {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
-}
-
-.btn-accept:hover {
-  background: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-}
-
 /* Empty State */
-.empty-state {
-  text-align: center;
-  padding: 3rem 2rem;
-  background: white;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
-
-.empty-state i {
-  font-size: 3rem;
-  color: var(--border);
-  margin-bottom: 1rem;
-  display: block;
-}
-
-.empty-state p {
-  color: var(--text-muted);
-  margin: 0;
-}
 
 /* Responsive */
 @media (max-width: 640px) {
   .household-container {
     padding: 1rem;
-  }
-
-  .page-title {
-    font-size: 1.5rem;
-  }
-
-  .modern-table {
-    font-size: 0.85rem;
-  }
-
-  .modern-table th,
-  .modern-table td {
-    padding: 0.75rem 0.5rem;
   }
 
   .name-cell {
@@ -685,8 +486,5 @@ const deleteInvitation = async (invitationId: string, email: string) => {
     flex-direction: column;
   }
 
-  .btn-primary {
-    width: 100%;
-  }
 }
 </style>

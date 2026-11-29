@@ -1,6 +1,6 @@
 <template>
   <div class="admin-settings-container">
-    <div class="settings-header">
+    <div class="settings-header page-header">
       <h1>{{ t('admin.settings') }}</h1>
       <p class="subtitle">{{ t('adminPayment.subtitle') }}</p>
     </div>
@@ -120,25 +120,10 @@ const testConnection = async () => {
 </script>
 
 <style scoped>
+/* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .admin-settings-container {
   max-width: 1200px;
   margin: 0 auto;
-}
-
-.settings-header {
-  margin-bottom: 2rem;
-}
-
-.settings-header h1 {
-  margin: 0;
-  font-size: 2rem;
-  color: #1e293b;
-}
-
-.subtitle {
-  margin: 0.5rem 0 0;
-  color: #64748b;
-  font-size: 1rem;
 }
 
 .loading {
@@ -151,43 +136,6 @@ const testConnection = async () => {
   display: grid;
   grid-template-columns: minmax(0, 640px);
   gap: 2rem;
-}
-
-.settings-card {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
-.card-header {
-  padding: 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
-  background-color: #f8fafc;
-}
-
-.card-header h2 {
-  margin: 0;
-  font-size: 1.25rem;
-  color: #1e293b;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.card-header i {
-  font-size: 1.5rem;
-  color: #3b82f6;
-}
-
-.card-subtitle {
-  margin: 0.5rem 0 0;
-  font-size: 0.9rem;
-  color: #64748b;
-}
-
-.card-content {
-  padding: 1.5rem;
 }
 
 .provider-display {
@@ -279,34 +227,6 @@ const testConnection = async () => {
   margin-top: 1.5rem;
 }
 
-.btn {
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.3s ease;
-}
-
-.btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.btn-secondary {
-  background-color: #f1f5f9;
-  color: #1e293b;
-  border: 1px solid #cbd5e1;
-}
-
-.btn-secondary:hover:not(:disabled) {
-  background-color: #e2e8f0;
-}
-
 .test-result {
   margin-top: 1.5rem;
   padding: 1rem;
@@ -345,8 +265,5 @@ const testConnection = async () => {
     flex-direction: column;
   }
 
-  .btn {
-    justify-content: center;
-  }
 }
 </style>
