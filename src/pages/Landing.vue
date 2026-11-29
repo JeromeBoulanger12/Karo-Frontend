@@ -35,7 +35,7 @@
             <router-link to="/signup" class="btn btn-white">
               {{ t('homepage.hero.cta') }} <i class="mdi mdi-arrow-right"></i>
             </router-link>
-            <a href="#how" class="btn btn-ghost">{{ t('homepage.hero.secondary') }}</a>
+            <a href="#demo" class="btn btn-ghost">{{ t('homepage.hero.secondary') }}</a>
           </div>
           <ul class="hero-trust">
             <li><i class="mdi mdi-check-circle"></i>{{ t('homepage.hero.trust_free') }}</li>
@@ -75,6 +75,38 @@
         </div>
       </div>
     </header>
+
+    <!-- Animated demo (karo-videos, LandingDemo): silent, plays while in view, one file per language -->
+    <section id="demo" class="section demo-section">
+      <div class="section-inner">
+        <p class="kicker">{{ t('homepage.demo.kicker') }}</p>
+        <h2 class="section-title">{{ t('homepage.demo.title') }}</h2>
+        <p class="section-lead">{{ t('homepage.demo.lead') }}</p>
+
+        <div ref="demoFrame" class="demo-frame">
+          <video
+            ref="demoVideo"
+            :key="demoLang"
+            class="demo-video"
+            :src="`/videos/karo-demo-${demoLang}.mp4`"
+            :poster="`/videos/karo-demo-${demoLang}.jpg`"
+            :aria-label="t('homepage.demo.label')"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            :controls="reducedMotion"
+          ></video>
+        </div>
+
+        <div class="demo-cta">
+          <router-link to="/signup" class="btn btn-primary">
+            {{ t('homepage.demo.cta') }} <i class="mdi mdi-arrow-right"></i>
+          </router-link>
+          <span class="demo-note"><i class="mdi mdi-check-circle"></i>{{ t('homepage.demo.note') }}</span>
+        </div>
+      </div>
+    </section>
 
     <!-- Why Karo is different: the reason people quit budget apps -->
     <section class="section">
@@ -255,7 +287,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { billingApi, type BillingInterval } from '../api/billing'
 
@@ -265,6 +297,36 @@ const setLang = (lang: 'fr' | 'en') => {
   locale.value = lang
   localStorage.setItem('language', lang)
 }
+
+// Demo video: one file per language; it plays only while on screen, and never on its own for reduced motion
+const demoLang = computed(() => (locale.value === 'en' ? 'en' : 'fr'))
+const demoFrame = ref<HTMLElement | null>(null)
+const demoVideo = ref<HTMLVideoElement | null>(null)
+const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let demoInView = false
+let demoObserver: IntersectionObserver | null = null
+
+const syncDemo = () => {
+  const video = demoVideo.value
+  if (!video || reducedMotion) return
+  // A blocked autoplay simply leaves the poster
+  if (demoInView) video.play().catch(() => {})
+  else video.pause()
+}
+
+onMounted(() => {
+  if (!demoFrame.value || reducedMotion || !('IntersectionObserver' in window)) return
+  demoObserver = new IntersectionObserver(([entry]) => {
+    demoInView = entry.isIntersecting
+    syncDemo()
+  }, { threshold: 0.4 })
+  demoObserver.observe(demoFrame.value)
+})
+
+onBeforeUnmount(() => demoObserver?.disconnect())
+
+// Switching language swaps the video element: start the new one where the old one was playing
+watch(demoLang, () => nextTick(syncDemo))
 
 const year = new Date().getFullYear()
 
@@ -829,6 +891,61 @@ const planLink = (plan: Plan) => {
   color: var(--muted);
 }
 
+/* Demo video: a framed screen on a soft gradient glow, then a call to action */
+.demo-section {
+  padding-bottom: 4.5rem;
+}
+
+.demo-frame {
+  position: relative;
+  max-width: 1040px;
+  margin: 2.75rem auto 0;
+  padding: 10px;
+  border-radius: 28px;
+  background: var(--gradient);
+  box-shadow: 0 40px 90px rgba(30, 58, 138, 0.28);
+}
+
+.demo-frame::before {
+  content: '';
+  position: absolute;
+  inset: 8% 4% -6%;
+  z-index: -1;
+  border-radius: 40px;
+  background: var(--gradient);
+  filter: blur(60px);
+  opacity: 0.35;
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  background: var(--tint);
+}
+
+.demo-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.demo-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.demo-note i {
+  color: #10b981;
+}
+
 /* Old way vs Karo */
 .compare {
   display: grid;
@@ -1336,6 +1453,15 @@ const planLink = (plan: Plan) => {
 @media (max-width: 560px) {
   .nav-login {
     display: none;
+  }
+
+  .demo-frame {
+    padding: 6px;
+    border-radius: 18px;
+  }
+
+  .demo-video {
+    border-radius: 13px;
   }
 
   .nav-actions {

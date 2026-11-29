@@ -59,6 +59,14 @@
       "toast_title": "Paie déposée : 1 300 $",
       "toast_text": "Répartie dans 5 enveloppes"
     },
+    "demo": {
+      "kicker": "Démo",
+      "title": "Regarde Karo travailler pour toi",
+      "lead": "Ta paie se répartit, tes factures se paient, et un achat imprévu se règle en ajustant ton solde. Tout ça en 25 secondes.",
+      "label": "Démonstration animée de Karo : la paie se répartit dans les enveloppes, le loyer se paie tout seul, puis un achat imprévu est réglé en ajustant le solde.",
+      "cta": "Essayer gratuitement",
+      "note": "Aucune carte de crédit requise"
+    },
     "why": {
       "kicker": "Pourquoi Karo",
       "title": "Tu as déjà abandonné une app de budget ? Tu n’es pas seul.",
