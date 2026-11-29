@@ -70,7 +70,7 @@
     },
     "why": {
       "kicker": "Pourquoi Karo",
-      "title": "Tu as déjà lâché une app de budget ?",
+      "title": "Tu as déjà lâché une app de budget ?",
       "lead": "Elles te demandent d’entrer chaque café, chaque plein d’essence. Trois jours d’oubli, et plus rien ne balance. Karo part de ton solde, pas de tes reçus.",
       "old_title": "Les apps de budget habituelles",
       "old_1": "Entrer et classer chaque achat, chaque jour",
@@ -96,7 +96,7 @@
       "step2_text": "Une par facture ou par objectif : loyer, épicerie, voyage, fonds d’urgence.",
       "step3_title": "Ajoute ta paie",
       "step3_text": "Karo calcule combien mettre dans chaque enveloppe, selon tes factures et leur fréquence.",
-      "note": "Ensuite ? Quand ton solde change, ajuste-le. C’est tout.",
+      "note": "Ensuite ? Quand ton solde change, ajuste-le. C’est tout.",
       "title_hl": "Ensuite, ça roule tout seul.",
       "step3_chip": "Paie",
       "see_demo": "Voir la démo"
@@ -104,7 +104,7 @@
     "features": {
       "kicker": "Fonctionnalités",
       "title": "Tout ce qu’il faut.",
-      "balance_title": "Ton solde a changé ? Ajuste-le, c’est tout.",
+      "balance_title": "Ton solde a changé ? Ajuste-le, c’est tout.",
       "balance_text": "Pas de reçus, pas de catégories. Un geste, et ton budget est à jour. Chaque ajustement est gardé dans l’historique.",
       "envelopes_title": "Chaque dollar a sa place",
       "envelopes_text": "Loyer, épicerie, voyage : tu vois d’un coup d’œil ce qui est prêt et ce qu’il reste à mettre de côté.",
@@ -171,8 +171,10 @@
       "title_hl": "nos réponses."
     },
     "cta": {
-      "title": "Prêt à reprendre le contrôle, sans te compliquer la vie ?",
-      "text": "Crée ton compte en une minute. Gratuit, sans carte de crédit."
+      "title": "Prêt à reprendre le contrôle, sans te compliquer la vie ?",
+      "text": "Crée ton compte en une minute. Gratuit, sans carte de crédit.",
+      "see_plans": "Voir les forfaits",
+      "closing_title": "Encore une question ? Le plus simple, c’est d’essayer."
     },
     "footer": {
       "tagline": "Ton budget, une enveloppe à la fois. Sans entrer chaque dépense.",

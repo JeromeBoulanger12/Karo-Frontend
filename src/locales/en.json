@@ -172,7 +172,9 @@
     },
     "cta": {
       "title": "Ready to take control, without the hassle?",
-      "text": "Create your account in a minute. Free, no credit card."
+      "text": "Create your account in a minute. Free, no credit card.",
+      "see_plans": "See the plans",
+      "closing_title": "Still wondering? The easiest way is to try it."
     },
     "footer": {
       "tagline": "Your budget, one envelope at a time. Without logging every expense.",
