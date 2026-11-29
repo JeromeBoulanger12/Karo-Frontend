@@ -248,19 +248,17 @@ const formatDate = (dateString: string | undefined) => {
 
 .job-card {
   background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base);
 }
 
 .job-card:hover {
-  border-color: var(--primary);
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
 }
 
 .job-header {
@@ -332,11 +330,11 @@ const formatDate = (dateString: string | undefined) => {
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem 0.75rem;
-  border-radius: 12px;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--primary-soft);
+  color: var(--primary);
   white-space: nowrap;
 }
 
@@ -349,8 +347,8 @@ const formatDate = (dateString: string | undefined) => {
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
   padding: 1rem 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .job-label {
@@ -361,7 +359,8 @@ const formatDate = (dateString: string | undefined) => {
 .job-value {
   font-size: 1.75rem;
   font-weight: 800;
-  color: var(--success);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .job-value-empty {
@@ -378,9 +377,10 @@ const formatDate = (dateString: string | undefined) => {
 }
 
 .job-last-value {
-  font-size: 1.25rem;
+  white-space: nowrap;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--primary);
+  color: var(--text-secondary);
 }
 
 .job-details {

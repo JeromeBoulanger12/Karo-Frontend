@@ -1250,6 +1250,22 @@
   "dashboardPage": {
     "loading": "Loading...",
     "defaultAccountName": "Account",
+    "hero": {
+      "greetingMorning": "Good morning, {name}",
+      "greetingEvening": "Good evening, {name}",
+      "greetingNoName": "Hello",
+      "tagline": "Here is where your budget stands, at a glance.",
+      "plan": "{tier} plan",
+      "available": "Available",
+      "deficit": "Deficit",
+      "availableHint": "Account balances minus the envelopes",
+      "nextPayday": "Next payday",
+      "noPayday": "No payday planned",
+      "bills": "Bills to watch",
+      "billsNone": "Nothing urgent",
+      "billsSome": "Overdue or due within 7 days",
+      "billsPaid": "Alerts come with the paid plans"
+    },
     "jumpLabel": "Dashboard sections",
     "jump": {
       "accounts": "Accounts",

@@ -72,7 +72,7 @@ const statusLines = computed(() => {
         <span v-if="target > 0" class="target"> / {{ formatMoney(target, currency) }}</span>
       </div>
       <div v-if="target > 0" class="progress">
-        <div class="progress-fill" :style="{ width: percentage + '%' }" :class="{ full: percentage >= 100 }"></div>
+        <div class="progress-fill" :style="{ width: percentage + '%', background: envelope.color || undefined }" :class="{ full: percentage >= 100 }"></div>
       </div>
     </div>
 
@@ -92,17 +92,20 @@ const statusLines = computed(() => {
   grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr) auto;
   align-items: center;
   gap: 1rem;
-  padding: 0.75rem 1rem;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  background: transparent;
+  border-bottom: 1px solid var(--border-light);
+  border-radius: 10px;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background var(--transition-fast);
+}
+
+.envelope-row:last-child {
+  border-bottom: none;
 }
 
 .envelope-row:hover {
-  border-color: var(--primary);
-  box-shadow: var(--shadow-md);
+  background: var(--tint);
 }
 
 .row-name,
@@ -153,7 +156,8 @@ const statusLines = computed(() => {
 }
 
 .amount strong {
-  color: var(--primary);
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .target {
@@ -163,8 +167,8 @@ const statusLines = computed(() => {
 
 .progress {
   margin-top: 0.375rem;
-  height: 6px;
-  background: var(--border);
+  height: 5px;
+  background: var(--border-light);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -173,11 +177,11 @@ const statusLines = computed(() => {
   height: 100%;
   background: var(--primary);
   border-radius: 3px;
-  transition: width 0.3s ease;
+  transition: width var(--transition-slow);
 }
 
 .progress-fill.full {
-  background: var(--success);
+  background: var(--success) !important;
 }
 
 .status-line {
@@ -200,7 +204,7 @@ const statusLines = computed(() => {
 }
 
 .edit-button:hover {
-  background: var(--surface);
+  background: var(--primary-soft);
   color: var(--primary);
 }
 
