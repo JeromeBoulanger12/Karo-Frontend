@@ -1594,6 +1594,28 @@
     "hidePassword": "Hide password",
     "createAccount": "Create an account"
   },
+  "signupPage": {
+    "heroTitle": "Start for free.",
+    "heroSubtitle": "Create your account in a minute. No expense to log: you adjust your balance, Karo does the rest.",
+    "forever": "forever",
+    "pointNoCard": "No credit card required",
+    "pointUpgrade": "Move to Pro or Family whenever you want",
+    "title": "Create your account",
+    "subtitle": "Free, no commitment.",
+    "submit": "Create my free account",
+    "wantMore": "Want automatic paychecks and bills?",
+    "seePlans": "See the plans"
+  },
+  "checkoutPage": {
+    "heroTitle": "Move to {plan}.",
+    "heroSubtitle": "Your paycheck deposits and splits itself, your bills get paid on time. All you do is adjust your balance.",
+    "taxes": "Taxes calculated at payment",
+    "pointStripe": "Secure payment by Stripe",
+    "pointCancel": "Cancel or change plan anytime, in Karo",
+    "title": "Create your account",
+    "subtitlePaid": "Then you go on to secure payment.",
+    "submitPaid": "Create my account and pay"
+  },
   "membersPage": {
     "loading": "Loading",
     "retry": "Retry",

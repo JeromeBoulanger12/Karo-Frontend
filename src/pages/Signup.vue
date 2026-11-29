@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuth } from '../composables/useAuth'
 import { resetRedirectFlag } from '../api/client'
+import { billingApi } from '../api/billing'
 import { LEGAL_VERSION } from '../legal/version'
+import { FALLBACK_PLANS, knownPlans, planFeatures, type PublicPlan } from '../utils/plans'
+import AuthLayout from '../components/AuthLayout.vue'
 
 const { t, locale } = useI18n()
-const router = useRouter()
 const { signup, loading, error } = useAuth()
 
 const email = ref('')
@@ -16,16 +17,24 @@ const confirmPassword = ref('')
 const firstName = ref('')
 const lastName = ref('')
 const acceptedPolicy = ref(false)
+const showPassword = ref(false)
 
 // Set once the account waits for its confirmation link
 const confirmationSentTo = ref<string | null>(null)
 
-const passwordsMatch = () => password.value === confirmPassword.value
+const MIN_PASSWORD = 8
+const mismatch = computed(() => confirmPassword.value.length > 0 && password.value !== confirmPassword.value)
+const canSubmit = computed(() =>
+  !!email.value && password.value.length >= MIN_PASSWORD && password.value === confirmPassword.value && acceptedPolicy.value
+)
+
+// The Free plan as configured in the admin, shown in the brand panel
+const plans = ref<PublicPlan[]>(FALLBACK_PLANS)
+const freePlan = computed(() => plans.value.find(p => p.tier === 'Free') ?? FALLBACK_PLANS[0])
+const freeFeatures = computed(() => planFeatures(freePlan.value, t))
 
 const handleSignup = async () => {
-  if (!passwordsMatch() || !acceptedPolicy.value) {
-    return
-  }
+  if (!canSubmit.value) return
 
   const status = await signup(email.value, password.value, {
     // The language the user reads the app in: it sets the language of their emails
@@ -42,169 +51,223 @@ const handleSignup = async () => {
   }
 }
 
-const goToLogin = () => {
-  router.push('/login')
-}
-
 onMounted(() => {
   resetRedirectFlag()
+  billingApi.getPlans()
+    .then(loaded => (plans.value = knownPlans(loaded as unknown as PublicPlan[])))
+    .catch(() => {})
 })
 </script>
 
 <template>
-  <div class="auth-container">
-    <div class="auth-box">
-      <div class="auth-header">
-        <h1>Karo</h1>
-        <p>{{ t('auth.signup') }}</p>
+  <AuthLayout>
+    <!-- Brand panel: the Free plan, and what comes next -->
+    <template #brand>
+      <h2 class="kauth-brand-title">{{ t('signupPage.heroTitle') }}</h2>
+      <p class="kauth-brand-subtitle">{{ t('signupPage.heroSubtitle') }}</p>
+
+      <div class="kauth-glass plan">
+        <div class="plan-head">
+          <span class="plan-name">{{ t('billing.tiers.Free') }}</span>
+          <span class="plan-price">0 $ <small>{{ t('signupPage.forever') }}</small></span>
+        </div>
+        <ul class="plan-features">
+          <li v-for="feature in freeFeatures" :key="feature"><i class="mdi mdi-check-circle"></i>{{ feature }}</li>
+        </ul>
       </div>
 
-      <v-alert v-if="confirmationSentTo" type="success" class="mb-4">
-        <strong>{{ t('emailConfirmation.title') }}</strong><br />
-        {{ t('emailConfirmation.sent', { email: confirmationSentTo }) }}
-      </v-alert>
+      <ul class="kauth-points">
+        <li><i class="mdi mdi-credit-card-off-outline"></i>{{ t('signupPage.pointNoCard') }}</li>
+        <li><i class="mdi mdi-rocket-launch-outline"></i>{{ t('signupPage.pointUpgrade') }}</li>
+        <li><i class="mdi mdi-shield-lock-outline"></i>{{ t('loginPage.pointPrivacy') }}</li>
+      </ul>
+    </template>
 
-      <v-alert v-if="error" type="error" class="mb-4">
-        {{ error }}
-      </v-alert>
+    <h1 class="kauth-title">{{ t('signupPage.title') }}</h1>
+    <p class="kauth-subtitle">{{ t('signupPage.subtitle') }}</p>
 
-      <v-form v-if="!confirmationSentTo" @submit.prevent="handleSignup">
-        <v-text-field
-          v-model="email"
-          :label="t('auth.email')"
-          type="email"
-          outlined
-          class="mb-3"
-          required
-        ></v-text-field>
-
-        <v-text-field
-          v-model="firstName"
-          :label="t('common.firstName')"
-          outlined
-          class="mb-3"
-        ></v-text-field>
-
-        <v-text-field
-          v-model="lastName"
-          :label="t('common.lastName')"
-          outlined
-          class="mb-3"
-        ></v-text-field>
-
-        <v-text-field
-          v-model="password"
-          :label="t('auth.password')"
-          type="password"
-          outlined
-          class="mb-3"
-          required
-        ></v-text-field>
-
-        <v-text-field
-          v-model="confirmPassword"
-          :label="t('auth.confirmPassword')"
-          type="password"
-          outlined
-          class="mb-4"
-          required
-          :error="!passwordsMatch() && confirmPassword.length > 0"
-          :error-messages="!passwordsMatch() && confirmPassword.length > 0 ? [t('auth.passwordsMustMatch')] : []"
-          @keyup.enter="handleSignup"
-        ></v-text-field>
-
-        <!-- Consent: recorded with the version of the policy and terms the user saw -->
-        <v-checkbox v-model="acceptedPolicy" density="comfortable" class="mb-2" hide-details>
-          <template #label>
-            <span>
-              {{ t('legal.acceptPrefix') }}
-              <a href="/confidentialite" target="_blank" rel="noopener" @click.stop>{{ t('legal.privacy') }}</a>
-              {{ t('legal.and') }}
-              <a href="/conditions" target="_blank" rel="noopener" @click.stop>{{ t('legal.terms') }}</a>
-            </span>
-          </template>
-        </v-checkbox>
-        <p v-if="!acceptedPolicy && (email || password)" class="legal-required">{{ t('legal.acceptRequired') }}</p>
-
-        <v-btn
-          type="submit"
-          color="primary"
-          block
-          :loading="loading"
-          :disabled="!passwordsMatch() || !email || !password || !acceptedPolicy"
-          class="mb-3"
-        >
-          {{ t('auth.signup') }}
-        </v-btn>
-      </v-form>
-
-      <div class="auth-footer">
-        <p>{{ t('auth.alreadyHave') }}</p>
-        <v-btn
-          text
-          color="primary"
-          @click="goToLogin"
-        >
-          {{ t('auth.login') }}
-        </v-btn>
+    <!-- Email confirmation on: the account waits for its link -->
+    <div v-if="confirmationSentTo" class="kauth-notice kauth-notice--success" role="status">
+      <i class="mdi mdi-email-check-outline"></i>
+      <div>
+        <strong>{{ t('emailConfirmation.title') }}</strong>
+        <p>{{ t('emailConfirmation.sent', { email: confirmationSentTo }) }}</p>
       </div>
     </div>
-  </div>
+
+    <template v-else>
+      <div v-if="error" class="kauth-notice kauth-notice--error" role="alert">
+        <i class="mdi mdi-alert-circle-outline"></i>
+        <span>{{ error }}</span>
+      </div>
+
+      <form class="kauth-form" @submit.prevent="handleSignup">
+        <label class="kauth-field">
+          <span class="kauth-field-label">{{ t('auth.email') }}</span>
+          <span class="kauth-field-control">
+            <i class="mdi mdi-email-outline kauth-field-icon"></i>
+            <input v-model="email" type="email" autocomplete="email" inputmode="email" required :disabled="loading" placeholder="nom@exemple.com" />
+          </span>
+        </label>
+
+        <div class="kauth-row">
+          <label class="kauth-field">
+            <span class="kauth-field-label">{{ t('common.firstName') }}</span>
+            <span class="kauth-field-control kauth-field-control--plain">
+              <input v-model="firstName" type="text" autocomplete="given-name" :disabled="loading" />
+            </span>
+          </label>
+          <label class="kauth-field">
+            <span class="kauth-field-label">{{ t('common.lastName') }}</span>
+            <span class="kauth-field-control kauth-field-control--plain">
+              <input v-model="lastName" type="text" autocomplete="family-name" :disabled="loading" />
+            </span>
+          </label>
+        </div>
+
+        <label class="kauth-field">
+          <span class="kauth-field-label">{{ t('auth.password') }}</span>
+          <span class="kauth-field-control">
+            <i class="mdi mdi-lock-outline kauth-field-icon"></i>
+            <input
+              v-model="password"
+              :type="showPassword ? 'text' : 'password'"
+              autocomplete="new-password"
+              :minlength="MIN_PASSWORD"
+              required
+              :disabled="loading"
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              class="kauth-field-toggle"
+              :aria-label="showPassword ? t('loginPage.hidePassword') : t('loginPage.showPassword')"
+              :aria-pressed="showPassword"
+              @click="showPassword = !showPassword"
+            >
+              <i :class="['mdi', showPassword ? 'mdi-eye-off-outline' : 'mdi-eye-outline']"></i>
+            </button>
+          </span>
+          <span class="kauth-hint">{{ t('checkout.min_8_chars') }}</span>
+        </label>
+
+        <label class="kauth-field">
+          <span class="kauth-field-label">{{ t('auth.confirmPassword') }}</span>
+          <span class="kauth-field-control">
+            <i class="mdi mdi-lock-check-outline kauth-field-icon"></i>
+            <input
+              v-model="confirmPassword"
+              :type="showPassword ? 'text' : 'password'"
+              autocomplete="new-password"
+              required
+              :disabled="loading"
+              :aria-invalid="mismatch"
+              placeholder="••••••••"
+            />
+          </span>
+          <span v-if="mismatch" class="kauth-hint kauth-hint--error">{{ t('auth.passwordsMustMatch') }}</span>
+        </label>
+
+        <!-- Consent: recorded with the version of the policy and terms the user saw -->
+        <label class="kauth-consent">
+          <input v-model="acceptedPolicy" type="checkbox" :disabled="loading" />
+          <span>
+            {{ t('legal.acceptPrefix') }}
+            <a href="/confidentialite" target="_blank" rel="noopener" @click.stop>{{ t('legal.privacy') }}</a>
+            {{ t('legal.and') }}
+            <a href="/conditions" target="_blank" rel="noopener" @click.stop>{{ t('legal.terms') }}</a>
+          </span>
+        </label>
+
+        <button type="submit" class="kauth-submit" :disabled="loading || !canSubmit">
+          <i v-if="loading" class="mdi mdi-loading mdi-spin"></i>
+          <span>{{ t('signupPage.submit') }}</span>
+          <i v-if="!loading" class="mdi mdi-arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="see-plans">
+        {{ t('signupPage.wantMore') }}
+        <router-link to="/#pricing">{{ t('signupPage.seePlans') }}</router-link>
+      </p>
+    </template>
+
+    <p class="kauth-switch">
+      {{ t('auth.alreadyHave') }}
+      <router-link to="/login">{{ t('auth.login') }}</router-link>
+    </p>
+  </AuthLayout>
 </template>
 
 <style scoped>
-.auth-container {
+/* The Free plan card in the brand panel; the frame, fields and buttons come from AuthLayout */
+.plan {
+  margin: 2.25rem 0;
+}
+
+.plan-head {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.auth-box {
-  width: 100%;
-  max-width: 400px;
-  padding: 2rem;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  border: 1px solid #e5e5e5;
+.plan-name {
+  font-size: 1.25rem;
+  font-weight: 800;
 }
 
-.auth-header {
-  text-align: center;
-  margin-bottom: 2rem;
+.plan-price {
+  font-size: 1.6rem;
+  font-weight: 800;
 }
 
-.auth-header h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #1b6ec2;
-  margin: 0;
-}
-
-.auth-header p {
-  font-size: 0.95rem;
-  color: #666666;
-  margin-top: 0.5rem;
-}
-
-.legal-required {
+.plan-price small {
   font-size: 0.85rem;
-  color: #b00020;
-  margin: 0 0 0.75rem;
+  font-weight: 500;
+  opacity: 0.8;
 }
 
-.auth-footer {
-  text-align: center;
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #e5e5e5;
-}
-
-.auth-footer p {
-  font-size: 0.9rem;
-  color: #666666;
+.plan-features {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.plan-features i {
+  color: #6ee7b7;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.see-plans {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted, #64748b);
+}
+
+.see-plans a {
+  margin-left: 0.25rem;
+  font-weight: 600;
+  color: #7c3aed;
+  text-decoration: none;
+}
+
+.see-plans a:hover {
+  text-decoration: underline;
 }
 </style>

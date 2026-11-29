@@ -1,194 +1,14 @@
-<template>
-  <div class="checkout-container">
-    <div class="checkout-header">
-      <router-link to="/" class="logo-link">
-        <i class="mdi mdi-home"></i> Karo
-      </router-link>
-    </div>
-
-    <div class="checkout-wrapper">
-      <!-- Order Summary / Cart -->
-      <div class="checkout-summary">
-        <h2>{{ t('checkout.order_summary') }}</h2>
-
-        <div class="plan-card">
-          <div class="plan-header">
-            <h3>{{ selectedPlan?.name }}</h3>
-            <p class="plan-desc">{{ selectedPlan?.description }}</p>
-          </div>
-
-          <div v-if="isPaidPlan && yearlyAvailable" class="interval-toggle" role="group" :aria-label="t('billing.interval')">
-            <button type="button" :class="{ active: interval === 'month' }" @click="interval = 'month'">{{ t('billing.monthly') }}</button>
-            <button type="button" :class="{ active: interval === 'year' }" @click="interval = 'year'">{{ t('billing.yearly') }}</button>
-          </div>
-
-          <div class="plan-price">
-            <span class="price">${{ planPrice.toFixed(2) }}</span>
-            <span class="period">/{{ interval === 'year' ? t('billing.perYear') : t('landing.month') }}</span>
-          </div>
-
-          <div class="plan-features">
-            <div v-for="feature in selectedPlan?.features" :key="feature" class="feature-item">
-              <i class="mdi mdi-check-circle-outline"></i>
-              <span>{{ feature }}</span>
-            </div>
-          </div>
-
-          <div class="plan-terms">
-            <p>{{ t('checkout.cancel_anytime') }}</p>
-          </div>
-        </div>
-
-        <div class="order-total">
-          <div class="total-row">
-            <span>{{ t('checkout.subtotal') }}</span>
-            <span>${{ planPrice.toFixed(2) }}</span>
-          </div>
-          <div class="total-row">
-            <span>{{ t('checkout.tax') }}</span>
-            <span>{{ t('checkout.calculated_checkout') }}</span>
-          </div>
-          <div class="total-row grand-total">
-            <span>{{ t('checkout.total') }}</span>
-            <span>${{ planPrice.toFixed(2) }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Signup Form -->
-      <div class="checkout-form">
-        <h2>{{ t('checkout.create_account') }}</h2>
-
-        <!-- Email confirmation on: the account waits for its link, then the payment page opens -->
-        <div v-if="confirmationSentTo" class="confirmation-message" role="status">
-          <i class="mdi mdi-email-check-outline"></i>
-          <div>
-            <strong>{{ t('emailConfirmation.title') }}</strong>
-            <p>{{ t('emailConfirmation.sent', { email: confirmationSentTo }) }}</p>
-            <p v-if="isPaidPlan">{{ t('emailConfirmation.thenPayment') }}</p>
-          </div>
-        </div>
-
-        <form v-else @submit.prevent="handleCheckout">
-          <!-- Email -->
-          <div class="form-group">
-            <label for="email">{{ t('auth.email') }}</label>
-            <input
-              id="email"
-              v-model="form.email"
-              type="email"
-              required
-              :disabled="loading"
-              class="form-control"
-              placeholder="your@email.com"
-            />
-          </div>
-
-          <!-- Password -->
-          <div class="form-group">
-            <label for="password">{{ t('auth.password') }}</label>
-            <input
-              id="password"
-              v-model="form.password"
-              type="password"
-              required
-              :disabled="loading"
-              class="form-control"
-              placeholder="••••••••"
-              minlength="8"
-            />
-            <small>{{ t('checkout.min_8_chars') }}</small>
-          </div>
-
-          <!-- Confirm Password -->
-          <div class="form-group">
-            <label for="confirmPassword">{{ t('auth.confirmPassword') }}</label>
-            <input
-              id="confirmPassword"
-              v-model="form.confirmPassword"
-              type="password"
-              required
-              :disabled="loading"
-              class="form-control"
-              placeholder="••••••••"
-              minlength="8"
-            />
-          </div>
-
-          <!-- First Name -->
-          <div class="form-group">
-            <label for="firstName">{{ t('common.firstName') }}</label>
-            <input
-              id="firstName"
-              v-model="form.firstName"
-              type="text"
-              :disabled="loading"
-              class="form-control"
-              placeholder="John"
-            />
-          </div>
-
-          <!-- Last Name -->
-          <div class="form-group">
-            <label for="lastName">{{ t('common.lastName') }}</label>
-            <input
-              id="lastName"
-              v-model="form.lastName"
-              type="text"
-              :disabled="loading"
-              class="form-control"
-              placeholder="Doe"
-            />
-          </div>
-
-          <!-- Terms -->
-          <div class="form-group checkbox">
-            <input
-              id="terms"
-              v-model="form.agreeToTerms"
-              type="checkbox"
-              required
-              :disabled="loading"
-            />
-            <label for="terms">
-              {{ t('checkout.agree_to_terms') }}
-              <a href="/conditions" target="_blank" rel="noopener">{{ t('landing.terms') }}</a>
-            </label>
-          </div>
-
-          <!-- Error Message -->
-          <div v-if="error" class="error-message">
-            {{ error }}
-          </div>
-
-          <!-- Submit Button -->
-          <button
-            type="submit"
-            :disabled="loading || !form.agreeToTerms"
-            class="btn btn-primary btn-large"
-          >
-            <i v-if="loading" class="mdi mdi-loading mdi-spin"></i>
-            {{ loading ? t('checkout.processing') : t('checkout.create_and_pay') }}
-          </button>
-
-          <!-- Login Link -->
-          <p class="login-link">
-            {{ t('checkout.already_have_account') }}
-            <router-link to="/login">{{ t('auth.login') }}</router-link>
-          </p>
-        </form>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAuth, paymentRoute } from '../composables/useAuth'
-import { billingApi, type BillingInterval, type PaidTier, type PlanPrice } from '../api/billing'
+import { billingApi, type BillingInterval, type PaidTier } from '../api/billing'
 import { LEGAL_VERSION } from '../legal/version'
+import { FALLBACK_PLANS, knownPlans, planFeatures, type PlanTier, type PublicPlan } from '../utils/plans'
+import AuthLayout from '../components/AuthLayout.vue'
+
+// Sign-up for a paid plan: the account is created here, then Karo's payment page opens (Stripe)
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -197,6 +17,7 @@ const { createAccount } = useAuth()
 
 const loading = ref(false)
 const error = ref('')
+const showPassword = ref(false)
 
 // Set once the account waits for its confirmation link
 const confirmationSentTo = ref<string | null>(null)
@@ -210,73 +31,45 @@ const form = ref({
   agreeToTerms: false
 })
 
-// Map plan names to their details
-const plansMap = {
-  free: {
-    name: 'Free',
-    price: 0,
-    description: t('landing.free_desc'),
-    features: [
-      t('landing.feature_1_account'),
-      t('landing.feature_basic_envelope'),
-      t('landing.feature_household'),
-      t('landing.feature_basic_analytics')
-    ]
-  },
-  pro: {
-    name: 'Pro',
-    price: 9.99,
-    description: t('landing.pro_desc'),
-    features: [
-      t('landing.feature_unlimited_accounts'),
-      t('landing.feature_advanced_envelope'),
-      t('landing.feature_household'),
-      t('landing.feature_advanced_analytics'),
-      t('landing.feature_priority_support')
-    ]
-  },
-  family: {
-    name: 'Family',
-    price: 19.99,
-    description: t('landing.family_desc'),
-    features: [
-      t('landing.feature_multiple_households'),
-      t('landing.feature_team_collab'),
-      t('landing.feature_api_access'),
-      t('landing.feature_premium_analytics'),
-      t('landing.feature_24_7_support'),
-      t('landing.feature_custom_reports')
-    ]
-  }
-}
+const MIN_PASSWORD = 8
+const mismatch = computed(() => form.value.confirmPassword.length > 0 && form.value.password !== form.value.confirmPassword)
+const canSubmit = computed(() =>
+  !!form.value.email &&
+  form.value.password.length >= MIN_PASSWORD &&
+  form.value.password === form.value.confirmPassword &&
+  form.value.agreeToTerms
+)
 
-const planKey = computed(() => {
-  const planParam = (route.query.plan as string)?.toLowerCase() || 'free'
-  return (planParam in plansMap ? planParam : 'free') as keyof typeof plansMap
-})
-const selectedPlan = computed(() => plansMap[planKey.value])
-const paidTier = computed<PaidTier | null>(() => (planKey.value === 'pro' ? 'Pro' : planKey.value === 'family' ? 'Family' : null))
+// The plan from ?plan=pro|family (anything else is Free), with its prices and features from the tier configuration
+const TIERS: Record<string, PlanTier> = { free: 'Free', pro: 'Pro', family: 'Family' }
+const tier = computed<PlanTier>(() => TIERS[(route.query.plan as string)?.toLowerCase()] ?? 'Free')
+const paidTier = computed<PaidTier | null>(() => (tier.value === 'Free' ? null : tier.value))
 const isPaidPlan = computed(() => paidTier.value !== null)
 
-// Prices come from the tier configuration once it loads; the figures above are the fallback
+const plans = ref<PublicPlan[]>(FALLBACK_PLANS)
+const plan = computed(() => plans.value.find(p => p.tier === tier.value) ?? FALLBACK_PLANS[0])
+const features = computed(() => planFeatures(plan.value, t))
+
 const interval = ref<BillingInterval>(route.query.interval === 'year' ? 'year' : 'month')
-const plans = ref<PlanPrice[]>([])
-const tierPlan = computed(() => plans.value.find(p => p.tier === paidTier.value))
-const yearlyAvailable = computed(() => !!tierPlan.value?.stripeAnnualPriceId)
-const planPrice = computed(() => {
-  if (!tierPlan.value) return selectedPlan.value.price
-  return interval.value === 'year' ? tierPlan.value.annualPrice : tierPlan.value.monthlyPrice
-})
+const yearlyAvailable = computed(() => !!plan.value.stripeAnnualPriceId)
+const planPrice = computed(() => (interval.value === 'year' && yearlyAvailable.value ? plan.value.annualPrice : plan.value.monthlyPrice))
+const perLabel = computed(() => (interval.value === 'year' && yearlyAvailable.value ? t('billing.perYear') : t('billing.perMonth')))
+
+// The yearly saving of this plan, shown on the yearly switch
+const yearlySaving = computed(() =>
+  plan.value.monthlyPrice > 0 ? Math.max(0, Math.round((1 - plan.value.annualPrice / (plan.value.monthlyPrice * 12)) * 100)) : 0
+)
+
+const formatMoney = (amount: number) =>
+  new Intl.NumberFormat(locale.value === 'en' ? 'en-CA' : 'fr-CA', { style: 'currency', currency: 'CAD' }).format(amount)
 
 const handleCheckout = async () => {
-  // Validation
   if (form.value.password !== form.value.confirmPassword) {
     error.value = t('auth.passwordsMustMatch')
     return
   }
-
   if (!form.value.agreeToTerms) {
-    error.value = t('checkout.must_agree_terms')
+    error.value = t('legal.acceptRequired')
     return
   }
 
@@ -286,7 +79,7 @@ const handleCheckout = async () => {
   try {
     // The account starts on Free and Stripe's confirmation upgrades it. Names, time zone, consent and the chosen
     // plan go in the account metadata, saved in Karo at the first sign-in (now, or after the email confirmation)
-    const plan = paidTier.value ? { tier: paidTier.value, interval: interval.value } : undefined
+    const chosen = paidTier.value ? { tier: paidTier.value, interval: yearlyAvailable.value ? interval.value : 'month' as BillingInterval } : undefined
     const result = await createAccount(form.value.email, form.value.password, {
       language: locale.value === 'en' ? 'en' : 'fr',
       firstName: form.value.firstName.trim(),
@@ -295,7 +88,7 @@ const handleCheckout = async () => {
       timeZoneId: Intl.DateTimeFormat().resolvedOptions().timeZone,
       // The box is required above, so this is the version the user accepted
       consentVersion: LEGAL_VERSION,
-      plan
+      plan: chosen
     })
 
     // Email confirmation on: the payment page opens after the link is clicked
@@ -315,7 +108,9 @@ const handleCheckout = async () => {
 }
 
 onMounted(() => {
-  billingApi.getPlans().then(result => (plans.value = result)).catch(() => {})
+  billingApi.getPlans()
+    .then(loaded => (plans.value = knownPlans(loaded as unknown as PublicPlan[])))
+    .catch(() => {})
   // If already logged in, redirect to dashboard
   if (localStorage.getItem('token')) {
     router.push({ name: 'Dashboard' })
@@ -323,334 +118,278 @@ onMounted(() => {
 })
 </script>
 
+<template>
+  <AuthLayout brand-on-mobile>
+    <!-- Brand panel: the chosen plan, its price and what it includes -->
+    <template #brand>
+      <h2 class="kauth-brand-title">{{ t('checkoutPage.heroTitle', { plan: t(`billing.tiers.${tier}`) }) }}</h2>
+      <p class="kauth-brand-subtitle">{{ t('checkoutPage.heroSubtitle') }}</p>
+
+      <div class="kauth-glass plan">
+        <div class="plan-head">
+          <span class="plan-name">
+            <i class="mdi" :class="tier === 'Family' ? 'mdi-account-group' : tier === 'Pro' ? 'mdi-crown' : 'mdi-leaf'"></i>
+            {{ t(`billing.tiers.${tier}`) }}
+          </span>
+          <span class="plan-price">{{ formatMoney(planPrice) }} <small>/ {{ perLabel }}</small></span>
+        </div>
+
+        <div v-if="isPaidPlan && yearlyAvailable" class="interval" role="group" :aria-label="t('billing.interval')">
+          <button type="button" :class="{ active: interval === 'month' }" @click="interval = 'month'">{{ t('billing.monthly') }}</button>
+          <button type="button" :class="{ active: interval === 'year' }" @click="interval = 'year'">
+            {{ t('billing.yearly') }}
+            <span v-if="yearlySaving" class="saving">−{{ yearlySaving }} %</span>
+          </button>
+        </div>
+
+        <ul class="plan-features">
+          <li v-for="feature in features" :key="feature"><i class="mdi mdi-check-circle"></i>{{ feature }}</li>
+        </ul>
+
+        <div v-if="isPaidPlan" class="plan-total">
+          <div><span>{{ t('checkout.total') }}</span><strong>{{ formatMoney(planPrice) }}</strong></div>
+          <small>{{ t('checkoutPage.taxes') }}</small>
+        </div>
+      </div>
+
+      <ul class="kauth-points">
+        <li><i class="mdi mdi-lock-outline"></i>{{ t('checkoutPage.pointStripe') }}</li>
+        <li><i class="mdi mdi-calendar-remove-outline"></i>{{ t('checkoutPage.pointCancel') }}</li>
+        <li><i class="mdi mdi-shield-lock-outline"></i>{{ t('loginPage.pointPrivacy') }}</li>
+      </ul>
+    </template>
+
+    <h1 class="kauth-title">{{ t('checkoutPage.title') }}</h1>
+    <p class="kauth-subtitle">{{ isPaidPlan ? t('checkoutPage.subtitlePaid') : t('signupPage.subtitle') }}</p>
+
+    <!-- Email confirmation on: the account waits for its link, then the payment page opens -->
+    <div v-if="confirmationSentTo" class="kauth-notice kauth-notice--success" role="status">
+      <i class="mdi mdi-email-check-outline"></i>
+      <div>
+        <strong>{{ t('emailConfirmation.title') }}</strong>
+        <p>{{ t('emailConfirmation.sent', { email: confirmationSentTo }) }}</p>
+        <p v-if="isPaidPlan">{{ t('emailConfirmation.thenPayment') }}</p>
+      </div>
+    </div>
+
+    <template v-else>
+      <div v-if="error" class="kauth-notice kauth-notice--error" role="alert">
+        <i class="mdi mdi-alert-circle-outline"></i>
+        <span>{{ error }}</span>
+      </div>
+
+      <form class="kauth-form" @submit.prevent="handleCheckout">
+        <label class="kauth-field">
+          <span class="kauth-field-label">{{ t('auth.email') }}</span>
+          <span class="kauth-field-control">
+            <i class="mdi mdi-email-outline kauth-field-icon"></i>
+            <input v-model="form.email" type="email" autocomplete="email" inputmode="email" required :disabled="loading" placeholder="nom@exemple.com" />
+          </span>
+        </label>
+
+        <div class="kauth-row">
+          <label class="kauth-field">
+            <span class="kauth-field-label">{{ t('common.firstName') }}</span>
+            <span class="kauth-field-control kauth-field-control--plain">
+              <input v-model="form.firstName" type="text" autocomplete="given-name" :disabled="loading" />
+            </span>
+          </label>
+          <label class="kauth-field">
+            <span class="kauth-field-label">{{ t('common.lastName') }}</span>
+            <span class="kauth-field-control kauth-field-control--plain">
+              <input v-model="form.lastName" type="text" autocomplete="family-name" :disabled="loading" />
+            </span>
+          </label>
+        </div>
+
+        <label class="kauth-field">
+          <span class="kauth-field-label">{{ t('auth.password') }}</span>
+          <span class="kauth-field-control">
+            <i class="mdi mdi-lock-outline kauth-field-icon"></i>
+            <input
+              v-model="form.password"
+              :type="showPassword ? 'text' : 'password'"
+              autocomplete="new-password"
+              :minlength="MIN_PASSWORD"
+              required
+              :disabled="loading"
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              class="kauth-field-toggle"
+              :aria-label="showPassword ? t('loginPage.hidePassword') : t('loginPage.showPassword')"
+              :aria-pressed="showPassword"
+              @click="showPassword = !showPassword"
+            >
+              <i :class="['mdi', showPassword ? 'mdi-eye-off-outline' : 'mdi-eye-outline']"></i>
+            </button>
+          </span>
+          <span class="kauth-hint">{{ t('checkout.min_8_chars') }}</span>
+        </label>
+
+        <label class="kauth-field">
+          <span class="kauth-field-label">{{ t('auth.confirmPassword') }}</span>
+          <span class="kauth-field-control">
+            <i class="mdi mdi-lock-check-outline kauth-field-icon"></i>
+            <input
+              v-model="form.confirmPassword"
+              :type="showPassword ? 'text' : 'password'"
+              autocomplete="new-password"
+              required
+              :disabled="loading"
+              :aria-invalid="mismatch"
+              placeholder="••••••••"
+            />
+          </span>
+          <span v-if="mismatch" class="kauth-hint kauth-hint--error">{{ t('auth.passwordsMustMatch') }}</span>
+        </label>
+
+        <!-- Consent: recorded with the version of the policy and terms the user saw -->
+        <label class="kauth-consent">
+          <input v-model="form.agreeToTerms" type="checkbox" :disabled="loading" />
+          <span>
+            {{ t('legal.acceptPrefix') }}
+            <a href="/confidentialite" target="_blank" rel="noopener" @click.stop>{{ t('legal.privacy') }}</a>
+            {{ t('legal.and') }}
+            <a href="/conditions" target="_blank" rel="noopener" @click.stop>{{ t('legal.terms') }}</a>
+          </span>
+        </label>
+
+        <button type="submit" class="kauth-submit" :disabled="loading || !canSubmit">
+          <i v-if="loading" class="mdi mdi-loading mdi-spin"></i>
+          <span>{{ isPaidPlan ? t('checkoutPage.submitPaid') : t('signupPage.submit') }}</span>
+          <i v-if="!loading" class="mdi mdi-arrow-right"></i>
+        </button>
+      </form>
+    </template>
+
+    <p class="kauth-switch">
+      {{ t('auth.alreadyHave') }}
+      <router-link to="/login">{{ t('auth.login') }}</router-link>
+    </p>
+  </AuthLayout>
+</template>
+
 <style scoped>
-.checkout-container {
-  min-height: 100vh;
-  background: #f8f9fa;
+/* The plan card in the brand panel; the frame, fields and buttons come from AuthLayout */
+.plan {
+  margin: 2.25rem 0;
 }
 
-.checkout-header {
-  background: white;
-  padding: 20px 0;
-  border-bottom: 1px solid #e5e5e5;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo-link {
+.plan-head {
   display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.plan-name {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 20px;
-  font-weight: 600;
-  color: #0066cc;
-  text-decoration: none;
-  margin-left: 40px;
-}
-
-.checkout-wrapper {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
-
-.checkout-summary {
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
-  height: fit-content;
-  position: sticky;
-  top: 80px;
-}
-
-.checkout-summary h2 {
-  font-size: 18px;
-  margin-bottom: 25px;
-  color: #333;
-}
-
-.plan-card {
-  background: #f8f9fa;
-  border: 2px solid #e5e5e5;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 25px;
-}
-
-.plan-header h3 {
-  margin: 0 0 5px 0;
-  font-size: 24px;
-  color: #333;
-}
-
-.plan-desc {
-  margin: 5px 0 0 0;
-  color: #666;
-  font-size: 14px;
+  gap: 0.45rem;
+  font-size: 1.3rem;
+  font-weight: 800;
 }
 
 .plan-price {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  margin: 20px 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
-.interval-toggle {
+.plan-price small {
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.interval {
   display: inline-flex;
-  margin-top: 16px;
-  border: 1px solid #ddd;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  padding: 0.25rem;
   border-radius: 999px;
-  overflow: hidden;
+  background: rgba(255, 255, 255, 0.14);
 }
 
-.interval-toggle button {
-  padding: 6px 16px;
-  background: transparent;
+.interval button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
   border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.interval-toggle button.active {
-  background: #3b82f6;
-  color: #fff;
+.interval button.active {
+  background: #ffffff;
+  color: #1e3a8a;
 }
 
-.price {
-  font-size: 36px;
-  font-weight: 700;
-  color: #0066cc;
-}
-
-.period {
-  color: #666;
-  font-size: 14px;
+.saving {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 0.75rem;
+  font-weight: 800;
 }
 
 .plan-features {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 20px 0;
-  padding-top: 20px;
-  border-top: 1px solid #ddd;
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  gap: 0.55rem;
 }
 
-.feature-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: #333;
-}
-
-.feature-item i {
-  color: #28a745;
-  font-size: 18px;
-}
-
-.plan-terms {
-  padding-top: 15px;
-  border-top: 1px solid #ddd;
-}
-
-.plan-terms p {
-  margin: 0;
-  font-size: 12px;
-  color: #666;
-}
-
-.order-total {
-  background: white;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  padding: 20px;
-}
-
-.total-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 14px;
-}
-
-.total-row.grand-total {
-  font-size: 18px;
-  font-weight: 700;
-  color: #0066cc;
-  border-top: 1px solid #e5e5e5;
-  padding-top: 10px;
-  margin-top: 10px;
-}
-
-.checkout-form {
-  background: white;
-  padding: 40px;
-  border-radius: 12px;
-}
-
-.checkout-form h2 {
-  font-size: 24px;
-  margin-bottom: 30px;
-  color: #333;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 500;
-  color: #333;
-  font-size: 14px;
-}
-
-.form-control {
-  width: 100%;
-  padding: 12px 15px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 14px;
-  transition: all 0.2s;
-}
-
-.form-control:focus {
-  outline: none;
-  border-color: #0066cc;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
-}
-
-.form-control:disabled {
-  background: #f5f5f5;
-  cursor: not-allowed;
-}
-
-.form-group small {
-  display: block;
-  margin-top: 5px;
-  color: #666;
-  font-size: 12px;
-}
-
-.form-group.checkbox {
+.plan-features li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.form-group.checkbox input {
-  margin-top: 5px;
+.plan-features i {
+  color: #6ee7b7;
+  font-size: 1.05rem;
+  line-height: 1.35;
 }
 
-.form-group.checkbox label {
-  margin: 0;
-  font-size: 13px;
-  color: #666;
+.plan-total {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.form-group.checkbox a {
-  color: #0066cc;
-  text-decoration: none;
-}
-
-.error-message {
-  background: #fee;
-  border: 1px solid #fcc;
-  color: #c33;
-  padding: 12px 15px;
-  border-radius: 6px;
-  margin-bottom: 20px;
-  font-size: 14px;
-}
-
-.confirmation-message {
+.plan-total div {
   display: flex;
-  gap: 12px;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
-  padding: 16px 18px;
-  border-radius: 8px;
-  font-size: 15px;
-  line-height: 1.5;
+  justify-content: space-between;
+  font-size: 1.05rem;
 }
 
-.confirmation-message i {
-  font-size: 24px;
+.plan-total small {
+  opacity: 0.75;
 }
 
-.confirmation-message p {
-  margin: 6px 0 0;
-}
-
-.btn {
-  padding: 12px 20px;
-  border: none;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-primary {
-  background: #0066cc;
-  color: white;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: #0052a3;
-}
-
-.btn-primary:disabled {
-  background: #ccc;
-  cursor: not-allowed;
-}
-
-.btn-large {
-  width: 100%;
-  padding: 14px;
-  font-size: 16px;
-  margin-top: 10px;
-}
-
-.login-link {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 14px;
-  color: #666;
-}
-
-.login-link a {
-  color: #0066cc;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .checkout-wrapper {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 20px 10px;
+/* Phones: the plan sits above the form, so keep it short */
+@media (max-width: 900px) {
+  .kauth-points {
+    display: none;
   }
 
-  .checkout-summary {
-    position: static;
-  }
-
-  .checkout-form {
-    padding: 20px;
-  }
-
-  .logo-link {
-    margin-left: 20px;
+  .plan {
+    margin-bottom: 0;
   }
 }
 </style>
