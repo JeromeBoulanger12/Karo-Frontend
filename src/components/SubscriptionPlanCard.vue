@@ -231,4 +231,89 @@ const manage = async () => {
   font-weight: 400;
   color: var(--text-muted);
 }
+
+/* Same card language as the profile page (this component owns its header and buttons) */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.card-header i {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-primary);
+}
+
+.card-header h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.card-body {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.plan-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1e3a8a;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--gradient);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-primary);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-primary-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.offer {
+  background: var(--tint);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+}
+
+.interval-toggle {
+  border-color: var(--primary-border);
+  background: #ffffff;
+}
+
+.interval-toggle button.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
 </style>
