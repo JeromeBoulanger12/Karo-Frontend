@@ -18,6 +18,10 @@ export function rememberReturnPath(path: string) {
   localStorage.setItem(KEY, JSON.stringify({ path, savedAt: Date.now() } satisfies StoredPath))
 }
 
+export function clearReturnPath() {
+  localStorage.removeItem(KEY)
+}
+
 // Returns the remembered path once, then forgets it
 export function takeReturnPath(): string | null {
   const raw = localStorage.getItem(KEY)

@@ -3,7 +3,7 @@ import { useRouter } from 'vue-router'
 import client from '../api/client'
 import { supabase } from '../api/supabase'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
-import { takeReturnPath } from './returnPath'
+import { clearReturnPath, takeReturnPath } from './returnPath'
 import { applyPendingProfile, hasPendingProfile, toSignupMetadata, type PendingPlan, type PendingProfile } from './pendingProfile'
 
 interface User {
@@ -131,6 +131,15 @@ export const useAuth = () => {
     }
   }
 
+  // What a signed-in session leaves in the browser: on a shared computer the next person must not inherit it
+  const forgetLocalUser = () => {
+    user.value = null
+    householdId.value = null
+    localStorage.removeItem('token')
+    localStorage.removeItem('householdId')
+    clearReturnPath()
+  }
+
   const logout = async () => {
     loading.value = true
     error.value = null
@@ -139,8 +148,7 @@ export const useAuth = () => {
       const { error: signOutError } = await supabase.auth.signOut()
       if (signOutError) throw signOutError
 
-      user.value = null
-      localStorage.removeItem('token')
+      forgetLocalUser()
       await router.push('/login')
     } catch (err) {
       error.value = err instanceof Error ? err.message : 'Logout failed'
@@ -252,10 +260,7 @@ export const useAuth = () => {
   // when a server-side sign-out would be rejected)
   const clearLocalSession = async () => {
     await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
-    user.value = null
-    householdId.value = null
-    localStorage.removeItem('token')
-    localStorage.removeItem('householdId')
+    forgetLocalUser()
     await router.push('/')
   }
 
