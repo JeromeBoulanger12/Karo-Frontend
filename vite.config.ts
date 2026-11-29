@@ -12,7 +12,7 @@ const dropConsole: Plugin = {
   }
 }
 
-// Content Security Policy, as a <meta> tag: GitHub Pages cannot send headers. Scripts only from the site and Stripe,
+// Content Security Policy, as a <meta> tag (the other security headers are in public/_headers). Scripts only from the site and Stripe,
 // requests only to the API, Supabase and Stripe, so an injected script could not load code or send data elsewhere.
 // Vuetify sets inline styles, hence 'unsafe-inline' for styles only. Added to the production build only: the dev
 // server needs its own websocket and inline modules.
