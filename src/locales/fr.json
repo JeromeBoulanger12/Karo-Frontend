@@ -1902,6 +1902,11 @@
       "Pro": "Pro",
       "Family": "Famille"
     },
+    "currentPlan": "Ton forfait actuel",
+    "statusActive": "Actif",
+    "statusEnding": "Se termine à la fin de la période",
+    "statusGranted": "Accès offert",
+    "statusFree": "Gratuit pour toujours",
     "interval": "Fréquence de facturation",
     "monthly": "Mensuel",
     "yearly": "Annuel",

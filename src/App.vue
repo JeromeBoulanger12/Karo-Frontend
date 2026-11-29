@@ -19,7 +19,10 @@ const drawer = ref(true)
 const userMenuOpen = ref(false)
 const userRole = ref(null)
 const isLoadingRole = ref(true)
-const features = ref({ allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false })
+const features = ref({ tier: '', allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false })
+
+// The icon of each plan, in the header badge
+const PLAN_ICONS = { Free: 'mdi-leaf', Pro: 'mdi-crown', Family: 'mdi-account-group' }
 
 // Tier features, shared with the dashboard components that gate a feature by plan
 provide('subscriptionFeatures', features)
@@ -53,6 +56,7 @@ const loadFeatures = async () => {
   try {
     const response = await client.get('/subscriptions/my-features')
     features.value = {
+      tier: String(response.data?.tier ?? ''),
       allowMembers: !!response.data?.allowMembers,
       allowHousehold: !!response.data?.allowHousehold,
       allowBalanceHistory: !!response.data?.allowBalanceHistory,
@@ -60,7 +64,7 @@ const loadFeatures = async () => {
     }
   } catch (err) {
     console.error('[App.vue] Failed to load subscription features:', err)
-    features.value = { allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false }
+    features.value = { tier: '', allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false }
   }
 }
 
@@ -128,7 +132,7 @@ watch(() => user.value?.id, (userId) => {
     loadNotifications()
   } else {
     userRole.value = null
-    features.value = { allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false }
+    features.value = { tier: '', allowMembers: false, allowHousehold: false, allowBalanceHistory: false, allowPlanning: false }
     userPreferences.value = { notificationsEnabled: true }
     needsConsent.value = false
     notifications.value = []
@@ -435,6 +439,18 @@ const notificationIcon = (item) => ({
         variant="text"
       ></v-btn>
 
+      <!-- The current plan, always in view; opens the subscription card -->
+      <router-link
+        v-if="user && features.tier"
+        to="/profile#abonnement"
+        class="plan-badge"
+        :class="`plan-badge--${features.tier.toLowerCase()}`"
+        :title="t('billing.currentPlan')"
+      >
+        <i class="mdi" :class="PLAN_ICONS[features.tier] ?? 'mdi-star'"></i>
+        <span>{{ t(`billing.tiers.${features.tier}`) }}</span>
+      </router-link>
+
       <!-- User Menu -->
       <v-menu v-model="userMenuOpen" v-if="user">
         <template #activator="{ props }">
@@ -524,6 +540,44 @@ const notificationIcon = (item) => ({
 
 .navbar-avatar:hover {
   transform: translateY(-1px);
+}
+
+/* The current plan beside the avatar: gradient for the paid plans, quiet for Free */
+.plan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--transition-fast);
+}
+
+.plan-badge:hover {
+  transform: translateY(-1px);
+}
+
+.plan-badge--free {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.plan-badge--pro {
+  background: var(--gradient);
+  color: #ffffff;
+  box-shadow: var(--shadow-primary);
+}
+
+.plan-badge--family {
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(219, 39, 119, 0.3);
 }
 
 /* Notification list: fits the screen, scrolls when long, and wraps long titles instead of cutting them */

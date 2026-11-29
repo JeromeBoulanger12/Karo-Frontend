@@ -32,6 +32,28 @@ const formatMoney = (amount: number) =>
 const formatDate = (value: string) => new Date(value).toLocaleDateString(locale.value)
 const tierName = (tier: string) => t(`billing.tiers.${tier}`)
 
+// Same icons as the plan badge in the header
+const PLAN_ICONS: Record<string, string> = { Free: 'mdi-leaf', Pro: 'mdi-crown', Family: 'mdi-account-group' }
+
+const planStatus = computed(() => {
+  const current = subscription.value
+  if (!current) return ''
+  if (current.isPaid) return current.cancelAtPeriodEnd ? t('billing.statusEnding') : t('billing.statusActive')
+  if (current.isManualAccess) return t('billing.statusGranted')
+  return t('billing.statusFree')
+})
+
+// What the user pays for the current plan, at their billing interval
+const currentPrice = computed(() => {
+  const current = subscription.value
+  if (!current?.isPaid) return ''
+  const plan = plans.value.find(p => p.tier === current.tier)
+  if (!plan) return ''
+  return current.billingInterval === 'year'
+    ? `${formatMoney(plan.annualPrice)} / ${t('billing.perYear')}`
+    : `${formatMoney(plan.monthlyPrice)} / ${t('billing.perMonth')}`
+})
+
 const load = async () => {
   const [sub, tiers] = await Promise.all([billingApi.getMySubscription(), billingApi.getPlans().catch(() => [])])
   subscription.value = sub
@@ -157,7 +179,18 @@ const manage = async () => {
         <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
         <div v-if="subscription" class="current-plan">
-          <div class="plan-name">{{ tierName(subscription.tier) }}</div>
+          <!-- The current plan, as a banner in the plan's colours -->
+          <div class="plan-hero" :class="`plan-hero--${subscription.tier.toLowerCase()}`">
+            <span class="plan-hero-icon"><i class="mdi" :class="PLAN_ICONS[subscription.tier] ?? 'mdi-star'"></i></span>
+            <div class="plan-hero-text">
+              <span class="plan-hero-label">{{ t('billing.currentPlan') }}</span>
+              <span class="plan-name">{{ tierName(subscription.tier) }}</span>
+            </div>
+            <div class="plan-hero-side">
+              <span class="plan-status">{{ planStatus }}</span>
+              <span v-if="currentPrice" class="plan-hero-price">{{ currentPrice }}</span>
+            </div>
+          </div>
 
           <template v-if="subscription.isPaid">
             <p v-if="subscription.billingInterval" class="plan-line">
@@ -366,11 +399,111 @@ const manage = async () => {
   color: var(--text-muted);
 }
 
+/* Current plan banner: gradient for the paid plans, quiet for Free */
+.plan-hero {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+.plan-hero--pro {
+  background: var(--gradient);
+  border: none;
+  color: #ffffff;
+  box-shadow: var(--shadow-primary);
+}
+
+.plan-hero--family {
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(219, 39, 119, 0.28);
+}
+
+.plan-hero-icon {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 1.6rem;
+}
+
+.plan-hero--free .plan-hero-icon {
+  background: #e2e8f0;
+}
+
+.plan-hero-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-hero-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
 .plan-name {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.plan-hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  text-align: right;
+}
+
+.plan-status {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
   color: #1e3a8a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.plan-hero--free .plan-status {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.plan-hero-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .plan-hero {
+    flex-wrap: wrap;
+  }
+
+  .plan-hero-side {
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 
 .btn-primary {

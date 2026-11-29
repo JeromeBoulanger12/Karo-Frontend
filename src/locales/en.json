@@ -1818,6 +1818,11 @@
       "Pro": "Pro",
       "Family": "Family"
     },
+    "currentPlan": "Your current plan",
+    "statusActive": "Active",
+    "statusEnding": "Ends at the end of the period",
+    "statusGranted": "Access granted",
+    "statusFree": "Free forever",
     "interval": "Billing frequency",
     "monthly": "Monthly",
     "yearly": "Yearly",
