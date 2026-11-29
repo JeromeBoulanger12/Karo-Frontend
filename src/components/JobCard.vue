@@ -502,13 +502,16 @@ const formatDate = (dateString: string | undefined) => {
   font-weight: 600;
 }
 
+/* The card sits in the narrow paycheck column: when both buttons do not fit side by side, the second one
+   goes under the first instead of spilling out of the card */
 .job-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
 .job-actions > * {
-  flex: 1;
+  flex: 1 1 auto;
 }
 
 @media (max-width: 640px) {
