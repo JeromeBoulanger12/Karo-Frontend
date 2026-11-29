@@ -5,12 +5,16 @@ export interface CalendarEvent {
   kind: 'bill' | 'pay'
   label: string
   amount: number
+  // A bill due date already covered by a payment
+  paid?: boolean
 }
 
 export interface BillInput {
   name: string
   amount: number
   scheduleJson?: string | null
+  // The last payment recorded on the bill (YYYY-MM-DD)
+  lastPaidDate?: string | null
 }
 
 export interface JobInput {
@@ -24,9 +28,37 @@ export interface JobInput {
 
 const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate())
 
+const DAY = 86400000
+
+// The due date right before `before` (within the last 400 days), or null
+function previousOccurrence(bill: BillInput, before: Date): Date | null {
+  const events = rawOccurrences(bill, new Date(before.getTime() - 400 * DAY), new Date(before.getTime() - DAY))
+  return events.length ? events[events.length - 1].date : null
+}
+
+// A due date counts as paid once a payment was recorded after the previous due date (early, on time or
+// late). With no previous due date known, a payment in the five weeks before the due date counts.
+function isPaidFor(bill: BillInput, due: Date): boolean {
+  const lastPaid = parseDateOnly(bill.lastPaidDate)
+  if (!lastPaid) return false
+  const previous = previousOccurrence(bill, due)
+  return previous ? lastPaid > previous : due.getTime() - lastPaid.getTime() <= 35 * DAY
+}
+
+// Whether the bill's next due date is already covered by a payment
+export function isBillPaidForCycle(bill: BillInput, today: Date = startOfDay(new Date())): boolean {
+  const next = rawOccurrences(bill, today, new Date(today.getTime() + 400 * DAY))[0]
+  return next ? isPaidFor(bill, next.date) : false
+}
+
+// Due dates of a bill inside [from, to], each flagged when already paid
+export function billOccurrences(bill: BillInput, from: Date, to: Date): CalendarEvent[] {
+  return rawOccurrences(bill, from, to).map(event => ({ ...event, paid: isPaidFor(bill, event.date) }))
+}
+
 // Due dates of a bill inside [from, to]. Supports the schedules the app creates: a fixed day of
 // the month, an explicit list of dates, and every 14 days from a first payment date
-export function billOccurrences(bill: BillInput, from: Date, to: Date): CalendarEvent[] {
+function rawOccurrences(bill: BillInput, from: Date, to: Date): CalendarEvent[] {
   if (!bill.scheduleJson) return []
   let schedule: { scheduleType?: string; dayOfMonth?: number; paymentDates?: string[]; anchorDate?: string }
   try {

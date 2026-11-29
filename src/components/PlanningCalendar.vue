@@ -120,7 +120,7 @@ const shift = (delta: number) => {
           v-for="(event, index) in cell.events"
           :key="index"
           class="cal-event"
-          :class="event.kind"
+          :class="[event.kind, { paid: event.paid }]"
           :title="`${event.label} : ${formatCurrency(event.amount)}`"
         >
           <span class="cal-event-label">{{ event.label }}</span>
@@ -131,6 +131,7 @@ const shift = (delta: number) => {
 
     <div class="cal-legend">
       <span><i class="dot bill"></i> {{ t('dashboard.calendar.bills') }}</span>
+      <span><i class="dot paid"></i> {{ t('dashboard.calendar.paidBills') }}</span>
       <span><i class="dot pay"></i> {{ t('dashboard.calendar.pays') }}</span>
     </div>
 
@@ -309,6 +310,17 @@ const shift = (delta: number) => {
   color: #065f46;
 }
 
+/* A bill already paid for this due date: mint, with a check before its name */
+.cal-event.bill.paid {
+  background: #d1fae5;
+  border-left-color: #10b981;
+  color: #065f46;
+}
+
+.cal-event.bill.paid .cal-event-label::before {
+  content: '✓ ';
+}
+
 .cal-event-label {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -359,6 +371,11 @@ const shift = (delta: number) => {
 .dot.pay {
   background: #d1fae5;
   box-shadow: 0 0 0 2px #10b981;
+}
+
+.dot.paid {
+  background: #10b981;
+  box-shadow: 0 0 0 2px #d1fae5;
 }
 
 .cal-legend {

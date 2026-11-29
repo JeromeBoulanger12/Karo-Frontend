@@ -495,6 +495,7 @@
       "tomorrow": "demain",
       "inDays": "dans {days} j",
       "paidOn": "Payé le {date}",
+      "paid": "Payée le {date}",
       "withdrawal": "Prélèvement : {frequency}",
       "targetDate": "Cible au {date}",
       "shared": "Partagé",
@@ -764,6 +765,7 @@
       "previous": "Mois précédent",
       "next": "Mois suivant",
       "bills": "Factures",
+      "paidBills": "Factures payées",
       "pays": "Paies (estimées)",
       "empty": "Aucune échéance ni paie ce mois-ci.",
       "estimate": "Les paies sont projetées à partir de la dernière paie enregistrée ; les factures suivent leur échéancier."

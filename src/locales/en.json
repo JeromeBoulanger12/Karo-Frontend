@@ -505,6 +505,7 @@
       "tomorrow": "tomorrow",
       "inDays": "in {days} d",
       "paidOn": "Paid on {date}",
+      "paid": "Paid on {date}",
       "withdrawal": "Withdrawal: {frequency}",
       "targetDate": "Target {date}",
       "shared": "Shared",
@@ -771,6 +772,7 @@
       "previous": "Previous month",
       "next": "Next month",
       "bills": "Bills",
+      "paidBills": "Paid bills",
       "pays": "Pay (estimated)",
       "empty": "No due dates or pay this month.",
       "estimate": "Pay is projected from the last recorded paycheck; bills follow their schedule."
