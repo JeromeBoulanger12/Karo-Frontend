@@ -79,8 +79,11 @@
     <!-- Animated demo (karo-videos, LandingDemo): silent, plays while in view, one file per language -->
     <section id="demo" class="section demo-section">
       <div class="section-inner">
-        <p class="kicker">{{ t('homepage.demo.kicker') }}</p>
-        <h2 class="section-title">{{ t('homepage.demo.title') }}</h2>
+        <p class="kicker"><i class="mdi mdi-play-circle-outline"></i>{{ t('homepage.demo.kicker') }}</p>
+        <h2 class="section-title">
+          {{ t('homepage.demo.title') }}
+          <span class="highlight">{{ t('homepage.demo.title_hl') }}</span>
+        </h2>
         <p class="section-lead">{{ t('homepage.demo.lead') }}</p>
 
         <div ref="demoFrame" class="demo-frame">
@@ -108,19 +111,32 @@
       </div>
     </section>
 
-    <!-- Why Karo is different: the reason people quit budget apps -->
-    <section class="section">
+    <!-- Why Karo: a dark band that speaks to the visitor ("this app is for you") -->
+    <section class="section why">
+      <div class="why-glow why-glow--one"></div>
+      <div class="why-glow why-glow--two"></div>
       <div class="section-inner">
-        <p class="kicker">{{ t('homepage.why.kicker') }}</p>
-        <h2 class="section-title">{{ t('homepage.why.title') }}</h2>
-        <p class="section-lead">{{ t('homepage.why.lead') }}</p>
+        <p class="kicker kicker--light"><i class="mdi mdi-heart-outline"></i>{{ t('homepage.why.kicker') }}</p>
+        <h2 class="section-title section-title--light">
+          {{ t('homepage.why.title') }}
+          <span class="highlight">{{ t('homepage.why.title_hl') }}</span>
+        </h2>
+        <p class="section-lead section-lead--light">{{ t('homepage.why.lead') }}</p>
+
+        <h3 class="for-you-title">{{ t('homepage.why.for_you_title') }}</h3>
+        <ul class="for-you">
+          <li v-for="item in forYou" :key="item.key">
+            <span class="for-you-emoji" aria-hidden="true">{{ item.emoji }}</span>
+            <span>{{ t(`homepage.why.${item.key}`) }}</span>
+          </li>
+        </ul>
 
         <div class="compare">
           <div class="compare-card compare-card--old">
             <h3><i class="mdi mdi-emoticon-sad-outline"></i>{{ t('homepage.why.old_title') }}</h3>
             <ul>
               <li v-for="key in ['old_1', 'old_2', 'old_3']" :key="key">
-                <i class="mdi mdi-close-circle"></i>{{ t(`homepage.why.${key}`) }}
+                <i class="mdi mdi-close-circle"></i><span>{{ t(`homepage.why.${key}`) }}</span>
               </li>
             </ul>
           </div>
@@ -128,7 +144,7 @@
             <h3><i class="mdi mdi-emoticon-happy-outline"></i>{{ t('homepage.why.karo_title') }}</h3>
             <ul>
               <li v-for="key in ['karo_1', 'karo_2', 'karo_3']" :key="key">
-                <i class="mdi mdi-check-circle"></i>{{ t(`homepage.why.${key}`) }}
+                <i class="mdi mdi-check-circle"></i><span>{{ t(`homepage.why.${key}`) }}</span>
               </li>
             </ul>
           </div>
@@ -136,38 +152,71 @@
       </div>
     </section>
 
-    <!-- How it works -->
+    <!-- How it works: three connected steps, each with a small example -->
     <section id="how" class="section section--tinted">
       <div class="section-inner">
-        <p class="kicker">{{ t('homepage.how.kicker') }}</p>
-        <h2 class="section-title">{{ t('homepage.how.title') }}</h2>
+        <p class="kicker"><i class="mdi mdi-cog-play-outline"></i>{{ t('homepage.how.kicker') }}</p>
+        <h2 class="section-title">
+          {{ t('homepage.how.title') }}
+          <span class="highlight">{{ t('homepage.how.title_hl') }}</span>
+        </h2>
 
         <ol class="steps">
           <li v-for="(step, index) in steps" :key="step.key" class="step">
             <span class="step-number">{{ index + 1 }}</span>
-            <i :class="['mdi', step.icon, 'step-icon']"></i>
-            <h3>{{ t(`homepage.how.${step.key}_title`) }}</h3>
+            <h3><i :class="['mdi', step.icon]"></i>{{ t(`homepage.how.${step.key}_title`) }}</h3>
             <p>{{ t(`homepage.how.${step.key}_text`) }}</p>
+            <div class="step-example" aria-hidden="true">
+              <span v-for="chip in step.chips" :key="chip.label" class="step-chip">
+                {{ chip.emoji }} {{ t(chip.label) }}<strong v-if="chip.amount"> · {{ chip.amount }}</strong>
+              </span>
+            </div>
           </li>
         </ol>
 
-        <p class="steps-note"><i class="mdi mdi-lightbulb-on-outline"></i>{{ t('homepage.how.note') }}</p>
+        <div class="steps-banner">
+          <i class="mdi mdi-lightbulb-on-outline"></i>
+          <p>{{ t('homepage.how.note') }}</p>
+          <a href="#demo" class="btn btn-white">{{ t('homepage.how.see_demo') }} <i class="mdi mdi-play-circle-outline"></i></a>
+        </div>
       </div>
     </section>
 
-    <!-- Features -->
+    <!-- Features: a bento grid, the balance adjustment (Karo's core) first -->
     <section id="features" class="section">
       <div class="section-inner">
-        <p class="kicker">{{ t('homepage.features.kicker') }}</p>
-        <h2 class="section-title">{{ t('homepage.features.title') }}</h2>
+        <p class="kicker"><i class="mdi mdi-star-four-points-outline"></i>{{ t('homepage.features.kicker') }}</p>
+        <h2 class="section-title">
+          {{ t('homepage.features.title') }}
+          <span class="highlight">{{ t('homepage.features.title_hl') }}</span>
+        </h2>
+        <p class="section-lead">{{ t('homepage.features.lead') }}</p>
 
         <div class="features">
-          <article v-for="feature in features" :key="feature.key" class="feature">
+          <article
+            v-for="feature in features"
+            :key="feature.key"
+            :class="['feature', `feature--${feature.key}`, { 'feature--hero': feature.key === 'balance', 'feature--wide': feature.key === 'family' }]"
+          >
+            <span v-if="feature.badge" class="feature-badge">{{ t(feature.badge) }}</span>
             <span class="feature-icon" :style="{ background: feature.tint, color: feature.color }">
               <i :class="['mdi', feature.icon]"></i>
             </span>
             <h3>{{ t(`homepage.features.${feature.key}_title`) }}</h3>
             <p>{{ t(`homepage.features.${feature.key}_text`) }}</p>
+
+            <!-- The core gesture, shown: a balance that changed, adjusted in one tap -->
+            <div v-if="feature.key === 'balance'" class="balance-demo" aria-hidden="true">
+              <div class="balance-demo-row">
+                <span>{{ t('homepage.mock.account') }}</span>
+                <span class="balance-demo-old">2 480,00 $</span>
+              </div>
+              <div class="balance-demo-new">
+                <strong>2 355,00 $</strong>
+                <span class="balance-demo-btn"><i class="mdi mdi-check"></i>{{ t('homepage.mock.adjust') }}</span>
+              </div>
+              <span class="balance-demo-note"><i class="mdi mdi-receipt-text-remove-outline"></i>{{ t('homepage.features.balance_note') }}</span>
+            </div>
           </article>
         </div>
       </div>
@@ -176,8 +225,11 @@
     <!-- Pricing: prices and limits come from the tier configuration -->
     <section id="pricing" class="section section--tinted">
       <div class="section-inner">
-        <p class="kicker">{{ t('homepage.pricing.kicker') }}</p>
-        <h2 class="section-title">{{ t('homepage.pricing.title') }}</h2>
+        <p class="kicker"><i class="mdi mdi-tag-heart-outline"></i>{{ t('homepage.pricing.kicker') }}</p>
+        <h2 class="section-title">
+          {{ t('homepage.pricing.title') }}
+          <span class="highlight">{{ t('homepage.pricing.title_hl') }}</span>
+        </h2>
         <p class="section-lead">{{ t('homepage.pricing.lead') }}</p>
 
         <div class="interval-switch" role="group" :aria-label="t('homepage.pricing.title')">
@@ -228,8 +280,11 @@
     <!-- FAQ: Karo's own question first, then the basics shared with the FAQ page -->
     <section id="faq" class="section">
       <div class="section-inner section-inner--narrow">
-        <p class="kicker">{{ t('homepage.faq.kicker') }}</p>
-        <h2 class="section-title">{{ t('homepage.faq.title') }}</h2>
+        <p class="kicker"><i class="mdi mdi-chat-question-outline"></i>{{ t('homepage.faq.kicker') }}</p>
+        <h2 class="section-title">
+          {{ t('homepage.faq.title') }}
+          <span class="highlight">{{ t('homepage.faq.title_hl') }}</span>
+        </h2>
 
         <div class="faq">
           <details class="faq-item" open>
@@ -340,19 +395,36 @@ const mockEnvelopes = computed(() => [
   { name: t('homepage.mock.trip'), amount: '880 $', fill: '38%', color: '#f0abfc' }
 ])
 
-const steps = [
-  { key: 'step1', icon: 'mdi-bank-outline' },
-  { key: 'step2', icon: 'mdi-email-multiple-outline' },
-  { key: 'step3', icon: 'mdi-cash-fast' }
+// "Karo is for you if…": situations the visitor recognises
+const forYou = [
+  { key: 'for_you_1', emoji: '😩' },
+  { key: 'for_you_2', emoji: '💸' },
+  { key: 'for_you_3', emoji: '😬' },
+  { key: 'for_you_4', emoji: '🙌' }
+]
+
+// Each step shows a small example of what the user enters
+const steps: { key: string; icon: string; chips: { emoji: string; label: string; amount?: string }[] }[] = [
+  { key: 'step1', icon: 'mdi-bank-outline', chips: [{ emoji: '🏦', label: 'homepage.mock.account', amount: '2 480 $' }] },
+  {
+    key: 'step2',
+    icon: 'mdi-email-multiple-outline',
+    chips: [
+      { emoji: '🏠', label: 'homepage.mock.rent' },
+      { emoji: '🛒', label: 'homepage.mock.groceries' },
+      { emoji: '✈️', label: 'homepage.mock.trip' }
+    ]
+  },
+  { key: 'step3', icon: 'mdi-cash-fast', chips: [{ emoji: '💵', label: 'homepage.how.step3_chip', amount: '1 300 $' }] }
 ]
 
 const features = [
-  { key: 'balance', icon: 'mdi-scale-balance', color: '#2563eb', tint: '#dbeafe' },
+  { key: 'balance', icon: 'mdi-scale-balance', color: '#ffffff', tint: 'rgba(255, 255, 255, 0.18)' },
   { key: 'envelopes', icon: 'mdi-email-outline', color: '#7c3aed', tint: '#ede9fe' },
   { key: 'paycheck', icon: 'mdi-cash-fast', color: '#059669', tint: '#d1fae5' },
   { key: 'bills', icon: 'mdi-calendar-check-outline', color: '#d97706', tint: '#fef3c7' },
   { key: 'cards', icon: 'mdi-credit-card-outline', color: '#db2777', tint: '#fce7f3' },
-  { key: 'family', icon: 'mdi-account-group-outline', color: '#0891b2', tint: '#cffafe' }
+  { key: 'family', icon: 'mdi-account-group-outline', color: '#ffffff', tint: 'rgba(255, 255, 255, 0.18)', badge: 'homepage.features.family_badge' }
 ]
 
 type Plan = PublicPlan
@@ -801,6 +873,8 @@ const planLink = (plan: Plan) => {
 
 /* Sections */
 .section {
+  /* dashboard.css gives .section a bottom margin, which shows as white gaps between the bands here */
+  margin: 0;
   padding: 6rem 1.5rem;
 }
 
@@ -818,31 +892,74 @@ const planLink = (plan: Plan) => {
   max-width: 820px;
 }
 
+/* Section label: a visible pill with an icon */
 .kicker {
-  margin: 0 0 0.6rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1.1rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  background: #ede9fe;
+  border: 1px solid #ddd6fe;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--violet);
 }
 
+.kicker i {
+  font-size: 1.1rem;
+}
+
+.kicker--light {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #e9d5ff;
+}
+
+/* Titles in two beats: the statement, then the punchline in the brand gradient */
 .section-title {
+  /* pages.css makes .section-title a flex row for the app pages; here it is a block heading */
+  display: block;
   margin: 0 auto;
-  max-width: 760px;
+  max-width: 860px;
   color: var(--ink);
-  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
-  line-height: 1.15;
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  line-height: 1.08;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
+}
+
+.section-title .highlight {
+  display: block;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-title--light {
+  color: #ffffff;
+}
+
+.section-title--light .highlight {
+  background: linear-gradient(90deg, #93c5fd 0%, #c4b5fd 50%, #f9a8d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .section-lead {
-  max-width: 680px;
-  margin: 1rem auto 0;
-  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 1.25rem auto 0;
+  font-size: 1.2rem;
   line-height: 1.65;
   color: var(--muted);
+}
+
+.section-lead--light {
+  color: rgba(226, 232, 240, 0.85);
 }
 
 /* Demo video: a framed screen on a soft gradient glow, then a call to action */
@@ -900,19 +1017,104 @@ const planLink = (plan: Plan) => {
   color: #10b981;
 }
 
-/* Old way vs Karo */
+/* Why Karo: dark band */
+.why {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, #1e293b 0%, #0b1220 70%);
+}
+
+.why .section-inner {
+  position: relative;
+}
+
+.why-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.why-glow--one {
+  width: 520px;
+  height: 520px;
+  top: -180px;
+  left: -140px;
+  background: #2563eb;
+}
+
+.why-glow--two {
+  width: 480px;
+  height: 480px;
+  bottom: -200px;
+  right: -120px;
+  background: #7c3aed;
+}
+
+.for-you-title {
+  margin: 3.25rem 0 1.25rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.for-you {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.for-you li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.45;
+  transition: transform 150ms, background 150ms, border-color 150ms;
+}
+
+.for-you li:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(196, 181, 253, 0.5);
+}
+
+.for-you-emoji {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 1.7rem;
+}
+
+/* Old way (faded, crossed out) vs Karo (bright gradient) */
 .compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
-  margin-top: 3rem;
+  max-width: 980px;
+  margin: 3rem auto 0;
   text-align: left;
 }
 
 .compare-card {
   padding: 2rem;
-  border-radius: 20px;
-  border: 1px solid var(--line);
+  border-radius: 22px;
 }
 
 .compare-card h3 {
@@ -920,8 +1122,7 @@ const planLink = (plan: Plan) => {
   align-items: center;
   gap: 0.6rem;
   margin: 0 0 1.25rem;
-  font-size: 1.2rem;
-  color: var(--ink);
+  font-size: 1.25rem;
 }
 
 .compare-card ul {
@@ -929,7 +1130,7 @@ const planLink = (plan: Plan) => {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.9rem;
+  gap: 0.95rem;
 }
 
 .compare-card li {
@@ -940,80 +1141,113 @@ const planLink = (plan: Plan) => {
 
 .compare-card li i {
   margin-top: 0.1rem;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
 }
 
 .compare-card--old {
-  background: #f8fafc;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(148, 163, 184, 0.4);
 }
 
-.compare-card--old h3 i,
-.compare-card--old li i {
+.compare-card--old h3,
+.compare-card--old li {
   color: #94a3b8;
 }
 
-.compare-card--old li {
-  color: var(--muted);
+.compare-card--old li span {
+  text-decoration: line-through;
+  text-decoration-color: rgba(248, 113, 113, 0.7);
+}
+
+.compare-card--old li i {
+  color: #f87171;
 }
 
 .compare-card--karo {
-  background: #ffffff;
-  border-color: #c7d2fe;
-  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.12);
+  background: var(--gradient);
+  color: #ffffff;
+  box-shadow: 0 30px 70px rgba(124, 58, 237, 0.4);
+  transform: scale(1.02);
 }
 
-.compare-card--karo h3 i {
-  color: var(--violet);
+.compare-card--karo h3 {
+  color: #ffffff;
+}
+
+.compare-card--karo li {
+  font-weight: 600;
 }
 
 .compare-card--karo li i {
-  color: #10b981;
+  color: #6ee7b7;
 }
 
-/* Steps */
+/* Steps: connected cards with big gradient numbers and a small example */
 .steps {
+  position: relative;
   list-style: none;
-  margin: 3rem 0 0;
+  margin: 4rem 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.75rem;
   text-align: left;
+}
+
+/* The line that links the three numbers */
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #93c5fd, #c4b5fd, #f9a8d4);
 }
 
 .step {
   position: relative;
-  padding: 2rem;
-  border-radius: 20px;
+  padding: 0 1.75rem 1.75rem;
+  border-radius: 24px;
   background: #ffffff;
   border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(30, 58, 138, 0.08);
+  transition: transform 150ms, box-shadow 150ms;
+}
+
+.step:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 50px rgba(30, 58, 138, 0.14);
 }
 
 .step-number {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #e0e7ff;
-  line-height: 1;
-}
-
-.step-icon {
-  display: inline-grid;
+  position: relative;
+  display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
   background: var(--gradient);
   color: #ffffff;
-  font-size: 1.5rem;
+  font-size: 2rem;
+  font-weight: 900;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+  transform: translateY(-24px);
+  margin-bottom: -8px;
 }
 
 .step h3 {
-  margin: 1.25rem 0 0.5rem;
-  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
   color: var(--ink);
+}
+
+.step h3 i {
+  color: var(--violet);
 }
 
 .step p {
@@ -1022,57 +1256,106 @@ const planLink = (plan: Plan) => {
   color: var(--muted);
 }
 
-.steps-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 2.5rem 0 0;
-  padding: 0.9rem 1.4rem;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid #c7d2fe;
+.step-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--line);
+}
+
+.step-chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: #eaf2ff;
+  border: 1px solid #cbd5e1;
   color: var(--ink);
+  font-size: 0.875rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
-.steps-note i {
-  color: #f59e0b;
-  font-size: 1.3rem;
+.step-chip strong {
+  color: #1d4ed8;
 }
 
-/* Features */
+/* The punchline of the steps, as a banner with a way to the demo */
+.steps-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 900px;
+  margin: 3rem auto 0;
+  padding: 1.4rem 1.6rem;
+  border-radius: 22px;
+  background: var(--gradient);
+  color: #ffffff;
+  text-align: left;
+  box-shadow: 0 24px 50px rgba(37, 99, 235, 0.3);
+}
+
+.steps-banner > i {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fde68a;
+  font-size: 1.7rem;
+}
+
+.steps-banner p {
+  flex: 1;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.steps-banner .btn {
+  flex-shrink: 0;
+}
+
+/* Features: bento grid; the balance tile is the hero, the family tile spans the width */
 .features {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-top: 3rem;
   text-align: left;
 }
 
 .feature {
+  position: relative;
   padding: 1.75rem;
-  border-radius: 20px;
+  border-radius: 24px;
+  background: #ffffff;
   border: 1px solid var(--line);
   transition: box-shadow 150ms, transform 150ms;
 }
 
 .feature:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.1);
 }
 
 .feature-icon {
   display: inline-grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  font-size: 1.4rem;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  font-size: 1.6rem;
 }
 
 .feature h3 {
   margin: 1.1rem 0 0.45rem;
-  font-size: 1.1rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 
@@ -1080,6 +1363,133 @@ const planLink = (plan: Plan) => {
   margin: 0;
   line-height: 1.6;
   color: var(--muted);
+}
+
+.feature--hero {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  padding: 2.25rem;
+  border: none;
+  background: var(--gradient);
+  box-shadow: 0 30px 60px rgba(37, 99, 235, 0.3);
+}
+
+.feature--hero h3 {
+  font-size: 1.7rem;
+  color: #ffffff;
+}
+
+.feature--hero p {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.feature--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.5rem;
+  align-items: center;
+  border: none;
+  background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+  box-shadow: 0 24px 50px rgba(219, 39, 119, 0.25);
+}
+
+.feature--wide .feature-icon {
+  grid-row: span 2;
+  width: 68px;
+  height: 68px;
+  font-size: 2rem;
+}
+
+.feature--wide h3 {
+  margin-top: 0;
+  color: #ffffff;
+}
+
+.feature--wide p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.feature-badge {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #be185d;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* The core gesture inside the hero tile */
+.balance-demo {
+  margin-top: auto;
+  padding: 1.1rem 1.2rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.feature--hero p + .balance-demo {
+  margin-top: 1.75rem;
+}
+
+.balance-demo-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.balance-demo-old {
+  text-decoration: line-through;
+}
+
+.balance-demo-new {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.balance-demo-new strong {
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1e3a8a;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.balance-demo-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 0.8rem;
+  font-weight: 800;
 }
 
 /* Pricing */
@@ -1394,8 +1804,33 @@ const planLink = (plan: Plan) => {
     margin-right: auto;
   }
 
-  .compare {
+  .compare,
+  .for-you {
     grid-template-columns: 1fr;
+  }
+
+  .compare-card--karo {
+    transform: none;
+  }
+
+  /* Stacked steps: no line between the numbers, the cards keep a gap for the number that sticks out */
+  .steps::before {
+    display: none;
+  }
+
+  .steps {
+    gap: 2.75rem;
+  }
+
+  .feature--hero,
+  .feature--wide {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .steps-banner {
+    flex-direction: column;
+    text-align: center;
   }
 
   .footer-inner {
@@ -1439,7 +1874,9 @@ const planLink = (plan: Plan) => {
   .mock-account,
   .mock-toast,
   .btn,
-  .feature {
+  .feature,
+  .step,
+  .for-you li {
     animation: none;
     transition: none;
   }
