@@ -66,7 +66,7 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           paragraphs: [
             'Supabase : authentification et base de données, hébergées à Montréal (Québec).',
             "Microsoft Azure : hébergement de l'API et des journaux techniques, région Canada Centre (Toronto, Ontario, hors Québec).",
-            "GitHub Pages : hébergement de l'interface (aucune donnée de compte n'y est conservée).",
+            "Cloudflare : hébergement de l'interface Web et transfert des courriels envoyés à contact@karobudget.ca, sur un réseau mondial (entreprise des États-Unis, hors Québec). Cloudflare reçoit l'adresse IP et les informations techniques des visites, et le contenu des courriels envoyés à cette adresse; aucune donnée de compte n'y transite.",
             'Resend : envoi des courriels, hors Québec (États-Unis).',
             "Stripe : paiement de l'abonnement. Stripe agit comme marchand de référence et recueille lui-même vos données de paiement et votre adresse de facturation, y compris pour les taxes de vente; il traite ces renseignements selon sa propre politique de confidentialité.",
             "Ces fournisseurs n'utilisent vos renseignements que pour nous rendre le service. Ceux qui les traitent hors du Québec sont soumis à des lois qui peuvent offrir une protection différente de celle du Québec."
@@ -172,7 +172,7 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           paragraphs: [
             'Supabase: authentication and database, hosted in Montréal (Quebec).',
             'Microsoft Azure: API and technical log hosting, Canada Central region (Toronto, Ontario, outside Quebec).',
-            'GitHub Pages: hosting of the web interface (no account data is stored there).',
+            'Cloudflare: hosting of the web interface and forwarding of emails sent to contact@karobudget.ca, on a worldwide network (United States company, outside Quebec). Cloudflare receives the IP address and technical details of visits, and the content of emails sent to that address; no account data goes through it.',
             'Resend: sends emails, outside Quebec (United States).',
             'Stripe: subscription payments. Stripe acts as merchant of record and collects your payment details and billing address itself, sales taxes included; it handles this information under its own privacy policy.',
             'These providers only use your information to provide the service to us. Those that process it outside Quebec are subject to laws that may offer different protection than Quebec law.'
