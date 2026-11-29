@@ -46,7 +46,15 @@ export const billingApi = {
       .post<{ clientSecret: string; publishableKey: string }>('/billing/checkout/embedded', { tier, interval, returnUrl })
       .then(r => r.data)
   },
-  // Returns the Stripe customer portal (cancel, change plan or card)
+  // Ends the paid subscription at the end of the period (cancel: true) or resumes it, without leaving Karo
+  setCancelAtPeriodEnd(cancel: boolean) {
+    return client.post('/billing/cancel-at-period-end', { cancel })
+  },
+  // Moves the paid subscription to another plan or interval, prorated by Stripe
+  changePlan(tier: PaidTier, interval: BillingInterval) {
+    return client.post('/billing/change-plan', { tier, interval })
+  },
+  // Returns the Stripe customer portal (card and invoices)
   openPortal(returnUrl = profileReturnUrl()) {
     return client.post<{ url: string }>('/billing/portal', { returnUrl }).then(r => r.data.url)
   }

@@ -72,6 +72,59 @@ onMounted(async () => {
   }
 })
 
+// For a paying user: every other plan and interval that has a Stripe price
+const switchOffers = computed(() => {
+  const current = subscription.value
+  if (!current?.isPaid) return []
+  const options: { tier: PaidTier; interval: BillingInterval; price: number }[] = []
+  for (const plan of plans.value) {
+    if (plan.tier === 'Free') continue
+    if (plan.stripeMonthlyPriceId && !(plan.tier === current.tier && current.billingInterval === 'month'))
+      options.push({ tier: plan.tier as PaidTier, interval: 'month', price: plan.monthlyPrice })
+    if (plan.stripeAnnualPriceId && !(plan.tier === current.tier && current.billingInterval === 'year'))
+      options.push({ tier: plan.tier as PaidTier, interval: 'year', price: plan.annualPrice })
+  }
+  return options
+})
+
+const busy = ref(false)
+
+// Cancel at the end of the period, or resume: mirrored at once, so the card reloads right after
+const toggleCancel = async () => {
+  const cancel = !subscription.value?.cancelAtPeriodEnd
+  const question = cancel
+    ? t('billing.cancelConfirm', { date: formatDate(subscription.value!.renewalDate) })
+    : t('billing.resumeConfirm')
+  if (!confirm(question)) return
+  busy.value = true
+  error.value = null
+  try {
+    await billingApi.setCancelAtPeriodEnd(cancel)
+    subscription.value = await billingApi.getMySubscription()
+    notice.value = cancel ? t('billing.cancelScheduled') : t('billing.resumed')
+  } catch (err) {
+    error.value = billingErrorMessage(err, t('billing.changeFailed'))
+  } finally {
+    busy.value = false
+  }
+}
+
+const switchPlan = async (offer: { tier: PaidTier; interval: BillingInterval }) => {
+  const label = `${tierName(offer.tier)} (${offer.interval === 'month' ? t('billing.monthly') : t('billing.yearly')})`
+  if (!confirm(t('billing.switchConfirm', { plan: label }))) return
+  busy.value = true
+  error.value = null
+  try {
+    await billingApi.changePlan(offer.tier, offer.interval)
+    subscription.value = await billingApi.getMySubscription()
+    notice.value = t('billing.switched', { plan: label })
+  } catch (err) {
+    error.value = billingErrorMessage(err, t('billing.changeFailed'))
+  } finally {
+    busy.value = false
+  }
+}
+
 const subscribe = async (tier: PaidTier) => {
   // Karo's payment page shows Stripe's form and reports a refusal itself
   await router.push({ path: '/paiement', query: { tier, interval: interval.value } })
@@ -115,10 +168,34 @@ const manage = async () => {
                 ? t('billing.endsOn', { date: formatDate(subscription.renewalDate) })
                 : t('billing.renewsOn', { date: formatDate(subscription.renewalDate) }) }}
             </p>
-            <button type="button" class="btn-primary" :disabled="redirecting" @click="manage">
-              <i class="mdi mdi-credit-card-outline"></i> {{ t('billing.manage') }}
-            </button>
+            <div class="plan-actions">
+              <button type="button" class="btn-secondary" :disabled="busy" @click="toggleCancel">
+                <i class="mdi" :class="subscription.cancelAtPeriodEnd ? 'mdi-play-circle-outline' : 'mdi-close-circle-outline'"></i>
+                {{ subscription.cancelAtPeriodEnd ? t('billing.resume') : t('billing.cancelAtEnd') }}
+              </button>
+              <button type="button" class="btn-secondary" :disabled="redirecting" @click="manage">
+                <i class="mdi mdi-credit-card-outline"></i> {{ t('billing.manage') }}
+              </button>
+            </div>
             <small class="plan-hint">{{ t('billing.manageHint') }}</small>
+
+            <!-- Switching plan or interval happens here, prorated by Stripe -->
+            <div v-if="switchOffers.length" class="switch">
+              <div class="switch-title">{{ t('billing.changePlan') }}</div>
+              <div class="offers">
+                <div v-for="offer in switchOffers" :key="offer.tier + offer.interval" class="offer">
+                  <div class="offer-name">{{ tierName(offer.tier) }}</div>
+                  <div class="offer-price">
+                    {{ formatMoney(offer.price) }}
+                    <span>/ {{ offer.interval === 'month' ? t('billing.perMonth') : t('billing.perYear') }}</span>
+                  </div>
+                  <button type="button" class="btn-primary" :disabled="busy" @click="switchPlan(offer)">
+                    {{ t('billing.switchTo', { plan: tierName(offer.tier) }) }}
+                  </button>
+                </div>
+              </div>
+              <small class="plan-hint">{{ t('billing.switchHint') }}</small>
+            </div>
           </template>
 
           <p v-else-if="subscription.isManualAccess" class="plan-line">
@@ -265,6 +342,28 @@ const manage = async () => {
 .card-body {
   padding: 1.5rem;
   flex: 1;
+}
+
+.plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.switch {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.switch-title {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .plan-name {
