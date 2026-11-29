@@ -112,7 +112,8 @@ const calendarBills = computed(() =>
     .map(env => ({
       name: env.name,
       amount: env.targetAmount?.amount ?? 0,
-      scheduleJson: env.billPaymentScheduleJson
+      scheduleJson: env.billPaymentScheduleJson,
+      lastPaidDate: env.billLastPaidDate
     }))
 )
 

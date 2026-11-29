@@ -10,6 +10,7 @@ import {
   formatMoney,
   isBillPurpose
 } from '../utils/envelopes'
+import { isBillPaidForCycle } from '../utils/calendar'
 
 const props = defineProps<{
   envelope: EnvelopeSummary
@@ -43,8 +44,14 @@ const purposeIcon = computed(() => purposeIcons[props.envelope.purpose] ?? 'mdi-
 const color = computed(() => props.envelope.color || '#2563eb')
 const iconStyle = computed(() => ({ color: color.value, background: `color-mix(in srgb, ${color.value} 16%, white)` }))
 
+// Once the next due date is covered by a payment, the row says « Payée » instead of counting down to it
+const lastPaid = computed(() => parseDateOnly(props.envelope.billLastPaidDate))
+const paidForCycle = computed(() =>
+  isBill.value && isBillPaidForCycle({ name: '', amount: 0, scheduleJson: props.envelope.billPaymentScheduleJson, lastPaidDate: props.envelope.billLastPaidDate })
+)
+
 // The next due date of a bill, shown as a chip whose tone says how close it is
-const nextDue = computed(() => (isBill.value ? nextPaymentDate(props.envelope.billPaymentScheduleJson) : null))
+const nextDue = computed(() => (isBill.value && !paidForCycle.value ? nextPaymentDate(props.envelope.billPaymentScheduleJson) : null))
 const dueChip = computed(() => {
   if (!nextDue.value) return null
   const days = daysUntil(nextDue.value)
@@ -56,8 +63,8 @@ const dueChip = computed(() => {
 // The other status lines: last payment, automatic withdrawal, target date
 const statusLines = computed(() => {
   const lines: string[] = []
-  const lastPaid = parseDateOnly(props.envelope.billLastPaidDate)
-  if (lastPaid) lines.push(t('envelopes.row.paidOn', { date: formatShortDate(lastPaid) }))
+  // The paid chip already carries the date
+  if (lastPaid.value && !paidForCycle.value) lines.push(t('envelopes.row.paidOn', { date: formatShortDate(lastPaid.value) }))
   if (props.envelope.isAutomaticWithdrawal && props.envelope.withdrawalFrequency) {
     const frequency = t(`enums.recurrenceFrequencies.${props.envelope.withdrawalFrequency}`)
     lines.push(t('envelopes.row.withdrawal', { frequency }))
@@ -95,7 +102,10 @@ const statusLines = computed(() => {
     </div>
 
     <div class="row-status">
-      <span v-if="dueChip" class="chip chip-due" :class="dueChip.tone">
+      <span v-if="paidForCycle && lastPaid" class="chip chip-paid">
+        <i class="mdi mdi-check-circle"></i> {{ t('envelopes.row.paid', { date: formatShortDate(lastPaid) }) }}
+      </span>
+      <span v-else-if="dueChip" class="chip chip-due" :class="dueChip.tone">
         <i class="mdi mdi-calendar-clock"></i> {{ dueChip.text }}
       </span>
       <div v-for="line in statusLines" :key="line" class="status-line">{{ line }}</div>
@@ -258,6 +268,11 @@ const statusLines = computed(() => {
 .chip-due.is-now {
   background: #ffe4e6;
   color: #9f1239;
+}
+
+.chip-paid {
+  background: #d1fae5;
+  color: #065f46;
 }
 
 .status-line {
