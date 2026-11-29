@@ -30,15 +30,32 @@ const percentage = computed(() => (target.value > 0 ? Math.min((balance.value / 
 const isBill = computed(() => isBillPurpose(props.envelope.purpose))
 const purposeLabel = computed(() => t(`enums.envelopePurposes.${props.envelope.purpose}`))
 
-// Status line: next due date for bills, last payment, automatic withdrawal or target date
+// One icon per purpose, on a tile tinted with the envelope's colour
+const purposeIcons: Record<string, string> = {
+  GeneralReserve: 'mdi-shield-check-outline',
+  Bill: 'mdi-file-document-outline',
+  Mortgage: 'mdi-home-outline',
+  SavingsGoal: 'mdi-piggy-bank-outline',
+  DebtPayment: 'mdi-credit-card-outline',
+  WeeklyExpenses: 'mdi-cart-outline'
+}
+const purposeIcon = computed(() => purposeIcons[props.envelope.purpose] ?? 'mdi-wallet-outline')
+const color = computed(() => props.envelope.color || '#2563eb')
+const iconStyle = computed(() => ({ color: color.value, background: `color-mix(in srgb, ${color.value} 16%, white)` }))
+
+// The next due date of a bill, shown as a chip whose tone says how close it is
+const nextDue = computed(() => (isBill.value ? nextPaymentDate(props.envelope.billPaymentScheduleJson) : null))
+const dueChip = computed(() => {
+  if (!nextDue.value) return null
+  const days = daysUntil(nextDue.value)
+  const when = days === 0 ? t('envelopes.row.today') : days === 1 ? t('envelopes.row.tomorrow') : t('envelopes.row.inDays', { days })
+  const tone = days <= 1 ? 'is-now' : days <= 7 ? 'is-soon' : 'is-later'
+  return { text: t('envelopes.row.dueDate', { date: formatShortDate(nextDue.value), when }), tone }
+})
+
+// The other status lines: last payment, automatic withdrawal, target date
 const statusLines = computed(() => {
   const lines: string[] = []
-  const next = isBill.value ? nextPaymentDate(props.envelope.billPaymentScheduleJson) : null
-  if (next) {
-    const days = daysUntil(next)
-    const when = days === 0 ? t('envelopes.row.today') : days === 1 ? t('envelopes.row.tomorrow') : t('envelopes.row.inDays', { days })
-    lines.push(t('envelopes.row.dueDate', { date: formatShortDate(next), when }))
-  }
   const lastPaid = parseDateOnly(props.envelope.billLastPaidDate)
   if (lastPaid) lines.push(t('envelopes.row.paidOn', { date: formatShortDate(lastPaid) }))
   if (props.envelope.isAutomaticWithdrawal && props.envelope.withdrawalFrequency) {
@@ -52,17 +69,17 @@ const statusLines = computed(() => {
 </script>
 
 <template>
-  <div
-    class="envelope-row"
-    :style="envelope.color ? { boxShadow: `inset 4px 0 0 ${envelope.color}` } : undefined"
-    @click="emit('select', envelope)"
-  >
+  <div class="envelope-row" @click="emit('select', envelope)">
+    <div class="row-icon" :style="iconStyle">
+      <i class="mdi" :class="purposeIcon"></i>
+    </div>
+
     <div class="row-name">
       <div class="name">{{ envelope.name }}</div>
       <div class="purpose">
-        {{ purposeLabel }}
-        <span v-if="envelope.isShareable" class="tag tag-shared">{{ t('envelopes.row.shared') }}</span>
-        <span v-if="envelope.linkedEnvelopeId" class="tag tag-linked">{{ t('envelopes.row.linked') }}</span>
+        <span class="chip chip-purpose">{{ purposeLabel }}</span>
+        <span v-if="envelope.isShareable" class="chip chip-shared">{{ t('envelopes.row.shared') }}</span>
+        <span v-if="envelope.linkedEnvelopeId" class="chip chip-linked">{{ t('envelopes.row.linked') }}</span>
       </div>
     </div>
 
@@ -70,13 +87,17 @@ const statusLines = computed(() => {
       <div class="amount">
         <strong>{{ formatMoney(balance, currency) }}</strong>
         <span v-if="target > 0" class="target"> / {{ formatMoney(target, currency) }}</span>
+        <span v-if="target > 0" class="percent">{{ Math.round(percentage) }} %</span>
       </div>
       <div v-if="target > 0" class="progress">
-        <div class="progress-fill" :style="{ width: percentage + '%', background: envelope.color || undefined }" :class="{ full: percentage >= 100 }"></div>
+        <div class="progress-fill" :style="{ width: percentage + '%', background: color }" :class="{ full: percentage >= 100 }"></div>
       </div>
     </div>
 
     <div class="row-status">
+      <span v-if="dueChip" class="chip chip-due" :class="dueChip.tone">
+        <i class="mdi mdi-calendar-clock"></i> {{ dueChip.text }}
+      </span>
       <div v-for="line in statusLines" :key="line" class="status-line">{{ line }}</div>
     </div>
 
@@ -87,25 +108,39 @@ const statusLines = computed(() => {
 </template>
 
 <style scoped>
+/* Each envelope is a soft tile on the white card: it lifts to white on hover */
 .envelope-row {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr) auto;
+  grid-template-columns: auto minmax(0, 1.6fr) minmax(0, 1.6fr) minmax(0, 1.6fr) auto;
   align-items: center;
   gap: 1rem;
-  padding: 0.8rem 1rem;
-  background: transparent;
-  border-bottom: 1px solid var(--border-light);
-  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.5rem;
+  background: var(--tint);
+  border-radius: 14px;
   cursor: pointer;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .envelope-row:last-child {
-  border-bottom: none;
+  margin-bottom: 0;
 }
 
 .envelope-row:hover {
-  background: var(--tint);
+  background: #ffffff;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.row-icon {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  flex-shrink: 0;
 }
 
 .row-name,
@@ -115,7 +150,7 @@ const statusLines = computed(() => {
 }
 
 .name {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -126,57 +161,75 @@ const statusLines = computed(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.375rem;
-  font-size: 0.75rem;
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-purpose {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
   color: var(--text-muted);
 }
 
-.tag {
-  padding: 0.0625rem 0.375rem;
-  border-radius: 4px;
-  font-size: 0.6875rem;
-  font-weight: 600;
-}
-
-.tag-shared {
+.chip-shared {
   background: #fef3c7;
   color: #92400e;
 }
 
-.tag-linked {
+.chip-linked {
   background: #e0e7ff;
   color: #3730a3;
 }
 
 .amount {
-  font-size: 0.9375rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .amount strong {
+  font-size: 1rem;
+  font-weight: 800;
   color: var(--text-primary);
-  font-weight: 700;
 }
 
 .target {
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.percent {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
   color: var(--text-muted);
 }
 
 .progress {
-  margin-top: 0.375rem;
-  height: 5px;
-  background: var(--border-light);
-  border-radius: 3px;
+  margin-top: 0.4rem;
+  height: 7px;
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: var(--primary);
-  border-radius: 3px;
+  border-radius: 999px;
   transition: width var(--transition-slow);
 }
 
@@ -184,33 +237,60 @@ const statusLines = computed(() => {
   background: var(--success) !important;
 }
 
+.row-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+/* The due date: blue when far, amber within the week, rose today or tomorrow */
+.chip-due.is-later {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.chip-due.is-soon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.chip-due.is-now {
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
 .status-line {
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .edit-button {
-  width: 32px;
-  height: 32px;
-  border: none;
-  background: transparent;
-  border-radius: 6px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  border-radius: 999px;
   cursor: pointer;
   color: var(--text-muted);
-  font-size: 1.125rem;
+  font-size: 1.05rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .edit-button:hover {
   background: var(--primary-soft);
+  border-color: var(--primary-border);
   color: var(--primary);
 }
 
 @media (max-width: 800px) {
   .envelope-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: 0.6rem;
   }
 
   .row-amount,
@@ -220,7 +300,7 @@ const statusLines = computed(() => {
 
   /* The pencil stays beside the name instead of ending up alone on a last row */
   .edit-button {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1;
   }
 }
