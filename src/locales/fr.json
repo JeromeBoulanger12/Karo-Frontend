@@ -1678,6 +1678,28 @@
     "hidePassword": "Masquer le mot de passe",
     "createAccount": "Créer un compte"
   },
+  "signupPage": {
+    "heroTitle": "Commence gratuitement.",
+    "heroSubtitle": "Crée ton compte en une minute. Aucune dépense à entrer : tu ajustes ton solde, Karo s’occupe du reste.",
+    "forever": "pour toujours",
+    "pointNoCard": "Aucune carte de crédit requise",
+    "pointUpgrade": "Passe à Pro ou Famille quand tu veux",
+    "title": "Crée ton compte",
+    "subtitle": "Gratuit, sans engagement.",
+    "submit": "Créer mon compte gratuit",
+    "wantMore": "Tu veux la paie et les factures automatiques ?",
+    "seePlans": "Voir les forfaits"
+  },
+  "checkoutPage": {
+    "heroTitle": "Passe à {plan}.",
+    "heroSubtitle": "Ta paie se dépose et se répartit toute seule, tes factures se paient à temps. Tu n’as qu’à ajuster ton solde.",
+    "taxes": "Taxes calculées au paiement",
+    "pointStripe": "Paiement sécurisé par Stripe",
+    "pointCancel": "Annule ou change de forfait en tout temps, dans Karo",
+    "title": "Crée ton compte",
+    "subtitlePaid": "Ensuite, tu passes au paiement sécurisé.",
+    "submitPaid": "Créer mon compte et payer"
+  },
   "membersPage": {
     "loading": "Chargement",
     "retry": "Réessayer",
