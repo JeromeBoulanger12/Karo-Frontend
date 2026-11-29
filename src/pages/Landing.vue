@@ -274,7 +274,7 @@ const FAQ_ITEMS = ['envelope', 'accountVsEnvelope', 'expectedIncome', 'allocatio
 const mockEnvelopes = computed(() => [
   { name: t('homepage.mock.rent'), amount: '1 250 $', fill: '100%', color: '#34d399' },
   { name: t('homepage.mock.groceries'), amount: '320 $', fill: '64%', color: '#fbbf24' },
-  { name: t('homepage.mock.trip'), amount: '880 $', fill: '38%', color: '#a78bfa' }
+  { name: t('homepage.mock.trip'), amount: '880 $', fill: '38%', color: '#f0abfc' }
 ])
 
 const steps = [
@@ -300,10 +300,6 @@ interface Plan {
   maxAccounts: number
   maxEnvelopes: number
   maxPaycheckJobs: number
-  maxSharedHouseholds: number
-  allowSharedExpenses: boolean
-  allowAdvancedReporting: boolean
-  prioritySupport: boolean
   allowMembers: boolean
   allowBalanceHistory: boolean
   allowPlanning: boolean
@@ -312,10 +308,13 @@ interface Plan {
 
 // Shown until the configuration loads, or if it cannot be reached (values of Nov 2026)
 const FALLBACK_PLANS: Plan[] = [
-  { tier: 'Free', monthlyPrice: 0, annualPrice: 0, maxAccounts: 1, maxEnvelopes: 5, maxPaycheckJobs: 0, maxSharedHouseholds: 0, allowSharedExpenses: false, allowAdvancedReporting: false, prioritySupport: false, allowMembers: false, allowBalanceHistory: false, allowPlanning: false, stripeAnnualPriceId: null },
-  { tier: 'Pro', monthlyPrice: 9.99, annualPrice: 99.9, maxAccounts: 5, maxEnvelopes: 20, maxPaycheckJobs: 3, maxSharedHouseholds: 1, allowSharedExpenses: true, allowAdvancedReporting: true, prioritySupport: false, allowMembers: false, allowBalanceHistory: true, allowPlanning: true, stripeAnnualPriceId: null },
-  { tier: 'Family', monthlyPrice: 24.99, annualPrice: 199.9, maxAccounts: 0, maxEnvelopes: 0, maxPaycheckJobs: 0, maxSharedHouseholds: 10, allowSharedExpenses: true, allowAdvancedReporting: true, prioritySupport: true, allowMembers: true, allowBalanceHistory: true, allowPlanning: true, stripeAnnualPriceId: null }
+  { tier: 'Free', monthlyPrice: 0, annualPrice: 0, maxAccounts: 1, maxEnvelopes: 5, maxPaycheckJobs: 0, allowMembers: false, allowBalanceHistory: false, allowPlanning: false, stripeAnnualPriceId: null },
+  { tier: 'Pro', monthlyPrice: 9.99, annualPrice: 99.9, maxAccounts: 5, maxEnvelopes: 20, maxPaycheckJobs: 3, allowMembers: false, allowBalanceHistory: true, allowPlanning: true, stripeAnnualPriceId: null },
+  { tier: 'Family', monthlyPrice: 24.99, annualPrice: 199.9, maxAccounts: 0, maxEnvelopes: 0, maxPaycheckJobs: 0, allowMembers: true, allowBalanceHistory: true, allowPlanning: true, stripeAnnualPriceId: null }
 ]
+
+// What the planning flag of a tier opens (paid tiers): one line per feature
+const PLANNING_ITEMS = ['item_paychecks', 'item_autopay', 'item_preview', 'item_alerts', 'item_transfer', 'item_customize'] as const
 
 const TIER_ORDER = ['Free', 'Pro', 'Family']
 const plans = ref<Plan[]>(FALLBACK_PLANS)
@@ -352,12 +351,17 @@ const planFeatures = (plan: Plan) => {
     limit(plan.maxPaycheckJobs, 'jobs'),
     t('homepage.pricing.item_core')
   ]
-  if (plan.allowPlanning) items.push(t('homepage.pricing.item_planning'))
-  if (plan.allowBalanceHistory) items.push(t('homepage.pricing.item_history'))
-  if (plan.allowSharedExpenses && plan.maxSharedHouseholds > 0) items.push(t('homepage.pricing.item_sharing', plan.maxSharedHouseholds))
-  if (plan.allowMembers) items.push(t('homepage.pricing.item_members'))
-  if (plan.allowAdvancedReporting) items.push(t('homepage.pricing.item_reports'))
-  if (plan.prioritySupport) items.push(t('homepage.pricing.item_support'))
+  // The Family card sums up the Pro features instead of repeating them
+  if (plan.allowMembers && plan.allowPlanning && plan.allowBalanceHistory) {
+    items.push(t('homepage.pricing.item_everything_pro'))
+  } else {
+    if (plan.allowPlanning) PLANNING_ITEMS.forEach(key => items.push(t(`homepage.pricing.${key}`)))
+    if (plan.allowBalanceHistory) items.push(t('homepage.pricing.item_history'))
+  }
+  if (plan.allowMembers) {
+    items.push(t('homepage.pricing.item_members'))
+    items.push(t('homepage.pricing.item_shared_envelopes'))
+  }
   return items
 }
 
@@ -730,7 +734,8 @@ const planLink = (plan: Plan) => {
 .mock-toast {
   position: absolute;
   left: -2rem;
-  bottom: -1.75rem;
+  /* Low enough to leave the last envelope's bar in view */
+  bottom: -2.75rem;
   display: flex;
   align-items: center;
   gap: 0.8rem;
