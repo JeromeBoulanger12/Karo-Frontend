@@ -766,7 +766,9 @@
     },
     "errors": {
       "saveJob": "Error saving the plan",
-      "save": "Error while saving. Check the fields and try again."
+      "save": "Error while saving. Check the fields and try again.",
+      "planLimit": "Your plan has reached its limit. Upgrade to add more.",
+      "paidPlan": "This feature is part of a paid plan."
     },
     "sparklineLabel": "Balance trend",
     "sparklineTitle": "Balance over {days} days",

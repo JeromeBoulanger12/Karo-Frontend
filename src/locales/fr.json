@@ -759,7 +759,9 @@
     },
     "errors": {
       "saveJob": "Erreur lors de l'enregistrement du plan",
-      "save": "Erreur lors de l'enregistrement. Vérifiez les champs et réessayez."
+      "save": "Erreur lors de l'enregistrement. Vérifiez les champs et réessayez.",
+      "planLimit": "Ton forfait a atteint sa limite. Passe à un forfait supérieur pour en ajouter d'autres.",
+      "paidPlan": "Cette fonctionnalité fait partie d'un forfait payant."
     },
     "sparklineLabel": "Tendance du solde",
     "sparklineTitle": "Solde sur {days} jours",
