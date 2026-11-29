@@ -5,6 +5,7 @@ import { useAuth } from '../composables/useAuth'
 import client from '../api/client'
 import { userSettingsApi, listTimeZones } from '../api/userSettings'
 import SubscriptionPlanCard from '../components/SubscriptionPlanCard.vue'
+import KButton from '../components/KButton.vue'
 import '../styles/dashboard.css'
 
 const { t, locale } = useI18n()
@@ -58,6 +59,8 @@ const canConfirmDelete = computed(() =>
 )
 
 const firstName = ref('')
+// The initial shown on the gradient disc, like the header's avatar
+const initial = computed(() => (firstName.value || user.value?.email || '?').charAt(0).toUpperCase())
 const lastName = ref('')
 const email = ref('')
 const loading = ref(false)
@@ -177,17 +180,16 @@ const confirmDeleteAccount = async () => {
 
 <template>
   <div class="profile-container">
-    <!-- Page Header -->
-    <div class="page-header">
-      <div>
-        <h1 class="page-title">{{ t('profile.title') }}</h1>
-        <p class="page-subtitle">{{ user?.email }}</p>
+    <!-- Gradient band, like the dashboard's summary band -->
+    <section class="profile-hero">
+      <div class="hero-glow"></div>
+      <div class="hero-avatar">{{ initial }}</div>
+      <div class="hero-text">
+        <h1>{{ t('profile.title') }}</h1>
+        <p>{{ user?.email }}</p>
       </div>
-      <router-link to="/faq" class="faq-link">
-        <i class="mdi mdi-help-circle-outline"></i>
-        {{ t('faq.link') }}
-      </router-link>
-    </div>
+      <KButton variant="glass" size="sm" to="/faq" icon="mdi-help-circle-outline">{{ t('faq.link') }}</KButton>
+    </section>
 
     <!-- Profile Form & Subscription Section -->
     <div class="grid-2">
@@ -242,9 +244,9 @@ const confirmDeleteAccount = async () => {
               <small v-if="!canUseNotifications" class="form-hint">{{ t('profile.notificationsPaidOnly') }}</small>
             </div>
 
-            <button type="submit" class="btn-primary" :disabled="loading">
+            <KButton type="submit" icon="mdi-content-save-outline" :disabled="loading" class="form-submit">
               {{ loading ? t('common.loading') : t('common.save') }}
-            </button>
+            </KButton>
           </form>
         </div>
       </div>
@@ -308,9 +310,9 @@ const confirmDeleteAccount = async () => {
               </div>
             </div>
 
-            <button type="submit" class="btn-primary" :disabled="changingPassword || passwordMismatch">
+            <KButton type="submit" icon="mdi-lock-reset" :disabled="changingPassword || passwordMismatch" class="form-submit">
               {{ changingPassword ? t('common.loading') : t('passwordReset.save') }}
-            </button>
+            </KButton>
           </form>
         </div>
       </div>
@@ -364,13 +366,16 @@ const confirmDeleteAccount = async () => {
 
     <!-- Your data: a copy of what Karo holds about you (Loi 25) -->
     <section class="section">
-      <h2 class="section-title">{{ t('profile.dataTitle') }}</h2>
+      <h2 class="section-title">
+        <i class="mdi mdi-database-export-outline"></i>
+        {{ t('profile.dataTitle') }}
+      </h2>
       <div class="card">
         <div class="card-body">
           <p class="form-hint">{{ t('profile.dataHint') }}</p>
-          <button type="button" class="btn-primary" :disabled="downloadingData" @click="downloadMyData">
+          <KButton variant="secondary" icon="mdi-download-outline" :disabled="downloadingData" @click="downloadMyData">
             {{ downloadingData ? t('common.loading') : t('profile.dataDownload') }}
-          </button>
+          </KButton>
         </div>
       </div>
     </section>
@@ -388,40 +393,42 @@ const confirmDeleteAccount = async () => {
           <p class="danger-text">{{ t('profile.deleteAccountWhatDeleted') }}</p>
           <p class="danger-text">{{ t('profile.deleteAccountWhatKept') }}</p>
           <p class="danger-text">{{ t('profile.deleteAccountSharedWarning') }}</p>
-          <button type="button" class="btn-danger" @click="openDeleteDialog">
+          <KButton variant="danger" icon="mdi-alert-octagon-outline" @click="openDeleteDialog">
             {{ t('profile.deleteAccountButton') }}
-          </button>
+          </KButton>
         </div>
       </div>
     </section>
 
     <!-- Delete confirmation dialog -->
+    <!-- Shared modal look (styles/modal.css), with a rose header for a destructive action -->
     <div v-if="showDeleteDialog" class="modal-overlay" @click.self="!deleting && (showDeleteDialog = false)">
-      <div class="modal-box">
-        <h3>{{ t('profile.deleteAccountTitle') }}</h3>
-        <p class="danger-text">{{ t('profile.deleteAccountIntro') }}</p>
+      <div class="modal modal-danger">
+        <div class="modal-header">
+          <h2>{{ t('profile.deleteAccountTitle') }}</h2>
+          <button type="button" class="modal-close" :disabled="deleting" @click="showDeleteDialog = false">
+            <i class="mdi mdi-close"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="danger-text">{{ t('profile.deleteAccountIntro') }}</p>
 
-        <label class="confirm-label">
-          {{ t('profile.deleteAccountConfirmLabel', { email: user?.email }) }}
-          <input v-model="deleteConfirmEmail" type="email" class="form-input" :disabled="deleting" />
-        </label>
+          <label class="confirm-label">
+            {{ t('profile.deleteAccountConfirmLabel', { email: user?.email }) }}
+            <input v-model="deleteConfirmEmail" type="email" class="form-input" :disabled="deleting" />
+          </label>
 
-        <v-alert v-if="deleteError" type="error" class="mb-4">
-          {{ deleteError }}
-        </v-alert>
-
-        <div class="modal-actions">
+          <v-alert v-if="deleteError" type="error" class="mb-4">
+            {{ deleteError }}
+          </v-alert>
+        </div>
+        <div class="modal-footer">
           <button type="button" class="btn-secondary" :disabled="deleting" @click="showDeleteDialog = false">
             {{ t('profile.deleteAccountCancel') }}
           </button>
-          <button
-            type="button"
-            class="btn-danger"
-            :disabled="!canConfirmDelete || deleting"
-            @click="confirmDeleteAccount"
-          >
+          <KButton variant="danger" :disabled="!canConfirmDelete || deleting" @click="confirmDeleteAccount">
             {{ deleting ? t('common.loading') : t('profile.deleteAccountConfirmButton') }}
-          </button>
+          </KButton>
         </div>
       </div>
     </div>
@@ -430,7 +437,7 @@ const confirmDeleteAccount = async () => {
 
 <style scoped>
 .profile-container {
-  background: var(--surface);
+  background: var(--tint);
   min-height: 100vh;
   padding: 2rem;
   padding-top: 5rem;
@@ -438,39 +445,82 @@ const confirmDeleteAccount = async () => {
   margin: 0 auto;
 }
 
-/* Page Header */
-.page-header {
-  margin-bottom: 2.5rem;
+/* Gradient band */
+.profile-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  padding: 1.75rem 2rem;
+  border-radius: var(--radius-xl);
+  background: var(--gradient-deep);
+  color: #ffffff;
+  box-shadow: var(--shadow-xl);
 }
 
-.page-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 0.5rem 0;
+.hero-glow {
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 55%;
+  height: 160%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.18), transparent);
+  pointer-events: none;
 }
 
-.page-subtitle {
-  font-size: 0.95rem;
-  color: var(--text-muted);
+.hero-avatar {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.hero-text {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-text h1 {
   margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.hero-text p {
+  margin: 0.2rem 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Grid Layout */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 2rem;
+  gap: 1.5rem;
   margin-bottom: 2.5rem;
 }
 
-/* Card */
+/* Cards: borderless, soft shadow; the header carries a gradient icon badge */
 .card {
   background: white;
-  border-radius: 8px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
 }
@@ -479,19 +529,27 @@ const confirmDeleteAccount = async () => {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 1.5rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .card-header i {
-  font-size: 1.25rem;
-  color: var(--primary);
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-primary);
 }
 
 .card-header h2 {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   margin: 0;
 }
@@ -505,23 +563,31 @@ const confirmDeleteAccount = async () => {
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
+}
+
+.form-submit {
+  align-self: flex-start;
 }
 
 .form-section-title {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 1.5rem 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0.75rem 0 -0.5rem;
 }
 
 .form-hint {
   display: block;
-  color: #666666;
+  color: var(--text-muted);
+  font-size: 0.85rem;
   margin-top: 0.25rem;
 }
 
 .password-mismatch {
-  color: #b91c1c;
+  color: #be123c;
 }
 
 .form-row {
@@ -533,7 +599,7 @@ const confirmDeleteAccount = async () => {
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .form-group label {
@@ -542,118 +608,76 @@ const confirmDeleteAccount = async () => {
   font-size: 0.9rem;
 }
 
+.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.checkbox-row input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+}
+
 .form-input {
-  padding: 0.75rem;
+  padding: 0.7rem 0.85rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-primary);
   font-size: 0.95rem;
-  transition: border-color var(--transition-fast);
   font-family: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .form-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 .form-input.disabled {
-  background: var(--surface);
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.btn-primary {
-  align-self: flex-start;
-  padding: 0.75rem 1.5rem;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  font-size: 0.95rem;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-}
-
-.btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Subscription List */
-.subscription-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.subscription-item {
-  padding: 1rem;
-  background: var(--surface);
-  border-radius: 6px;
-  border: 1px solid var(--border);
-}
-
-.subscription-name {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 0.75rem;
-}
-
-.subscription-details {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.9rem;
+  background: var(--tint);
   color: var(--text-muted);
+  cursor: not-allowed;
 }
 
-.detail-row strong {
-  color: var(--text-primary);
-  min-width: 120px;
-}
-
-/* Section */
+/* Sections */
 .section {
   margin-bottom: 2.5rem;
 }
 
 .section-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1e3a8a;
+  margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
 .section-title i {
-  font-size: 1.5rem;
-  color: var(--primary);
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--gradient);
+  color: #ffffff;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-primary);
 }
 
-/* Table Card */
+/* Purchases */
 .table-card {
   background: white;
-  border-radius: 8px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .modern-table {
@@ -662,50 +686,54 @@ const confirmDeleteAccount = async () => {
   font-size: 0.95rem;
 }
 
-.modern-table thead {
-  background: var(--surface);
-  border-bottom: 2px solid var(--border);
-}
-
 .modern-table th {
-  padding: 1rem;
+  padding: 0.9rem 1.25rem;
   text-align: left;
-  font-weight: 600;
-  color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .modern-table td {
-  padding: 1rem;
-  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border-light);
   color: var(--text-primary);
 }
 
-.modern-table tbody tr:hover {
-  background: var(--surface);
+.modern-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.modern-table tbody tr:hover td {
+  background: var(--tint);
 }
 
 .amount {
-  font-weight: 600;
-  color: var(--primary);
+  font-weight: 700;
 }
 
-/* Empty State */
 .empty-placeholder {
   text-align: center;
-  padding: 2rem;
-  background: var(--surface);
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
 }
 
 .empty-placeholder i {
-  font-size: 2.5rem;
-  color: var(--border);
-  margin-bottom: 0.5rem;
-  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
 }
 
 .empty-placeholder p {
@@ -713,78 +741,37 @@ const confirmDeleteAccount = async () => {
   margin: 0;
 }
 
-/* Loading State */
 .loading-state {
   background: white;
-  border-radius: 8px;
+  border-radius: var(--radius-xl);
   padding: 1rem;
-  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
-/* Danger zone */
-.danger-zone {
-  margin-top: 1rem;
+/* Danger zone: rose tint, rose badge */
+.danger-zone .section-title {
+  color: #9f1239;
+}
+
+.danger-zone .section-title i {
+  background: linear-gradient(135deg, #be123c 0%, #f43f5e 100%);
+  box-shadow: 0 8px 20px rgba(244, 63, 94, 0.28);
 }
 
 .danger-card {
-  border-color: #fecaca;
+  background: #fff1f2;
+  box-shadow: none;
+  border: 1px solid #fecdd3;
 }
 
 .danger-text {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.95rem;
   margin: 0 0 0.75rem 0;
 }
 
-.btn-danger {
-  padding: 0.75rem 1.5rem;
-  background: #dc2626;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.btn-danger:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-secondary {
-  padding: 0.75rem 1.5rem;
-  background: white;
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 1rem;
-}
-
-.modal-box {
-  background: white;
-  border-radius: 8px;
-  padding: 1.5rem;
-  max-width: 480px;
-  width: 100%;
-}
-
-.modal-box h3 {
-  margin: 0 0 0.75rem 0;
-  color: var(--text-primary);
+.modal-danger .modal-header {
+  background: linear-gradient(135deg, #9f1239 0%, #f43f5e 100%);
 }
 
 .confirm-label {
@@ -796,16 +783,16 @@ const confirmDeleteAccount = async () => {
   margin-bottom: 1rem;
 }
 
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-}
-
 /* Responsive */
 @media (max-width: 768px) {
   .profile-container {
     padding: 1rem;
+    padding-top: 5rem;
+  }
+
+  .profile-hero {
+    flex-wrap: wrap;
+    padding: 1.25rem;
   }
 
   .grid-2 {
@@ -816,27 +803,13 @@ const confirmDeleteAccount = async () => {
     grid-template-columns: 1fr;
   }
 
-  .page-title {
-    font-size: 1.5rem;
-  }
-
   .modern-table {
     font-size: 0.85rem;
   }
 
   .modern-table th,
   .modern-table td {
-    padding: 0.75rem 0.5rem;
-  }
-
-  .detail-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-  }
-
-  .detail-row strong {
-    min-width: auto;
+    padding: 0.75rem 0.75rem;
   }
 }
 </style>
