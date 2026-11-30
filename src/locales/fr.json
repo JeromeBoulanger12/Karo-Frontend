@@ -1392,7 +1392,8 @@
   "adminPanel": {
     "tierConfigurations": "Tier Configurations",
     "privacyIncidents": "Incidents de confidentialité",
-    "feedback": "Commentaires"
+    "feedback": "Commentaires",
+    "promoCodesInStripe": "Gérés dans Stripe (coupons et codes promotionnels), saisis par le client au paiement"
   },
   "dashboardPage": {
     "loading": "Chargement...",

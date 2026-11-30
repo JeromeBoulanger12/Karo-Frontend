@@ -36,7 +36,6 @@ import AdminPanel from './pages/AdminPanel.vue'
 import AdminSettings from './pages/AdminSettings.vue'
 import AdminSubscriptions from './pages/AdminSubscriptions.vue'
 import AdminUsers from './pages/AdminUsers.vue'
-import AdminPromoCodes from './pages/AdminPromoCodes.vue'
 import AdminTaxRates from './pages/AdminTaxRates.vue'
 import AdminEmailSettings from './pages/AdminEmailSettings.vue'
 import AdminEmailTemplates from './pages/AdminEmailTemplates.vue'
@@ -95,7 +94,6 @@ const routes = [
       { path: 'settings', component: AdminSettings },
       { path: 'subscriptions', component: AdminSubscriptions },
       { path: 'users', component: AdminUsers },
-      { path: 'promo-codes', component: AdminPromoCodes },
       { path: 'tax-rates', component: AdminTaxRates },
       { path: 'email-settings', component: AdminEmailSettings },
       { path: 'email-templates', component: AdminEmailTemplates },
