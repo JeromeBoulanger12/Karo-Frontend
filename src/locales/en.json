@@ -1308,7 +1308,8 @@
   "adminPanel": {
     "tierConfigurations": "Tier Configurations",
     "privacyIncidents": "Privacy incidents",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "promoCodesInStripe": "Managed in Stripe (coupons and promotion codes), entered by the customer at checkout"
   },
   "dashboardPage": {
     "loading": "Loading...",

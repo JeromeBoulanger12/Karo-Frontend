@@ -53,14 +53,18 @@
           <span>{{ t('admin.users') }}</span>
         </router-link>
 
-        <router-link
-          to="/admin/promo-codes"
+        <!-- Promotion codes are Stripe coupons: created and tracked in the Stripe dashboard, entered at checkout -->
+        <a
+          href="https://dashboard.stripe.com/coupons"
+          target="_blank"
+          rel="noopener noreferrer"
           class="nav-item"
-          :class="{ active: isActive('promo-codes') }"
+          :title="t('adminPanel.promoCodesInStripe')"
         >
           <i class="mdi mdi-ticket-outline"></i>
           <span>{{ t('admin.promo_codes') }}</span>
-        </router-link>
+          <i class="mdi mdi-open-in-new external-icon"></i>
+        </a>
 
         <router-link
           to="/admin/tax-rates"
@@ -197,6 +201,13 @@ const isActive = (section: string): boolean => {
   font-weight: 600;
   text-decoration: none;
   transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* A link that leaves Karo (Stripe dashboard) */
+.external-icon {
+  margin-left: auto;
+  font-size: 0.8rem;
+  opacity: 0.6;
 }
 
 .nav-item:hover {
