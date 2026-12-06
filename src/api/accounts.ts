@@ -48,6 +48,28 @@ export function fromDebtProfileDto(profile: any): DebtTermsForm {
   }
 }
 
+// One person of a joint account in the cost-sharing report
+export interface CostSharingPerson {
+  userId: string
+  // Their main job on the account, which takes their part of the bills (null: no paycheck deposited there)
+  planId: string | null
+  planName: string | null
+  annualIncome: number
+  incomeSource: 'FixedPay' | 'RecentPaychecks' | 'Unknown'
+  proposedPercent: number
+  currentPercent: number
+  paidLast90Days: number
+  paidPercent: number
+}
+
+export interface CostSharingReport {
+  accountId: string
+  currency: string
+  billCount: number
+  monthlyBills: number
+  people: CostSharingPerson[]
+}
+
 export const accountsApi = {
   listAccounts() {
     return client.get('/accounts')
@@ -76,6 +98,16 @@ export const accountsApi = {
 
   deleteAccount(id: string) {
     return client.delete(`/accounts/${id}`)
+  },
+
+  // Joint account: each person's income, the part of the bills proposed in proportion to it, set today and really paid
+  getCostSharing(id: string) {
+    return client.get<CostSharingReport>(`/accounts/${id}/cost-sharing`).then(r => r.data)
+  },
+
+  // Joint account: every bill of the account is paid by both people's paychecks, each for their part (100 % in all)
+  applyCostSharing(id: string, shares: Record<string, number>) {
+    return client.post<CostSharingReport>(`/accounts/${id}/cost-sharing/apply`, { shares }).then(r => r.data)
   },
 
   // Joint account (owner only, Household plan): the members it is shared with; an empty list makes it personal

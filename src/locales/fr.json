@@ -1464,7 +1464,9 @@
       "biWeeklyDateRequired": "Une première date de paiement est requise pour un calendrier aux 2 semaines",
       "debtCardRequired": "La carte à rembourser est requise pour une enveloppe de dette",
       "withdrawalFrequencyRequired": "La fréquence de prélèvement est requise",
-      "billAmountRequired": "Indique le montant de la facture."
+      "billAmountRequired": "Indique le montant de la facture.",
+      "billPartRequired": "Indique la part de la facture que paie chaque paie.",
+      "billPartsOver": "Les parts de la facture dépassent 100 %."
     },
     "name": {
       "label": "Nom de l'enveloppe *",
@@ -2207,7 +2209,9 @@
           "text": "Une part de chaque paie, selon son montant.",
           "short": "pourcentage"
         }
-      }
+      },
+      "billPart": "{percent} % de la facture",
+      "ofTheBill": "% de la facture"
     },
     "review": {
       "question": "Tout est beau ?",
@@ -2281,7 +2285,13 @@
     "removeOwner": "Le propriétaire ne peut pas être retiré du foyer.",
     "ownerOnlyDelete": "Seul le propriétaire du compte peut le supprimer.",
     "ownerOnlyShare": "Seul le propriétaire du compte peut le partager.",
-    "shareMembersOnly": "Le compte se partage seulement avec les autres membres du foyer."
+    "shareMembersOnly": "Le compte se partage seulement avec les autres membres du foyer.",
+    "billPartsOver": "Les parts de la facture dépassent 100 %.",
+    "jointOnly": "Seul un compte conjoint partage ses factures.",
+    "splitHundred": "Les parts doivent donner 100 %.",
+    "splitPeople": "Seules les personnes qui partagent le compte peuvent payer une part.",
+    "splitRange": "Chaque part doit être entre 0 et 100 %.",
+    "splitNeedsPaycheck": "Chaque personne qui paie une part doit avoir une paie déposée dans le compte."
   },
   "jointAccount": {
     "badge": "Conjoint",
@@ -2292,5 +2302,48 @@
     "sharedBy": "Compte conjoint partagé par {name}. Seul le propriétaire peut le supprimer ou changer qui le partage.",
     "sharedByOwner": "Compte conjoint. Seul le propriétaire peut le supprimer ou changer qui le partage.",
     "paycheckOf": "Paie de {name}"
+  },
+  "costSharing": {
+    "menu": "Partage des factures",
+    "title": "Partage des factures · {account}",
+    "close": "Fermer",
+    "you": "Toi",
+    "member": "Membre",
+    "intro": "Chacun paie une part des factures du compte. Karo propose une part selon le revenu de chacun : celui qui gagne moins paie moins.",
+    "billsTotal": "Aucune facture sur ce compte | 1 facture · {amount} par mois | {count} factures · {amount} par mois",
+    "person": "Personne",
+    "income": "Revenu annuel",
+    "current": "Part actuelle",
+    "paid": "Payé (90 jours)",
+    "source": {
+      "FixedPay": "Selon la paie fixe",
+      "RecentPaychecks": "Selon les paies des 90 derniers jours",
+      "Unknown": "Inconnu : inscris-le pour le calcul"
+    },
+    "how": "Comment partager ?",
+    "modes": {
+      "proportional": {
+        "title": "Selon le revenu (recommandé)",
+        "text": "Chacun paie en proportion de ce qu’il gagne. Corrige un revenu au besoin, par exemple si une personne ne dépose qu’une partie de sa paie."
+      },
+      "equal": {
+        "title": "Moitié-moitié",
+        "text": "Chacun paie la même part, peu importe le revenu."
+      },
+      "custom": {
+        "title": "Personnalisé",
+        "text": "Choisis toi-même la part de chacun."
+      }
+    },
+    "perMonth": "≈ {amount} par mois",
+    "notHundred": "Les parts doivent donner 100 % (en ce moment : {total} %).",
+    "noBills": "Ce compte n’a pas encore de facture à partager.",
+    "noPaycheck": "{name} n’a pas de paie déposée dans ce compte : ajoute son emploi avant de lui donner une part.",
+    "applyHint": "« Appliquer » met toutes les factures du compte à ce partage : chaque paie paie sa part de ce qui manque à la facture. Les autres sources de ces factures sont retirées.",
+    "apply": "Appliquer",
+    "confirm": "Appliquer ce partage à {count} facture(s) ?\n{split}",
+    "applied": "C’est fait : les factures du compte sont maintenant partagées.",
+    "loadFailed": "Impossible de charger le partage des factures.",
+    "applyFailed": "Impossible d’appliquer le partage. Réessaie dans un instant."
   }
 }

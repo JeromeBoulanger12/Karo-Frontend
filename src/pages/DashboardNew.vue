@@ -11,6 +11,7 @@ import AccountFormModal from '../components/AccountFormModal.vue'
 import AccountBalanceModal from '../components/AccountBalanceModal.vue'
 import AccountHistoryModal from '../components/AccountHistoryModal.vue'
 import AccountTransferModal from '../components/AccountTransferModal.vue'
+import CostSharingModal from '../components/CostSharingModal.vue'
 import GettingStarted from '../components/GettingStarted.vue'
 import InvitationBanner from '../components/InvitationBanner.vue'
 import TransferEnvelopeModal from '../components/TransferEnvelopeModal.vue'
@@ -96,6 +97,9 @@ const currentAccountIdForJob = ref<string>('')
 const selectedJobForDeposit = ref<any>(null)
 const selectedAccountForBalance = ref<any>(null)
 const showAccountTransferModal = ref(false)
+// Joint account: how its bills are shared between the two people
+const costSharingAccount = ref<any>(null)
+const openCostSharing = (account: any) => (costSharingAccount.value = account)
 const selectedTransferAccount = ref<any>(null)
 // Balance history per account id, from the dashboard overview
 const accountHistory = ref<Record<string, { capturedAt: string; amount: { amount: number; currency: string } }[]>>({})
@@ -121,6 +125,8 @@ const { user, householdId } = useAuth()
 const householdMembers = ref<{ id: string; name: string }[]>([])
 const canShareAccounts = computed(() => hasFeature(subscriptionFeatures.value, 'Members'))
 const memberName = (id?: string | null) => householdMembers.value.find(m => m.id === id)?.name ?? ''
+// In the cost-sharing report: « Toi » for the user, the member's name otherwise
+const personName = (id: string) => (id === user.value?.id ? t('costSharing.you') : memberName(id) || t('costSharing.member'))
 
 const loadHouseholdMembers = async () => {
   if (!householdId.value) return
@@ -320,11 +326,13 @@ const handleEnvelopeSave = async (envelopeData: any) => {
       planId: line.planId as string,
       allocationType: line.allocationType as string,
       fixedAmount: line.allocationType === 'FixedAmount' ? line.fixedAmount : null,
-      percentageValue: line.allocationType === 'Percentage' ? line.percentage : null
+      // A percentage of the paycheck, or the part of a bill split between paychecks (none = the whole bill)
+      percentageValue: line.allocationType === 'Percentage' || line.allocationType === 'BillProrated' ? (line.percentage || null) : null
     }))
     const sameRule = (rule: any, want: any) =>
       rule.allocationType === want.allocationType &&
       (want.allocationType !== 'FixedAmount' || Number(rule.fixedAmount?.amount ?? 0) === Number(want.fixedAmount ?? 0)) &&
+      (want.allocationType !== 'BillProrated' || Number(rule.percentageValue ?? 0) === Number(want.percentageValue ?? 0)) &&
       (want.allocationType !== 'Percentage' || Number(rule.percentageValue ?? 0) === Number(want.percentageValue ?? 0))
 
     const existingRules = jobs.value.flatMap(job =>
@@ -893,6 +901,7 @@ onMounted(() => {
             @edit-balance="openAccountBalanceModal($event)"
             @transfer-account="openAccountTransferModal($event)"
             @view-history="openAccountHistoryModal($event)"
+            @cost-sharing="openCostSharing($event)"
             @reorder-envelopes="handleEnvelopeReorder"
           />
         </div>
@@ -956,6 +965,14 @@ onMounted(() => {
       :account="selectedAccountForBalance"
       @close="showAccountBalanceModal = false"
       @save="handleAccountBalanceSave"
+    />
+
+    <CostSharingModal
+      :is-open="!!costSharingAccount"
+      :account="costSharingAccount"
+      :name-of="personName"
+      @close="costSharingAccount = null"
+      @applied="loadDashboard"
     />
 
     <AccountTransferModal
