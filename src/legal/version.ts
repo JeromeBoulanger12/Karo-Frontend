@@ -1,2 +1,2 @@
 // Version of the privacy policy and terms. Change it whenever the text changes, so the stored consent shows what was accepted.
-export const LEGAL_VERSION = '2026-11-29.1'
+export const LEGAL_VERSION = '2026-12-06.1'

@@ -58,6 +58,8 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           heading: '5. Qui y a accès',
           paragraphs: [
             "Les membres de votre foyer voient les comptes et les enveloppes partagés du foyer, selon leur rôle. Vos données personnelles qui ne sont pas partagées ne leur sont pas visibles.",
+            "Compte conjoint : le propriétaire d'un compte peut le partager avec un membre de son foyer. Les deux personnes voient et gèrent alors ce compte, ses enveloppes, l'historique de ses soldes et les paies qui y sont déposées, y compris le montant des paies de l'autre personne.",
+            "Partage des factures d'un compte conjoint : les deux personnes voient le revenu annuel estimé à partir des paies déposées dans ce compte, la part des factures attribuée à chacune et ce que chacune a réellement payé. Un revenu corrigé dans cet écran n'est pas enregistré.",
             "Seul l'exploitant de Karo peut accéder aux données des comptes, et uniquement lorsque c'est nécessaire au soutien, à la sécurité ou au bon fonctionnement du service."
           ]
         },
@@ -79,7 +81,9 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
             'Abonnement payant terminé : si vous continuez d\'utiliser Karo avec le forfait gratuit, votre compte est conservé et suit la règle du compte gratuit ci-dessous. Si vous ne revenez pas, vos données sont conservées 90 jours après la fin de l\'abonnement pour vous permettre de les exporter ou de vous réabonner, puis elles sont supprimées.',
             'Compte gratuit inactif : après 24 mois sans connexion, nous vous avisons par courriel; sans réaction de votre part dans les 30 jours, le compte est supprimé.',
             "Factures et reçus d'abonnement : émis et conservés par Stripe, marchand de référence, selon ses propres obligations fiscales. Karo n'en garde pas de copie.",
-            'Compte supprimé par vous : vos données sont effacées immédiatement. Les copies de sauvegarde de notre hébergeur sont effacées automatiquement par rotation, au plus tard 30 jours après.'
+            'Compte supprimé par vous : vos données sont effacées immédiatement. Les copies de sauvegarde de notre hébergeur sont effacées automatiquement par rotation, au plus tard 30 jours après.',
+            "Compte fermé par Karo (par exemple un compte d'essai qui n'est pas utilisé) : vous en êtes avisé par courriel, et vos données sont effacées de la même façon que si vous supprimiez le compte vous-même.",
+            "Membre qui quitte un foyer ou dont le partage d'un compte conjoint est retiré : il n'a plus accès aux données partagées, et ses paies déposées dans le compte d'une autre personne sont supprimées. Les données du propriétaire restent à celui-ci."
           ]
         },
         {
@@ -164,6 +168,8 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           heading: '5. Who can see it',
           paragraphs: [
             "Members of your household see the household's shared accounts and envelopes, according to their role. Your personal data that is not shared is not visible to them.",
+            "Joint account: the owner of an account can share it with a member of their household. Both people then see and manage that account, its envelopes, its balance history and the paychecks deposited into it, including the amount of the other person's paychecks.",
+            "Bill sharing on a joint account: both people see the yearly income estimated from the paychecks deposited into that account, the share of the bills given to each, and what each one really paid. An income corrected on that screen is not saved.",
             "Only Karo's operator can access account data, and only when needed for support, security or keeping the service running."
           ]
         },
@@ -185,7 +191,9 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
             'Paid subscription ended: if you keep using Karo on the free plan, your account is kept and follows the free account rule below. If you do not come back, we keep your data for 90 days after the subscription ends so you can export it or subscribe again, then it is deleted.',
             'Inactive free account: after 24 months without signing in, we notify you by email; if you do not respond within 30 days, the account is deleted.',
             'Invoices and subscription receipts: issued and kept by Stripe, as merchant of record, under its own tax obligations. Karo keeps no copy.',
-            'Account you delete: your data is erased immediately. Our host\'s backup copies are erased automatically on rotation, within 30 days at most.'
+            'Account you delete: your data is erased immediately. Our host\'s backup copies are erased automatically on rotation, within 30 days at most.',
+            "Account closed by Karo (for example a trial account that is not used): you are notified by email, and your data is erased the same way as if you deleted the account yourself.",
+            "Member who leaves a household, or whose access to a joint account is removed: they no longer have access to the shared data, and their paychecks deposited into another person's account are deleted. The owner's data stays with the owner."
           ]
         },
         {
@@ -259,13 +267,15 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           heading: '4. Foyer et membres',
           paragraphs: [
             "Le propriétaire d'un foyer peut inviter des membres, qui voient alors les comptes et les enveloppes partagés selon leur rôle. Invitez seulement des personnes qui acceptent de partager ce budget avec vous.",
-            "Le nombre de membres dépend du forfait du propriétaire. Le propriétaire peut retirer un membre en tout temps."
+            "Le nombre de membres dépend du forfait du propriétaire. Le propriétaire peut retirer un membre en tout temps.",
+            "Compte conjoint : le propriétaire d'un compte peut le partager avec un membre du foyer. Les deux personnes gèrent alors le compte, ses enveloppes et y déposent leur paie; seul le propriétaire peut supprimer le compte ou retirer le partage. Retirer le partage, ou retirer le membre du foyer, retire aussi les paies de ce membre déposées dans le compte.",
+            "Le partage des factures selon le revenu est une proposition calculée à partir des paies saisies dans Karo. Les personnes du foyer décident elles-mêmes de la part de chacune."
           ]
         },
         {
           heading: '5. Forfaits, paiement et annulation',
           paragraphs: [
-            "Karo offre un forfait gratuit et des forfaits payants (Pro, Famille). Les prix et ce que comprend chaque forfait sont affichés avant l'achat; les taxes applicables s'ajoutent.",
+            "Karo offre un forfait gratuit et des forfaits payants (par exemple Essentiel, Pro et Couple). Les prix et ce que comprend chaque forfait sont affichés avant l'achat; les taxes applicables s'ajoutent.",
             "Le paiement est traité par Stripe, qui agit comme marchand de référence. Un abonnement se renouvelle automatiquement à la fin de chaque période (mois ou année) jusqu'à ce que vous l'annuliez.",
             "Vous pouvez annuler en tout temps depuis votre profil. L'annulation prend effet à la fin de la période déjà payée et vous gardez l'accès jusque-là. Les sommes payées ne sont pas remboursées, sauf lorsque la loi le prévoit.",
             "Si nous changeons le prix de votre forfait, nous vous avisons par courriel au moins 30 jours avant. Vous pouvez alors refuser le changement en annulant votre abonnement."
@@ -312,7 +322,8 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           heading: '12. Suspension et fin du compte',
           paragraphs: [
             "Vous pouvez supprimer votre compte en tout temps depuis votre profil.",
-            "Nous pouvons suspendre ou fermer un compte qui enfreint gravement ces conditions, après vous en avoir avisé lorsque c'est possible. Vos données sont alors traitées selon la politique de confidentialité."
+            "Nous pouvons suspendre ou fermer un compte qui enfreint gravement ces conditions, après vous en avoir avisé lorsque c'est possible. Vos données sont alors traitées selon la politique de confidentialité.",
+            "Nous pouvons aussi fermer un compte gratuit qui n'est pas utilisé, comme un compte d'essai, en vous avisant par courriel. Un compte avec un abonnement payant en cours n'est jamais fermé pour ce motif."
           ]
         },
         {
@@ -370,13 +381,15 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           heading: '4. Household and members',
           paragraphs: [
             "A household owner can invite members, who then see the shared accounts and envelopes according to their role. Only invite people who agree to share this budget with you.",
-            "The number of members depends on the owner's plan. The owner can remove a member at any time."
+            "The number of members depends on the owner's plan. The owner can remove a member at any time.",
+            "Joint account: the owner of an account can share it with a household member. Both people then manage the account and its envelopes and deposit their paychecks into it; only the owner can delete the account or stop sharing it. Stopping the sharing, or removing the member from the household, also removes that member's paychecks deposited into the account.",
+            "Splitting bills by income is a suggestion calculated from the paychecks entered in Karo. The people of the household decide themselves what share each one pays."
           ]
         },
         {
           heading: '5. Plans, payment and cancellation',
           paragraphs: [
-            'Karo offers a free plan and paid plans (Pro, Family). Prices and what each plan includes are shown before purchase; applicable taxes are added.',
+            'Karo offers a free plan and paid plans (for example Essential, Pro and Couple). Prices and what each plan includes are shown before purchase; applicable taxes are added.',
             'Payment is handled by Stripe, which acts as merchant of record. A subscription renews automatically at the end of each period (month or year) until you cancel it.',
             'You can cancel at any time from your profile. Cancellation takes effect at the end of the period already paid and you keep access until then. Amounts paid are not refunded, except where the law provides otherwise.',
             'If we change the price of your plan, we notify you by email at least 30 days in advance. You can then refuse the change by cancelling your subscription.'
@@ -423,7 +436,8 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           heading: '12. Suspension and closing the account',
           paragraphs: [
             'You can delete your account at any time from your profile.',
-            'We may suspend or close an account that seriously breaches these terms, after notifying you when possible. Your data is then handled according to the privacy policy.'
+            'We may suspend or close an account that seriously breaches these terms, after notifying you when possible. Your data is then handled according to the privacy policy.',
+            "We may also close a free account that is not used, such as a trial account, after notifying you by email. An account with an ongoing paid subscription is never closed for that reason."
           ]
         },
         {
