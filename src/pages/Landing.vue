@@ -8,6 +8,7 @@
           <a href="#how" class="nav-link">{{ t('homepage.nav.how') }}</a>
           <a href="#features" class="nav-link">{{ t('homepage.nav.features') }}</a>
           <a href="#pricing" class="nav-link">{{ t('homepage.nav.pricing') }}</a>
+          <router-link to="/guide" class="nav-link">{{ t('guide.nav') }}</router-link>
           <a href="#faq" class="nav-link">{{ t('homepage.nav.faq') }}</a>
         </div>
         <div class="nav-actions">
@@ -291,6 +292,32 @@
       </div>
     </section>
 
+    <!-- Learn to budget: the first lessons of the guide, with Karo's own examples -->
+    <section id="guide" class="section">
+      <div class="section-inner">
+        <p class="kicker"><i class="mdi mdi-school-outline"></i>{{ t('homepage.guide.kicker') }}</p>
+        <h2 class="section-title">
+          {{ t('homepage.guide.title') }}
+          <span class="highlight">{{ t('homepage.guide.title_hl') }}</span>
+        </h2>
+        <p class="section-lead">{{ t('homepage.guide.lead') }}</p>
+
+        <div class="guide-grid">
+          <router-link v-for="lesson in guidePreview" :key="lesson.slug" :to="`/guide/${lesson.slug}`" class="guide-card">
+            <span class="guide-icon"><i class="mdi" :class="lesson.icon"></i></span>
+            <strong>{{ lesson.text.title }}</strong>
+            <span>{{ lesson.text.summary }}</span>
+          </router-link>
+        </div>
+
+        <div class="guide-more">
+          <router-link to="/guide" class="btn btn-ghost">
+            {{ t('homepage.guide.all', { count: GUIDE_LESSONS.length }) }} <i class="mdi mdi-arrow-right"></i>
+          </router-link>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ: Karo's own question first, then the basics shared with the FAQ page -->
     <section id="faq" class="section">
       <div class="section-inner section-inner--narrow">
@@ -333,6 +360,7 @@
           <a href="#how">{{ t('homepage.nav.how') }}</a>
           <a href="#features">{{ t('homepage.nav.features') }}</a>
           <a href="#pricing">{{ t('homepage.nav.pricing') }}</a>
+          <router-link to="/guide">{{ t('guide.nav') }}</router-link>
           <router-link to="/faq">{{ t('homepage.nav.faq') }}</router-link>
         </nav>
         <nav class="footer-links" :aria-label="t('homepage.footer.legal')">
@@ -358,6 +386,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { billingApi, type BillingInterval } from '../api/billing'
 import { FALLBACK_PLANS, knownPlans, planFeatures as planFeatureLines, planName, type PublicPlan } from '../utils/plans'
+import { GUIDE_LESSONS } from '../guide/lessons'
 
 const { t, te, locale } = useI18n()
 
@@ -368,6 +397,8 @@ const setLang = (lang: 'fr' | 'en') => {
 
 // Demo video: one file per language; it plays only while on screen, and never on its own for reduced motion
 const demoLang = computed(() => (locale.value === 'en' ? 'en' : 'fr'))
+// The guide section shows the first lessons; the guide page has them all
+const guidePreview = computed(() => GUIDE_LESSONS.slice(0, 4).map(lesson => ({ ...lesson, text: lesson.content[demoLang.value] })))
 const demoFrame = ref<HTMLElement | null>(null)
 const demoVideo = ref<HTMLVideoElement | null>(null)
 const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1646,6 +1677,60 @@ const planLink = (plan: Plan) => {
   margin: 2rem 0 0;
   font-size: 0.9rem;
   color: var(--muted);
+}
+
+/* Learn to budget: the first lessons of the guide */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #334155;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.guide-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+}
+
+.guide-card strong {
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.guide-card span:last-child {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.guide-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #7c3aed 100%);
+  color: #ffffff;
+  font-size: 1.3rem;
+}
+
+.guide-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
 }
 
 /* FAQ */

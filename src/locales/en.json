@@ -186,6 +186,13 @@
       "privacy": "Privacy policy",
       "terms": "Terms of use",
       "hosted": "Made in Québec"
+    },
+    "guide": {
+      "kicker": "Learn",
+      "title": "Never made a budget?",
+      "title_hl": "We explain.",
+      "lead": "Short lessons, with worked examples from Karo: envelopes, paychecks, bills, goals… and budgeting as a couple.",
+      "all": "See the {count} lessons"
     }
   },
   "passwordReset": {
@@ -2179,7 +2186,7 @@
     "paymentOverBill": "The amount is more than what is left to pay on the bill.",
     "billNothingToPay": "This bill has nothing to pay right now.",
     "paymentOverDebt": "The amount is more than what is owed on this debt.",
-    "debtNoWithdraw": "Money is not withdrawn from a debt envelope: use “Pay the card”.",
+    "debtNoWithdraw": "Money is not withdrawn from a debt envelope: use “Pay the debt”.",
     "amountPositive": "The amount must be greater than 0.",
     "billOnly": "Only a bill can do that.",
     "colour": "This colour is not valid.",
@@ -2280,5 +2287,24 @@
     "applied": "Done: the account’s bills are now shared.",
     "loadFailed": "Could not load the bill sharing.",
     "applyFailed": "Could not apply the split. Try again in a moment."
+  },
+  "guide": {
+    "nav": "Guide",
+    "eyebrow": "Budgeting guide",
+    "title": "Learn to budget",
+    "summary": "Seven short lessons to understand the basics, with examples from Karo. No finance background needed.",
+    "allLessons": "All lessons",
+    "lessonOf": "Lesson {number} of {total}",
+    "lessonNumber": "Lesson {number}",
+    "minutes": "{minutes} min read",
+    "read": "Read the lesson",
+    "remember": "Remember",
+    "inKaro": "In Karo",
+    "startFree": "Try Karo for free",
+    "openDashboard": "Open my dashboard",
+    "previous": "Previous lesson",
+    "next": "Next lesson",
+    "notFound": "This lesson does not exist. Here are all the lessons of the guide.",
+    "gettingStartedLink": "New to budgeting? Read the guide"
   }
 }
