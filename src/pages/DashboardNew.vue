@@ -12,6 +12,7 @@ import AccountBalanceModal from '../components/AccountBalanceModal.vue'
 import AccountHistoryModal from '../components/AccountHistoryModal.vue'
 import AccountTransferModal from '../components/AccountTransferModal.vue'
 import GettingStarted from '../components/GettingStarted.vue'
+import InvitationBanner from '../components/InvitationBanner.vue'
 import TransferEnvelopeModal from '../components/TransferEnvelopeModal.vue'
 import EnvelopeActionModal from '../components/EnvelopeActionModal.vue'
 import PayBillModal from '../components/PayBillModal.vue'
@@ -775,6 +776,8 @@ onMounted(() => {
         :show-deposit="!hasAutomaticPaycheck"
         @deposit="openDepositPaycheckModal"
       />
+
+      <InvitationBanner />
 
       <!-- First steps: guides a new user through the setup, checking itself from the dashboard data -->
       <GettingStarted
