@@ -114,12 +114,12 @@
       "bills_text": "Monthly, biweekly, yearly: Karo tracks due dates and reminds you. With Pro, it pays them for you.",
       "cards_title": "Your credit cards, under control",
       "cards_text": "Track your cards’ balance and usage, and pay them down from a dedicated envelope.",
-      "family_title": "As a couple or a family",
-      "family_text": "Invite up to 4 people, each with Pro. Choose which envelopes are shared; everyone keeps their own.",
+      "family_title": "As a couple",
+      "family_text": "Invite your partner, with Pro. A joint account, each with their own paycheck, and bills shared by income.",
       "title_hl": "Nothing you don’t.",
       "lead": "No charts to decode, no categories to maintain. Just what helps you pay your bills on time and put money aside.",
       "balance_note": "No expense to log",
-      "family_badge": "Family plan"
+      "family_badge": "Couple plan"
     },
     "pricing": {
       "kicker": "Pricing",
@@ -155,15 +155,17 @@
       "item_transfer": "Surplus transfers between accounts",
       "item_customize": "Envelope order and colour",
       "item_history": "Balance history and chart",
-      "item_members": "Up to 4 family members, each with {plan}",
+      "item_members": "For 2 people: you and your partner, who gets {plan} | Up to {people} people: you and {members} members, each with {plan}",
       "item_shared_envelopes": "Envelopes shared with members",
       "free_cta": "Start for free",
       "paid_cta": "Choose {plan}",
       "footnote": "Prices in Canadian dollars. Applicable taxes are calculated at checkout. Cancel anytime.",
       "title_hl": "Grow when you want.",
       "item_everything_plan": "Everything in {plan}",
-      "item_members_plain": "Up to 4 family members",
-      "essential_desc": "To automate a simple budget."
+      "item_members_plain": "For 2 people: you and your partner | Up to {people} people: you and {members} members",
+      "essential_desc": "To automate a simple budget.",
+      "item_members_unlimited": "Unlimited members, each with {plan}",
+      "item_members_unlimited_plain": "Unlimited members"
     },
     "faq": {
       "kicker": "Questions",
@@ -279,7 +281,7 @@
     "test_banner": {
       "title": "Karo is a test application",
       "intro": "You are using a test version of Karo, used to validate features before the public launch. Data you enter may be reset or deleted at any time: we recommend using fictitious data rather than real financial information.",
-      "no_payment": "No real payment is made. You can choose a paid plan (Pro or Family) when signing up or with the buttons in the Pricing section: it is activated immediately, no card is charged, and you can try every feature of the chosen plan.",
+      "no_payment": "No real payment is made. You can choose a paid plan (Pro or Couple) when signing up or with the buttons in the Pricing section: it is activated immediately, no card is charged, and you can try every feature of the chosen plan.",
       "features_title": "Features in detail",
       "accounts_title": "Accounts and debts",
       "accounts_desc": "Add your bank accounts, credit cards and other debts. For a card, Karo tracks the balance, the credit limit and the utilization rate.",
@@ -368,7 +370,7 @@
     "feature_insights_desc": "A calendar of upcoming bills and paychecks, with a projection of your end-of-month balance.",
     "free_desc": "Perfect to get started",
     "pro_desc": "Ideal for individuals",
-    "family_desc": "Best for families",
+    "family_desc": "For two people",
     "feature_1_account": "1 Account",
     "feature_basic_envelope": "Basic Envelopes",
     "feature_household": "1 Household",
@@ -384,7 +386,7 @@
     "feature_24_7_support": "24/7 Support",
     "feature_custom_reports": "Custom Reports",
     "choose_pro": "Choose Pro",
-    "choose_family": "Choose Family",
+    "choose_family": "Choose Couple",
     "comp_basic_accounts": "Basic Accounts",
     "comp_accounts": "Unlimited Accounts",
     "comp_households": "Multiple Households",
@@ -422,7 +424,8 @@
     "cmp_priority": "Priority support",
     "cmp_sharing_none": "None",
     "cmp_sharing_pro": "1 household",
-    "cmp_sharing_family": "Up to 10 households"
+    "cmp_sharing_family": "Up to 10 households",
+    "family": "Couple"
   },
   "checkout": {
     "order_summary": "Order Summary",
@@ -877,7 +880,7 @@
     "subscription_breakdown": "Subscription Breakdown",
     "free": "Free",
     "pro": "Pro",
-    "family": "Family",
+    "family": "Couple",
     "revenue": "Revenue",
     "mrr": "Monthly Recurring Revenue (MRR)",
     "arr": "Annual Recurring Revenue (ARR)",
@@ -1095,8 +1098,8 @@
       "PaycheckPreview_hint": "What the next paycheck sets aside and the surplus it leaves",
       "BalanceHistory": "Balance history",
       "BalanceHistory_hint": "History and chart of balances, correcting a past balance",
-      "Members": "Family members",
-      "Members_hint": "Invite up to 4 members and share envelopes with them",
+      "Members": "Household members",
+      "Members_hint": "Invite members (maximum below) and share accounts and envelopes with them",
       "Household": "Household page",
       "Household_hint": "Manage household members and invitations"
     },
@@ -1154,7 +1157,12 @@
         "user_not_found": "This account no longer exists.",
         "generic": "The deletion did not work. Try again in a moment."
       }
-    }
+    },
+    "tier_key": "key: {key}",
+    "tier_key_hint": "The plan’s internal id, stored in subscriptions: it does not change when the plan is renamed.",
+    "max_members": "Maximum members (besides the owner)",
+    "max_members_people": "{people} people in the household: the owner and 1 member | {people} people in the household: the owner and {members} members",
+    "max_members_unlimited": "0 = unlimited members"
   },
   "members": {
     "title": "Members Management",
@@ -1221,7 +1229,7 @@
       },
       "sharing": {
         "question": "How do I share an envelope with my household?",
-        "answer": "With the Family plan, tick « Share with household members » in the envelope form and enter the share paid by the other person."
+        "answer": "With the Couple plan, tick « Share with household members » in the envelope form and enter the share paid by the other person."
       },
       "howItWorks": {
         "question": "How does Karo work?",
@@ -1687,7 +1695,7 @@
     "heroSubtitle": "Create your account in a minute. No expense to log: you adjust your balance, Karo does the rest.",
     "forever": "forever",
     "pointNoCard": "No credit card required",
-    "pointUpgrade": "Move to Pro or Family whenever you want",
+    "pointUpgrade": "Move to Pro or Couple whenever you want",
     "title": "Create your account",
     "subtitle": "Free, no commitment.",
     "submit": "Create my free account",
@@ -1934,7 +1942,7 @@
     "tiers": {
       "Free": "Free",
       "Pro": "Pro",
-      "Family": "Family"
+      "Family": "Couple"
     },
     "currentPlan": "Your current plan",
     "statusActive": "Active",
@@ -2213,7 +2221,7 @@
     "planAccounts": "Your plan does not allow more accounts.",
     "planJobs": "Your plan does not allow more jobs.",
     "paidPlan": "This feature is part of the paid plans.",
-    "householdPlan": "This feature needs the Household plan.",
+    "householdPlan": "This feature is part of the Couple plan.",
     "alreadySubscribed": "You already have a paid subscription. Change it from “Manage my subscription”.",
     "alreadyYourPlan": "This is already your plan.",
     "noSubscription": "You have no paid subscription to manage.",

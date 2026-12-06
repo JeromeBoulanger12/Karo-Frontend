@@ -110,7 +110,7 @@ export const accountsApi = {
     return client.post<CostSharingReport>(`/accounts/${id}/cost-sharing/apply`, { shares }).then(r => r.data)
   },
 
-  // Joint account (owner only, Household plan): the members it is shared with; an empty list makes it personal
+  // Joint account (owner only, Couple plan): the members it is shared with; an empty list makes it personal
   setCoHolders(id: string, userIds: string[]) {
     return client.put(`/accounts/${id}/co-holders`, { userIds })
   },

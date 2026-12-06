@@ -26,7 +26,7 @@
       <div v-else class="tiers-grid">
         <div v-for="tier in tiers" :key="tier.id" class="tier-card">
           <div class="tier-header">
-            <h3>{{ planName(tier, locale) }} <small class="tier-key">{{ tier.tier }}</small></h3>
+            <h3>{{ planName(tier, locale) }} <small class="tier-key" :title="t('admin.tier_key_hint')">{{ t('admin.tier_key', { key: tier.tier }) }}</small></h3>
             <span class="badge" :class="{ 'badge-active': tier.isActive, 'badge-inactive': !tier.isActive }">
               {{ tier.isActive ? t('common.active') : t('common.inactive') }}
             </span>
@@ -150,6 +150,11 @@
                     <small class="feature-hint">{{ t(`admin.tierFeatures.${feature}_hint`) }}</small>
                   </span>
                 </label>
+              </div>
+              <div v-if="tier.features.includes('Members')" class="form-group member-tier">
+                <label>{{ t('admin.max_members') }}</label>
+                <input v-model.number="tier.maxMembers" type="number" min="0" :disabled="editingId !== tier.id" class="form-control" />
+                <small class="feature-hint">{{ membersHint(tier.maxMembers) }}</small>
               </div>
               <div v-if="tier.features.includes('Members')" class="form-group member-tier">
                 <label>{{ t('admin.member_tier') }}</label>
@@ -295,6 +300,11 @@
             </label>
           </div>
           <div v-if="newTier.features.includes('Members')" class="form-group member-tier">
+            <label>{{ t('admin.max_members') }}</label>
+            <input v-model.number="newTier.maxMembers" type="number" min="0" class="form-control" />
+            <small class="feature-hint">{{ membersHint(newTier.maxMembers) }}</small>
+          </div>
+          <div v-if="newTier.features.includes('Members')" class="form-group member-tier">
             <label>{{ t('admin.member_tier') }}</label>
             <select v-model="newTier.memberTier" class="form-control">
               <option :value="null">{{ t('admin.member_tier_none') }}</option>
@@ -338,6 +348,8 @@ interface SubscriptionTier {
   maxPaycheckJobs: number
   features: string[]
   memberTier: string | null
+  // Members besides the owner on a plan with members (0 = no limit)
+  maxMembers: number
   description: string
   isActive: boolean
   updatedAt: string
@@ -363,10 +375,15 @@ const emptyTier = () => ({
   maxPaycheckJobs: 0,
   features: [] as string[],
   memberTier: null as string | null,
+  maxMembers: 1,
   description: ''
 })
 
 const newTier = ref(emptyTier())
+
+// What the members limit means, in people: 1 member = the owner and one partner
+const membersHint = (members: number | null | undefined) =>
+  !members ? t('admin.max_members_unlimited') : t('admin.max_members_people', { people: members + 1, members }, members)
 
 const authHeaders = (json = false): Record<string, string> => ({
   Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -445,7 +462,8 @@ const saveEdit = async (tier: SubscriptionTier) => {
         maxEnvelopes: tier.maxEnvelopes,
         maxPaycheckJobs: tier.maxPaycheckJobs,
         features: tier.features,
-        memberTier: tier.memberTier ?? ''
+        memberTier: tier.memberTier ?? '',
+        maxMembers: tier.maxMembers ?? 0
       })
     })
 

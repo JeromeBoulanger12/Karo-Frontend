@@ -114,12 +114,12 @@
       "bills_text": "Mensuelles, aux deux semaines, annuelles : Karo suit les échéances et te prévient. Avec Pro, il les paie pour toi.",
       "cards_title": "Tes cartes de crédit, sous contrôle",
       "cards_text": "Suis le solde et l’utilisation de tes cartes, et rembourse-les depuis une enveloppe dédiée.",
-      "family_title": "À deux ou en famille",
-      "family_text": "Invite jusqu’à 4 personnes, chacune avec Pro. Choisis quelles enveloppes sont partagées ; chacun garde les siennes.",
+      "family_title": "À deux",
+      "family_text": "Invite ton ou ta partenaire, avec Pro. Un compte conjoint, chacun sa paie, et les factures partagées selon vos revenus.",
       "title_hl": "Rien de trop.",
       "lead": "Pas de graphiques à décoder ni de catégories à entretenir. Juste ce qui t’aide à payer tes factures à temps et à mettre de côté.",
       "balance_note": "Aucune dépense à entrer",
-      "family_badge": "Forfait Famille"
+      "family_badge": "Forfait Couple"
     },
     "pricing": {
       "kicker": "Tarifs",
@@ -155,15 +155,17 @@
       "item_transfer": "Transfert du surplus entre comptes",
       "item_customize": "Ordre et couleur des enveloppes",
       "item_history": "Historique et graphique des soldes",
-      "item_members": "Jusqu’à 4 membres de la famille, chacun avec {plan}",
+      "item_members": "Pour 2 personnes : toi et ton ou ta partenaire, qui reçoit {plan} | Jusqu’à {people} personnes : toi et {members} membres, chacun avec {plan}",
       "item_shared_envelopes": "Enveloppes partagées avec les membres",
       "free_cta": "Commencer gratuitement",
       "paid_cta": "Choisir {plan}",
       "footnote": "Prix en dollars canadiens. Les taxes applicables sont calculées au paiement. Tu peux annuler en tout temps.",
       "title_hl": "Évolue quand tu veux.",
       "item_everything_plan": "Tout ce qu’offre {plan}",
-      "item_members_plain": "Jusqu’à 4 membres de la famille",
-      "essential_desc": "Pour automatiser un budget simple."
+      "item_members_plain": "Pour 2 personnes : toi et ton ou ta partenaire | Jusqu’à {people} personnes : toi et {members} membres",
+      "essential_desc": "Pour automatiser un budget simple.",
+      "item_members_unlimited": "Membres illimités, chacun avec {plan}",
+      "item_members_unlimited_plain": "Membres illimités"
     },
     "faq": {
       "kicker": "Questions",
@@ -279,7 +281,7 @@
     "test_banner": {
       "title": "Karo est une application de test",
       "intro": "Vous utilisez une version de test de Karo, utilisée pour valider les fonctionnalités avant le lancement public. Les données saisies peuvent être réinitialisées ou supprimées à tout moment : nous vous recommandons d'utiliser des données fictives plutôt que de vraies informations financières.",
-      "no_payment": "Aucun paiement réel n'est effectué. Vous pouvez choisir un abonnement payant (Pro ou Famille) à l'inscription ou avec les boutons de la section Tarification : il est activé immédiatement, sans qu'aucune carte ne soit débitée, et vous pouvez tester toutes les fonctionnalités du plan choisi.",
+      "no_payment": "Aucun paiement réel n'est effectué. Vous pouvez choisir un abonnement payant (Pro ou Couple) à l'inscription ou avec les boutons de la section Tarification : il est activé immédiatement, sans qu'aucune carte ne soit débitée, et vous pouvez tester toutes les fonctionnalités du plan choisi.",
       "features_title": "Fonctionnalités en détail",
       "accounts_title": "Comptes et dettes",
       "accounts_desc": "Ajoutez vos comptes bancaires, vos cartes de crédit et vos autres dettes. Pour une carte, Karo suit le solde, la limite de crédit et le taux d'utilisation.",
@@ -335,7 +337,7 @@
     "most_popular": "Le plus populaire",
     "feature_comparison": "Comparaison des fonctionnalités",
     "feature": "Fonctionnalité",
-    "family": "Famille",
+    "family": "Couple",
     "have_promo_code": "Vous avez un code promo?",
     "enter_promo_code": "Entrez votre code promo",
     "apply": "Appliquer",
@@ -376,14 +378,14 @@
     "feature_advanced_analytics": "Analyses avancées",
     "feature_priority_support": "Support prioritaire",
     "choose_pro": "Choisir Pro",
-    "family_desc": "Pour les grandes familles et équipes",
+    "family_desc": "Pour deux personnes",
     "feature_multiple_households": "Plusieurs ménages",
     "feature_team_collab": "Collaboration d'Équipe",
     "feature_api_access": "Accès API",
     "feature_premium_analytics": "Analyses premium",
     "feature_24_7_support": "Support 24/7",
     "feature_custom_reports": "Rapports personnalisés",
-    "choose_family": "Choisir famille",
+    "choose_family": "Choisir Couple",
     "comp_basic_accounts": "Gestion de compte de base",
     "comp_accounts": "Comptes illimités",
     "comp_households": "Plusieurs ménages",
@@ -870,7 +872,7 @@
     "subscription_breakdown": "Répartition des abonnements",
     "free": "Gratuit",
     "pro": "Pro",
-    "family": "Famille",
+    "family": "Couple",
     "revenue": "Revenu",
     "mrr": "Revenu mensuel récurrent (MRR)",
     "arr": "Revenu annuel récurrent (ARR)",
@@ -1070,8 +1072,8 @@
       "PaycheckPreview_hint": "Ce que la prochaine paie met de côté et le surplus qu’elle laisse",
       "BalanceHistory": "Historique des soldes",
       "BalanceHistory_hint": "Historique et graphique des soldes, correction d’un solde passé",
-      "Members": "Membres de la famille",
-      "Members_hint": "Inviter jusqu’à 4 membres et partager des enveloppes avec eux",
+      "Members": "Membres du foyer",
+      "Members_hint": "Inviter des membres (nombre maximum ci-dessous) et partager des comptes et des enveloppes avec eux",
       "Household": "Page Foyer",
       "Household_hint": "Gérer les membres du ménage et les invitations"
     },
@@ -1238,7 +1240,12 @@
         "user_not_found": "Ce compte n’existe plus.",
         "generic": "La suppression n’a pas fonctionné. Réessaie dans un instant."
       }
-    }
+    },
+    "tier_key": "clé : {key}",
+    "tier_key_hint": "Identifiant interne du forfait, enregistré dans les abonnements : il ne change pas quand on renomme le forfait.",
+    "max_members": "Membres maximum (en plus du propriétaire)",
+    "max_members_people": "{people} personnes dans le foyer : le propriétaire et 1 membre | {people} personnes dans le foyer : le propriétaire et {members} membres",
+    "max_members_unlimited": "0 = membres illimités"
   },
   "members": {
     "title": "Gestion des membres",
@@ -1305,7 +1312,7 @@
       },
       "sharing": {
         "question": "Comment partager une enveloppe avec mon ménage ?",
-        "answer": "Avec le forfait Famille, cochez « Partager avec les membres du ménage » dans le formulaire de l'enveloppe et indiquez la part payée par l'autre personne."
+        "answer": "Avec le forfait Couple, cochez « Partager avec les membres du ménage » dans le formulaire de l'enveloppe et indiquez la part payée par l'autre personne."
       },
       "howItWorks": {
         "question": "Comment fonctionne Karo ?",
@@ -1771,7 +1778,7 @@
     "heroSubtitle": "Crée ton compte en une minute. Aucune dépense à entrer : tu ajustes ton solde, Karo s’occupe du reste.",
     "forever": "pour toujours",
     "pointNoCard": "Aucune carte de crédit requise",
-    "pointUpgrade": "Passe à Pro ou Famille quand tu veux",
+    "pointUpgrade": "Passe à Pro ou Couple quand tu veux",
     "title": "Crée ton compte",
     "subtitle": "Gratuit, sans engagement.",
     "submit": "Créer mon compte gratuit",
@@ -2018,7 +2025,7 @@
     "tiers": {
       "Free": "Gratuit",
       "Pro": "Pro",
-      "Family": "Famille"
+      "Family": "Couple"
     },
     "currentPlan": "Ton forfait actuel",
     "statusActive": "Actif",
@@ -2297,7 +2304,7 @@
     "planAccounts": "Ton forfait ne permet pas plus de comptes.",
     "planJobs": "Ton forfait ne permet pas plus d’emplois.",
     "paidPlan": "Cette fonction fait partie des forfaits payants.",
-    "householdPlan": "Cette fonction demande le forfait Foyer.",
+    "householdPlan": "Cette fonction fait partie du forfait Couple.",
     "alreadySubscribed": "Tu as déjà un abonnement payant. Change-le avec « Gérer mon abonnement ».",
     "alreadyYourPlan": "C’est déjà ton forfait.",
     "noSubscription": "Tu n’as pas d’abonnement payant à gérer.",

@@ -852,7 +852,7 @@ const amountLine = computed(() => {
             </ul>
           </div>
 
-          <!-- Sharing: only with the Family plan -->
+          <!-- Sharing: only with a plan that has members (Couple) -->
           <div v-if="canShareWithMembers" class="sub-panel">
             <label class="check">
               <input v-model="formData.isShared" type="checkbox" />
