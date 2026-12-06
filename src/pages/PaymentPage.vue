@@ -29,7 +29,7 @@ const openHostedCheckout = async () => {
   try {
     window.location.href = await billingApi.startCheckout(tier.value, interval.value)
   } catch (err) {
-    error.value = billingErrorMessage(err, t('billing.checkoutFailed'))
+    error.value = billingErrorMessage(err, t('billing.checkoutFailed'), t)
     loading.value = false
   }
 }
@@ -44,7 +44,7 @@ onMounted(async () => {
     // A refusal of the plan itself (already subscribed, no price) would fail on Stripe's page too
     const status = (err as { response?: { status?: number } })?.response?.status
     if (status === 400 && !billingErrorMessage(err, '').includes('PublishableKey')) {
-      error.value = billingErrorMessage(err, t('billing.checkoutFailed'))
+      error.value = billingErrorMessage(err, t('billing.checkoutFailed'), t)
       loading.value = false
       return
     }

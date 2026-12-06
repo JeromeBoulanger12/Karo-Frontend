@@ -138,7 +138,7 @@ const toggleCancel = async () => {
     subscription.value = await billingApi.getMySubscription()
     notice.value = cancel ? t('billing.cancelScheduled') : t('billing.resumed')
   } catch (err) {
-    error.value = billingErrorMessage(err, t('billing.changeFailed'))
+    error.value = billingErrorMessage(err, t('billing.changeFailed'), t)
   } finally {
     busy.value = false
   }
@@ -154,7 +154,7 @@ const switchPlan = async (offer: { tier: PaidTier; interval: BillingInterval }) 
     subscription.value = await billingApi.getMySubscription()
     notice.value = t('billing.switched', { plan: label })
   } catch (err) {
-    error.value = billingErrorMessage(err, t('billing.changeFailed'))
+    error.value = billingErrorMessage(err, t('billing.changeFailed'), t)
   } finally {
     busy.value = false
   }
@@ -171,7 +171,7 @@ const manage = async () => {
   try {
     window.location.href = await billingApi.openPortal()
   } catch (err) {
-    error.value = billingErrorMessage(err, t('billing.portalFailed'))
+    error.value = billingErrorMessage(err, t('billing.portalFailed'), t)
     redirecting.value = false
   }
 }

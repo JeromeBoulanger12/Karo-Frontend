@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAuth } from '../composables/useAuth'
 import client from '../api/client'
+import { serverErrorMessage } from '../utils/serverErrors'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -29,7 +30,7 @@ const handleInvite = async () => {
       router.push('/household')
     }, 2000)
   } catch (err) {
-    error.value = err.response?.data?.error || err.message
+    error.value = serverErrorMessage(err, t, t('dashboard.errors.save'))
     console.error('Error inviting user:', err)
   } finally {
     loading.value = false

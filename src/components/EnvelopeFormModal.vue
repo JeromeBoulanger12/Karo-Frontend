@@ -364,6 +364,7 @@ const validateStep = (step: StepId): string => {
     if (!f.name || !f.name.trim()) return t('envelopeForm.errors.nameRequired')
   }
   if (step === 'when') {
+    if (hasBillSchedule.value && !(f.targetAmount && f.targetAmount > 0)) return t('envelopeForm.errors.billAmountRequired')
     if (hasBillSchedule.value && !f.scheduleType) return t('envelopeForm.errors.billScheduleRequired')
     if (hasBillSchedule.value && f.scheduleType === 'Monthly' && !(f.dayOfMonth && f.dayOfMonth >= 1 && f.dayOfMonth <= 31)) {
       return t('envelopeWizard.errors.dayRequired')

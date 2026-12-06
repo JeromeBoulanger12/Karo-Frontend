@@ -28,6 +28,7 @@ import { dashboardAPI } from '../api/dashboard'
 import { isBillPurpose } from '../utils/envelopes'
 import { isCreditAccount } from '../utils/accounts'
 import { FREE_TIER, hasFeature, planName } from '../utils/plans'
+import { serverErrorMessage } from '../utils/serverErrors'
 import PlanningCalendar from '../components/PlanningCalendar.vue'
 import '../styles/dashboard.css'
 
@@ -59,7 +60,8 @@ const reopenWithError = (err: any, fallback: string, reopen: () => void) => {
   // Plan refusals from the server get a translated message
   if (data?.code === 'plan_limit_reached') submitError.value = t('dashboard.errors.planLimit')
   else if (data?.code === 'paid_plan_required') submitError.value = t('dashboard.errors.paidPlan')
-  else submitError.value = data?.message || err?.message || fallback
+  // Other refusals: the server's reason in the user's language, or the fallback (never English in French)
+  else submitError.value = serverErrorMessage(err, t, fallback)
   reopen()
 }
 
@@ -616,7 +618,7 @@ const loadDashboard = async () => {
       accountName: accounts.value.find(a => a.id === job.homeAccountId)?.name || t('dashboardPage.defaultAccountName')
     }))
   } catch (err: any) {
-    error.value = err?.message || t('dashboard.error_loading')
+    error.value = serverErrorMessage(err, t, t('dashboard.error_loading'))
     console.error('Error loading dashboard:', err)
   } finally {
     loading.value = false

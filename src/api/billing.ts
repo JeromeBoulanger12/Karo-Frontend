@@ -1,4 +1,5 @@
 import client from './client'
+import { serverErrorMessage } from '../utils/serverErrors'
 import { knownPlans, type PlanTier, type PublicPlan } from '../utils/plans'
 
 // Any plan but Free: plans are data (Admin > Plans)
@@ -62,6 +63,8 @@ export const billingApi = {
   }
 }
 
-// The backend answers { error } on a refused checkout; fall back to a generic message otherwise
-export const billingErrorMessage = (err: unknown, fallback: string) =>
+// The backend answers { error } on a refused checkout. With t: the translated reason, else the fallback (never English
+// text in French). Without t: the server's raw text, for checks on it
+export const billingErrorMessage = (err: unknown, fallback: string, t?: (key: string) => string) =>
+  t ? serverErrorMessage(err, t, fallback) :
   (err as { response?: { data?: { error?: string } } })?.response?.data?.error ?? fallback
