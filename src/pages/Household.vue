@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import client from '../api/client'
+import { serverErrorMessage } from '../utils/serverErrors'
 import '../styles/dashboard.css'
 
 const { t, locale } = useI18n()
@@ -42,7 +43,7 @@ const loadMembers = async () => {
     pendingInvitations.value = membersResp.data.pendingInvitations
     receivedInvitations.value = invitationsResp.data
   } catch (err) {
-    error.value = err instanceof Error ? err.message : t('householdPage.errors.loadMembersFailed')
+    error.value = serverErrorMessage(err, t, t('householdPage.errors.loadMembersFailed'))
   } finally {
     loading.value = false
   }
@@ -58,7 +59,7 @@ const acceptInvitation = async (invitationId: string) => {
     success.value = t('householdPage.messages.invitationAccepted')
     setTimeout(() => location.reload(), 1000)
   } catch (err) {
-    error.value = err instanceof Error ? err.message : t('householdPage.errors.acceptInvitationFailed')
+    error.value = serverErrorMessage(err, t, t('householdPage.errors.acceptInvitationFailed'))
   }
 }
 
@@ -79,7 +80,7 @@ const handleInvite = async () => {
 
     await loadMembers()
   } catch (err) {
-    error.value = err instanceof Error ? err.message : t('householdPage.errors.sendInvitationFailed')
+    error.value = serverErrorMessage(err, t, t('householdPage.errors.sendInvitationFailed'))
   } finally {
     inviteLoading.value = false
   }
@@ -110,7 +111,7 @@ const deleteInvitation = async (invitationId: string, email: string) => {
     error.value = null
     await loadMembers()
   } catch (err) {
-    error.value = err instanceof Error ? err.message : t('householdPage.errors.deleteInvitationFailed')
+    error.value = serverErrorMessage(err, t, t('householdPage.errors.deleteInvitationFailed'))
   }
 }
 </script>

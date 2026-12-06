@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import client from '../api/client'
+import { serverErrorMessage } from '../utils/serverErrors'
 
 const { t } = useI18n()
 
@@ -65,7 +66,7 @@ const linkEnvelope = async () => {
     showLinkDialog.value = false
     emit('updated')
   } catch (err) {
-    error.value = err.response?.data?.message || err.message
+    error.value = serverErrorMessage(err, t, t('dashboard.errors.save'))
   } finally {
     loading.value = false
   }
@@ -81,7 +82,7 @@ const unlinkEnvelope = async () => {
     await client.post(`/envelopes/${props.envelope.id}/unlink`)
     emit('updated')
   } catch (err) {
-    error.value = err.response?.data?.message || err.message
+    error.value = serverErrorMessage(err, t, t('dashboard.errors.save'))
   } finally {
     loading.value = false
   }

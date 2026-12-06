@@ -3,6 +3,7 @@ import { ref, computed, onMounted, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuth } from '../composables/useAuth'
 import client from '../api/client'
+import { serverErrorMessage } from '../utils/serverErrors'
 import { userSettingsApi, listTimeZones } from '../api/userSettings'
 import SubscriptionPlanCard from '../components/SubscriptionPlanCard.vue'
 import KButton from '../components/KButton.vue'
@@ -117,7 +118,7 @@ const handleSave = async () => {
       success.value = null
     }, 3000)
   } catch (err) {
-    error.value = err instanceof Error ? err.message : t('profile.updateError')
+    error.value = serverErrorMessage(err, t, t('profile.updateError'))
     console.error('Profile update error:', err)
   } finally {
     loading.value = false
