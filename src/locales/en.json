@@ -1947,7 +1947,9 @@
     "portalFailed": "The subscription page could not be opened. Try again later.",
     "stripeMonthlyPriceId": "Stripe monthly price (price_...)",
     "stripeAnnualPriceId": "Stripe yearly price (price_...)",
-    "stripePricesHint": "Ids of the prices created in Stripe. Without a price, that interval is not offered."
+    "stripePricesHint": "Ids of the prices created in Stripe. Without a price, that interval is not offered.",
+    "statusHousehold": "Included with your household",
+    "householdHint": "You get this plan because you are a member of a household. The household owner pays: there is nothing for you to pay."
   },
   "payment": {
     "title": "Payment",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { billingApi, billingErrorMessage, type BillingInterval, type MySubscription, type PaidTier, type PlanPrice } from '../api/billing'
@@ -10,6 +10,8 @@ const route = useRoute()
 const router = useRouter()
 
 const subscription = ref<MySubscription | null>(null)
+// The plan the user gets (loaded by App.vue): for a household member it is the household's, not their own
+const effective = inject('subscriptionFeatures', ref({ tier: '' }))
 const plans = ref<PlanPrice[]>([])
 const loading = ref(true)
 const redirecting = ref(false)
@@ -35,9 +37,20 @@ const tierName = (tier: string) => planName(planOf(tier), locale.value)
 // Same icon as the plan badge in the header
 const tierIcon = (tier: string) => planIcon(planOf(tier))
 
+// A member of a paid household who pays nothing: the household gives them its plan (the header badge shows it too)
+const householdTier = computed(() => {
+  const current = subscription.value
+  const tier = effective.value?.tier
+  if (!current || current.isPaid || current.isManualAccess || !tier || tier === current.tier) return null
+  return tier
+})
+// The plan shown as current: the household's when it gives one, else the user's own
+const shownTier = computed(() => householdTier.value ?? subscription.value?.tier ?? FREE_TIER)
+
 const planStatus = computed(() => {
   const current = subscription.value
   if (!current) return ''
+  if (householdTier.value) return t('billing.statusHousehold')
   if (current.isPaid) return current.cancelAtPeriodEnd ? t('billing.statusEnding') : t('billing.statusActive')
   if (current.isManualAccess) return t('billing.statusGranted')
   return t('billing.statusFree')
@@ -180,11 +193,11 @@ const manage = async () => {
 
         <div v-if="subscription" class="current-plan">
           <!-- The current plan, as a banner in the plan's colours -->
-          <div class="plan-hero" :class="`plan-hero--${subscription.tier.toLowerCase()}`">
-            <span class="plan-hero-icon"><i class="mdi" :class="tierIcon(subscription.tier)"></i></span>
+          <div class="plan-hero" :class="`plan-hero--${shownTier.toLowerCase()}`">
+            <span class="plan-hero-icon"><i class="mdi" :class="tierIcon(shownTier)"></i></span>
             <div class="plan-hero-text">
               <span class="plan-hero-label">{{ t('billing.currentPlan') }}</span>
-              <span class="plan-name">{{ tierName(subscription.tier) }}</span>
+              <span class="plan-name">{{ tierName(shownTier) }}</span>
             </div>
             <div class="plan-hero-side">
               <span class="plan-status">{{ planStatus }}</span>
@@ -231,6 +244,8 @@ const manage = async () => {
             </div>
           </template>
 
+          <p v-else-if="householdTier" class="plan-line">{{ t('billing.householdHint') }}</p>
+
           <p v-else-if="subscription.isManualAccess" class="plan-line">
             {{ subscription.manualAccessUntil
               ? t('billing.grantedUntil', { date: formatDate(subscription.manualAccessUntil) })
@@ -239,7 +254,7 @@ const manage = async () => {
         </div>
 
         <!-- Not paying yet: offer the paid plans that are set up in Stripe -->
-        <div v-if="subscription && !subscription.isPaid && offers.length > 0" class="upgrade">
+        <div v-if="subscription && !subscription.isPaid && !householdTier && offers.length > 0" class="upgrade">
           <div v-if="yearlyAvailable" class="interval-toggle" role="group" :aria-label="t('billing.interval')">
             <button type="button" :class="{ active: interval === 'month' }" @click="interval = 'month'">{{ t('billing.monthly') }}</button>
             <button type="button" :class="{ active: interval === 'year' }" @click="interval = 'year'">{{ t('billing.yearly') }}</button>

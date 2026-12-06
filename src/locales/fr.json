@@ -2031,7 +2031,9 @@
     "portalFailed": "La page de gestion de l’abonnement n’a pas pu s’ouvrir. Réessaie plus tard.",
     "stripeMonthlyPriceId": "Prix Stripe mensuel (price_...)",
     "stripeAnnualPriceId": "Prix Stripe annuel (price_...)",
-    "stripePricesHint": "Identifiants des prix créés dans Stripe. Sans prix, l’intervalle n’est pas offert."
+    "stripePricesHint": "Identifiants des prix créés dans Stripe. Sans prix, l’intervalle n’est pas offert.",
+    "statusHousehold": "Inclus par ton foyer",
+    "householdHint": "Tu profites de ce forfait parce que tu es membre d’un foyer. C’est le propriétaire du foyer qui paie : tu n’as rien à payer."
   },
   "payment": {
     "title": "Paiement",
