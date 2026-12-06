@@ -28,7 +28,7 @@ export interface GuideLesson {
   slug: string
   icon: string
   minutes: number
-  // An animated video exists in public/videos/guide/<slug>-<lang>.mp4 (karo-videos)
+  // An animated video exists in public/videos/guide/<slug>-<lang>.mp4 (+ .jpg poster), made in karo-videos (src/guide)
   video: boolean
   content: Record<'fr' | 'en', GuideLessonContent>
 }
@@ -38,7 +38,7 @@ export const GUIDE_LESSONS: GuideLesson[] = [
     slug: 'enveloppes',
     icon: 'mdi-email-multiple-outline',
     minutes: 3,
-    video: false,
+    video: true,
     content: {
       fr: {
         title: 'Le budget par enveloppes',
@@ -132,7 +132,7 @@ export const GUIDE_LESSONS: GuideLesson[] = [
     slug: 'paie',
     icon: 'mdi-cash-multiple',
     minutes: 3,
-    video: false,
+    video: true,
     content: {
       fr: {
         title: 'Ta paie et sa fréquence',
@@ -220,7 +220,7 @@ export const GUIDE_LESSONS: GuideLesson[] = [
     slug: 'factures',
     icon: 'mdi-file-document-outline',
     minutes: 4,
-    video: false,
+    video: true,
     content: {
       fr: {
         title: 'Les factures sans stress',
@@ -308,7 +308,7 @@ export const GUIDE_LESSONS: GuideLesson[] = [
     slug: 'objectifs',
     icon: 'mdi-flag-checkered',
     minutes: 3,
-    video: false,
+    video: true,
     content: {
       fr: {
         title: 'Atteindre un objectif',
@@ -396,7 +396,7 @@ export const GUIDE_LESSONS: GuideLesson[] = [
     slug: 'imprevus',
     icon: 'mdi-umbrella-outline',
     minutes: 3,
-    video: false,
+    video: true,
     content: {
       fr: {
         title: 'Les imprévus et le surplus',
@@ -484,7 +484,7 @@ export const GUIDE_LESSONS: GuideLesson[] = [
     slug: 'dettes',
     icon: 'mdi-credit-card-outline',
     minutes: 4,
-    video: false,
+    video: true,
     content: {
       fr: {
         title: 'Rembourser une carte de crédit',
@@ -570,7 +570,7 @@ export const GUIDE_LESSONS: GuideLesson[] = [
     slug: 'couple',
     icon: 'mdi-account-heart-outline',
     minutes: 4,
-    video: false,
+    video: true,
     content: {
       fr: {
         title: 'Le budget en couple',
