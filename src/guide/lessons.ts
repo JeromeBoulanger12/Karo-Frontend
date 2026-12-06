@@ -607,7 +607,7 @@ export const GUIDE_LESSONS: GuideLesson[] = [
           'Karo met de côté la part exacte de chacun.'
         ],
         inKaro: [
-          'Avec le forfait Foyer, invite ton ou ta partenaire dans ton foyer.',
+          'Avec le forfait Couple, invite ton ou ta partenaire dans ton foyer.',
           'Modifie ton compte chèques et coche « Compte conjoint ».',
           'Chacun ajoute son emploi déposé dans ce compte, puis ouvrez « Partage des factures » et appliquez le partage choisi.'
         ]
@@ -647,7 +647,7 @@ export const GUIDE_LESSONS: GuideLesson[] = [
           'Karo sets aside each person’s exact share.'
         ],
         inKaro: [
-          'On the Household plan, invite your partner to your household.',
+          'On the Couple plan, invite your partner to your household.',
           'Edit your chequing account and tick “Joint account”.',
           'Each adds their job deposited into that account, then open “Bill sharing” and apply the split you chose.'
         ]

@@ -2,7 +2,7 @@
 // (landing pricing cards and the sign-up pages), badge look. Plans are data, set in Admin > Plans: nothing here knows
 // a plan by name except Free. A limit of 0 means unlimited.
 
-type Translate = (key: string, named?: number | Record<string, unknown>) => string
+type Translate = (key: string, named?: number | Record<string, unknown>, plural?: number) => string
 
 /** A plan key ("Free", "Pro"...). */
 export type PlanTier = string
@@ -37,6 +37,8 @@ export interface PublicPlan {
   maxPaycheckJobs: number
   features: string[]
   memberTier: PlanTier | null
+  // Members besides the owner on a plan with members (0 = no limit); absent from an older API
+  maxMembers?: number
   stripeMonthlyPriceId: string | null
   stripeAnnualPriceId: string | null
 }
@@ -52,7 +54,7 @@ const PRO_FEATURES = PLAN_FEATURES.filter(f => f !== 'Members' && f !== 'Househo
 export const FALLBACK_PLANS: PublicPlan[] = [
   { tier: 'Free', nameFr: 'Gratuit', nameEn: 'Free', sortOrder: 0, isFeatured: false, monthlyPrice: 0, annualPrice: 0, maxAccounts: 1, maxEnvelopes: 5, maxPaycheckJobs: 1, features: [], memberTier: null, stripeMonthlyPriceId: null, stripeAnnualPriceId: null },
   { tier: 'Pro', nameFr: 'Pro', nameEn: 'Pro', sortOrder: 20, isFeatured: true, monthlyPrice: 9.99, annualPrice: 99.9, maxAccounts: 5, maxEnvelopes: 20, maxPaycheckJobs: 3, features: [...PRO_FEATURES], memberTier: null, stripeMonthlyPriceId: null, stripeAnnualPriceId: null },
-  { tier: 'Family', nameFr: 'Famille', nameEn: 'Family', sortOrder: 30, isFeatured: false, monthlyPrice: 24.99, annualPrice: 199.9, maxAccounts: 0, maxEnvelopes: 0, maxPaycheckJobs: 0, features: [...PLAN_FEATURES], memberTier: 'Pro', stripeMonthlyPriceId: null, stripeAnnualPriceId: null }
+  { tier: 'Family', nameFr: 'Couple', nameEn: 'Couple', sortOrder: 30, isFeatured: false, monthlyPrice: 14.99, annualPrice: 159.9, maxMembers: 1, maxAccounts: 0, maxEnvelopes: 0, maxPaycheckJobs: 0, features: [...PLAN_FEATURES], memberTier: 'Pro', stripeMonthlyPriceId: null, stripeAnnualPriceId: null }
 ]
 
 /** Whether a plan (or the user's features) includes an option. */
@@ -116,9 +118,11 @@ export const planFeatures = (plan: PublicPlan, t: Translate, allPlans: PublicPla
     if (!plan.features.includes(feature) || summed?.features.includes(feature)) continue
     for (const key of FEATURE_LINES[feature]) {
       if (key === 'item_members') {
-        items.push(memberPlan
-          ? t('homepage.pricing.item_members', { plan: planName(memberPlan, locale) })
-          : t('homepage.pricing.item_members_plain'))
+        // How many people the plan covers: the owner and its members (Couple: 2), or no limit
+        const members = plan.maxMembers ?? 0
+        const values = { plan: planName(memberPlan, locale), people: members + 1, members }
+        const base = members === 0 ? 'item_members_unlimited' : 'item_members'
+        items.push(t(`homepage.pricing.${base}${memberPlan ? '' : '_plain'}`, values, Math.max(members, 1)))
       } else {
         items.push(t(`homepage.pricing.${key}`))
       }
