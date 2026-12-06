@@ -78,6 +78,11 @@ export const accountsApi = {
     return client.delete(`/accounts/${id}`)
   },
 
+  // Joint account (owner only, Household plan): the members it is shared with; an empty list makes it personal
+  setCoHolders(id: string, userIds: string[]) {
+    return client.put(`/accounts/${id}/co-holders`, { userIds })
+  },
+
   // Corrects a balance entered by mistake (manual balances only)
   correctBalanceSnapshot(id: string, snapshotId: string, body: { amount: number; capturedAt: string; note?: string }) {
     return client.put(`/accounts/${id}/balance-snapshots/${snapshotId}`, body)

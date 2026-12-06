@@ -2278,6 +2278,19 @@
     "invitationOtherAddress": "Cette invitation a été envoyée à une autre adresse courriel.",
     "alreadyMember": "Cette personne fait déjà partie du foyer.",
     "removeYourself": "Tu ne peux pas te retirer toi-même du foyer.",
-    "removeOwner": "Le propriétaire ne peut pas être retiré du foyer."
+    "removeOwner": "Le propriétaire ne peut pas être retiré du foyer.",
+    "ownerOnlyDelete": "Seul le propriétaire du compte peut le supprimer.",
+    "ownerOnlyShare": "Seul le propriétaire du compte peut le partager.",
+    "shareMembersOnly": "Le compte se partage seulement avec les autres membres du foyer."
+  },
+  "jointAccount": {
+    "badge": "Conjoint",
+    "with": "Avec {names}",
+    "checkbox": "Compte conjoint",
+    "hint": "Partage ce compte avec un membre du foyer : vous voyez et gérez tous les deux le compte et ses enveloppes, et chacun y dépose sa paie.",
+    "chooseMember": "Choisis au moins un membre avec qui partager le compte.",
+    "sharedBy": "Compte conjoint partagé par {name}. Seul le propriétaire peut le supprimer ou changer qui le partage.",
+    "sharedByOwner": "Compte conjoint. Seul le propriétaire peut le supprimer ou changer qui le partage.",
+    "paycheckOf": "Paie de {name}"
   }
 }

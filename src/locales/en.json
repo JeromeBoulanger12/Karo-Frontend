@@ -2194,6 +2194,19 @@
     "invitationOtherAddress": "This invitation was sent to another email address.",
     "alreadyMember": "This person is already in the household.",
     "removeYourself": "You cannot remove yourself from the household.",
-    "removeOwner": "The owner cannot be removed from the household."
+    "removeOwner": "The owner cannot be removed from the household.",
+    "ownerOnlyDelete": "Only the account’s owner can delete it.",
+    "ownerOnlyShare": "Only the account’s owner can share it.",
+    "shareMembersOnly": "The account can only be shared with the other members of the household."
+  },
+  "jointAccount": {
+    "badge": "Joint",
+    "with": "With {names}",
+    "checkbox": "Joint account",
+    "hint": "Share this account with a household member: you both see and manage the account and its envelopes, and each of you deposits your own paycheck.",
+    "chooseMember": "Choose at least one member to share the account with.",
+    "sharedBy": "Joint account shared by {name}. Only the owner can delete it or change who shares it.",
+    "sharedByOwner": "Joint account. Only the owner can delete it or change who shares it.",
+    "paycheckOf": "{name}’s paycheck"
   }
 }

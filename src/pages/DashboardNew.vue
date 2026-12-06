@@ -29,6 +29,8 @@ import { isBillPurpose } from '../utils/envelopes'
 import { isCreditAccount } from '../utils/accounts'
 import { FREE_TIER, hasFeature, planName } from '../utils/plans'
 import { serverErrorMessage } from '../utils/serverErrors'
+import { householdsAPI } from '../api/households'
+import { useAuth } from '../composables/useAuth'
 import PlanningCalendar from '../components/PlanningCalendar.vue'
 import '../styles/dashboard.css'
 
@@ -113,6 +115,43 @@ const accountSurpluses = computed(() => {
 const subscriptionFeatures = inject('subscriptionFeatures', ref({ tier: '', nameFr: '', nameEn: '', features: [] as string[] }))
 const canPlan = computed(() => hasFeature(subscriptionFeatures.value, 'Notifications'))
 
+// ---------- Joint accounts ----------
+// The other members of the household, by id: to share an account and to name who shares it or whose paycheck it is
+const { user, householdId } = useAuth()
+const householdMembers = ref<{ id: string; name: string }[]>([])
+const canShareAccounts = computed(() => hasFeature(subscriptionFeatures.value, 'Members'))
+const memberName = (id?: string | null) => householdMembers.value.find(m => m.id === id)?.name ?? ''
+
+const loadHouseholdMembers = async () => {
+  if (!householdId.value) return
+  try {
+    const { members } = await householdsAPI.getMembers(householdId.value)
+    householdMembers.value = members
+      .filter(m => m.id !== user.value?.id)
+      .map(m => ({ id: m.id, name: [m.firstName, m.lastName].filter(Boolean).join(' ').trim() || m.email }))
+  } catch (err) {
+    // Alone in the household, or the list could not be read: joint accounts are simply not offered
+    householdMembers.value = []
+  }
+}
+
+// What a card shows about a joint account: the co-holders for the owner, the owner for a co-holder
+const withJointInfo = (account: any) => {
+  const coHolders: string[] = account.coHolderUserIds ?? []
+  const sharedWithMe = !!account.ownerUserId && account.ownerUserId !== user.value?.id
+  const names = sharedWithMe
+    ? [memberName(account.ownerUserId)]
+    : coHolders.map(memberName)
+  return { ...account, isJoint: coHolders.length > 0, jointWith: names.filter(Boolean).join(', ') }
+}
+
+// The cards: accounts with their joint-account details, and jobs named after the other person when not the user's
+const accountCards = computed(() => accounts.value.map(withJointInfo))
+const jobCards = computed(() => jobs.value.map((job: any) => ({
+  ...job,
+  ownerName: job.ownerUserId && job.ownerUserId !== user.value?.id ? memberName(job.ownerUserId) : ''
+})))
+
 // Inputs for the calendar: bills with their schedule, and jobs with their last paycheck
 const calendarBills = computed(() =>
   envelopes.value
@@ -185,6 +224,13 @@ const openEditAccountModal = async (account: any) => {
   }
 }
 
+// Joint account: sent only when the owner could change the sharing (the form leaves it undefined otherwise) and it changed
+const saveCoHolders = async (accountId: string, before: string[], wanted?: string[]) => {
+  if (!wanted) return
+  const same = before.length === wanted.length && before.every(id => wanted.includes(id))
+  if (!same) await accountsApi.setCoHolders(accountId, wanted)
+}
+
 const handleAccountSave = async (accountData: any) => {
   showAccountModal.value = false
   try {
@@ -199,13 +245,17 @@ const handleAccountSave = async (accountData: any) => {
           : undefined
       }
       await accountsApi.updateAccount(selectedAccount.value.id, updateData)
+      await saveCoHolders(selectedAccount.value.id, selectedAccount.value.coHolderUserIds ?? [], accountData.coHolderUserIds)
     } else {
       // Create new
-      await accountsApi.createAccount(accountData)
+      const { data: created } = await accountsApi.createAccount(accountData)
+      await saveCoHolders(created.id, [], accountData.coHolderUserIds)
     }
     await loadDashboard()
   } catch (err) {
     console.error('Error saving account:', err)
+    // The account may have been saved before its sharing failed: show it as it is now
+    loadDashboard()
     reopenWithError(err, t('dashboard.errors.save'), () => (showAccountModal.value = true))
   }
 }
@@ -746,6 +796,7 @@ const handleAccountTransfer = async (payload: { toAccountId: string; amount: num
 }
 
 onMounted(() => {
+  loadHouseholdMembers()
   loadDashboard()
 })
 </script>
@@ -828,7 +879,7 @@ onMounted(() => {
 
         <div v-else class="accounts-list">
           <AccountCardContainer
-            v-for="account in accounts"
+            v-for="account in accountCards"
             :key="account.id"
             :account="account"
             :envelopes="getAccountEnvelopes(account.id)"
@@ -867,7 +918,7 @@ onMounted(() => {
 
         <div v-else class="jobs-grid">
           <JobCard
-            v-for="job in jobs"
+            v-for="job in jobCards"
             :key="job.id"
             :job="job"
             @edit="openEditJobModal($event)"
@@ -891,6 +942,9 @@ onMounted(() => {
       :isOpen="showAccountModal"
       :submitError="submitError"
       :account="selectedAccount"
+      :members="householdMembers"
+      :can-share="canShareAccounts"
+      :current-user-id="user?.id ?? ''"
       @close="showAccountModal = false"
       @save="handleAccountSave"
       @delete="handleAccountDelete"

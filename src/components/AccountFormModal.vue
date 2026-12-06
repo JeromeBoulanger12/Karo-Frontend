@@ -10,6 +10,15 @@ interface Account {
   type: string
   currency: string
   debt?: DebtTermsForm
+  ownerUserId?: string | null
+  // Joint account: the household members the owner shares it with
+  coHolderUserIds?: string[]
+}
+
+// A member of the household the owner can share an account with
+interface Member {
+  id: string
+  name: string
 }
 
 // Starting values for a new card. Payments are made by hand from the debt envelope, so the
@@ -24,10 +33,17 @@ const props = withDefaults(defineProps<{
   isOpen: boolean
   submitError?: string
   account?: Account | null
+  // The other members of the household, and whether the user's plan lets them share an account (Household)
+  members?: Member[]
+  canShare?: boolean
+  currentUserId?: string
 }>(), {
   isOpen: false,
   submitError: '',
-  account: null
+  account: null,
+  members: () => [],
+  canShare: false,
+  currentUserId: ''
 })
 
 const emit = defineEmits<{
@@ -72,6 +88,31 @@ const isCredit = computed(() => isCreditAccount(formData.value.type))
 
 const isEditing = computed(() => !!props.account?.id)
 
+// ---------- Joint account ----------
+// Only the owner shares an account (a new account is the user's). An account with no recorded owner cannot be shared.
+const isOwner = computed(() => !isEditing.value || (!!props.account?.ownerUserId && props.account.ownerUserId === props.currentUserId))
+// A co-holder: the account is someone else's, shared with the user. They manage it but do not delete it.
+const isCoHolder = computed(() => isEditing.value && !!props.account?.ownerUserId && props.account.ownerUserId !== props.currentUserId)
+const ownerName = computed(() => props.members.find(m => m.id === props.account?.ownerUserId)?.name ?? '')
+
+const jointChoice = ref<string[]>([])
+const isJoint = ref(false)
+watch(() => [props.account, props.isOpen], () => {
+  jointChoice.value = [...(props.account?.coHolderUserIds ?? [])]
+  isJoint.value = jointChoice.value.length > 0
+}, { immediate: true })
+
+// Shown to the owner when there is someone to share with; also without the plan if the account is already joint,
+// so it can be made personal again
+const showJoint = computed(() =>
+  isOwner.value && props.members.length > 0 && (props.canShare || (props.account?.coHolderUserIds?.length ?? 0) > 0))
+
+const toggleMember = (id: string) => {
+  jointChoice.value = jointChoice.value.includes(id)
+    ? jointChoice.value.filter(m => m !== id)
+    : [...jointChoice.value, id]
+}
+
 // Deleting is two steps: the warning only appears once the user asks for it
 const confirmingDelete = ref(false)
 
@@ -106,8 +147,16 @@ const handleSubmit = () => {
     }
   }
 
-  console.log('Submitting account form:', formData.value)
-  emit('save', formData.value)
+  if (showJoint.value && isJoint.value && jointChoice.value.length === 0) {
+    validationError.value = t('jointAccount.chooseMember')
+    return
+  }
+
+  emit('save', {
+    ...formData.value,
+    // Only when the owner could change it: undefined leaves the sharing as it is
+    coHolderUserIds: showJoint.value ? (isJoint.value ? jointChoice.value : []) : undefined
+  })
 }
 
 const handleClose = () => {
@@ -215,11 +264,34 @@ const currencies = [
             <input v-model.number="formData.debt.creditLimit" type="number" min="0" step="0.01" :placeholder="t('debtTerms.creditLimitPlaceholder')" />
           </div>
         </template>
+
+        <!-- Joint account: the owner shares it with household members, who then manage it too -->
+        <div v-if="showJoint" class="joint-panel">
+          <label class="joint-check">
+            <input v-model="isJoint" type="checkbox" />
+            <span>
+              <strong>{{ t('jointAccount.checkbox') }}</strong>
+              <small>{{ t('jointAccount.hint') }}</small>
+            </span>
+          </label>
+          <div v-if="isJoint" class="joint-members">
+            <label v-for="member in members" :key="member.id" class="joint-member">
+              <input type="checkbox" :checked="jointChoice.includes(member.id)" @change="toggleMember(member.id)" />
+              <span>{{ member.name }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- A co-holder: the account belongs to someone else -->
+        <p v-if="isCoHolder" class="joint-note">
+          <i class="mdi mdi-account-multiple"></i>
+          {{ ownerName ? t('jointAccount.sharedBy', { name: ownerName }) : t('jointAccount.sharedByOwner') }}
+        </p>
       </div>
 
         <p v-if="submitError" class="error-text">{{ submitError }}</p>
 
-      <div v-if="isEditing" class="delete-zone">
+      <div v-if="isEditing && !isCoHolder" class="delete-zone">
         <button v-if="!confirmingDelete" class="btn-danger" @click="confirmingDelete = true">
           {{ t('entityDelete.delete') }}
         </button>
@@ -263,6 +335,65 @@ const currencies = [
   margin: 0;
   font-size: var(--font-size-base);
   color: var(--text-primary);
+}
+
+.joint-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-50);
+}
+
+.joint-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  cursor: pointer;
+}
+
+.joint-check input,
+.joint-member input {
+  margin-top: 0.2rem;
+}
+
+.joint-check span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.joint-check small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.joint-members {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-left: 1.6rem;
+}
+
+.joint-member {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+}
+
+.joint-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--primary-soft);
+  color: #1e3a8a;
+  font-size: 0.875rem;
 }
 
 .delete-zone {
