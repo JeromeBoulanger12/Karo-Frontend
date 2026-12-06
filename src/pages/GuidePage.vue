@@ -62,7 +62,7 @@ const setLang = (value: 'fr' | 'en') => {
 
       <main class="body">
         <article class="lesson">
-          <!-- The animated video of the lesson (karo-videos), silent with captions -->
+          <!-- The animated video of the lesson (karo-videos), silent: the captions are on screen -->
           <video
             v-if="lesson.video"
             :key="`${lesson.slug}-${lang}`"
@@ -70,6 +70,7 @@ const setLang = (value: 'fr' | 'en') => {
             :src="`/videos/guide/${lesson.slug}-${lang}.mp4`"
             :poster="`/videos/guide/${lesson.slug}-${lang}.jpg`"
             controls
+            muted
             playsinline
             preload="metadata"
           ></video>
