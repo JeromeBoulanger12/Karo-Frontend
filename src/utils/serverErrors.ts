@@ -66,6 +66,12 @@ const KEYS: Record<string, string> = {
   'Balance history is not included in your plan': 'paidPlan',
   'Sharing envelopes with members requires the Family plan': 'householdPlan',
   'Adding members requires the Family plan': 'householdPlan',
+  'Sharing an account with members requires the Family plan': 'householdPlan',
+  // Joint accounts
+  'Only the account\'s owner can delete it': 'ownerOnlyDelete',
+  'Only the account\'s owner can share it': 'ownerOnlyShare',
+  'Only other members of the household can share the account': 'shareMembersOnly',
+  'The owner already has the account.': 'shareMembersOnly',
   'You already have a paid subscription. Change it from Manage my subscription.': 'alreadySubscribed',
   'This is already your plan.': 'alreadyYourPlan',
   'You have no paid subscription to manage.': 'noSubscription',

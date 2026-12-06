@@ -19,6 +19,9 @@ interface Account {
   latestBalance?: { amount?: number }
   latestSnapshot?: { amount?: { amount?: number } }
   creditLimit?: { amount: number; currency?: string } | null
+  // Joint account: shared with household members (jointWith names them)
+  isJoint?: boolean
+  jointWith?: string
 }
 
 const { t, locale } = useI18n()
@@ -204,7 +207,17 @@ const toggleExpand = () => {
           </div>
         </div>
         <div class="account-info-text">
-          <div class="account-name">{{ account.name }}</div>
+          <div class="account-name">
+            {{ account.name }}
+            <!-- Joint account: who shares it (the owner, for a co-holder; the co-holders, for the owner) -->
+            <span v-if="account.isJoint" class="badge-joint" :title="account.jointWith">
+              <i class="mdi mdi-account-multiple"></i>
+              {{ t('jointAccount.badge') }}
+            </span>
+          </div>
+          <div v-if="account.isJoint && account.jointWith" class="account-joint-with">
+            {{ t('jointAccount.with', { names: account.jointWith }) }}
+          </div>
           <div class="account-meta">
             <span><i class="mdi mdi-globe" style="font-size: 0.75rem;"></i> {{ account.currency || 'CAD' }}</span>
             <span>{{ typeLabel }}</span>
@@ -424,6 +437,28 @@ const toggleExpand = () => {
   font-weight: 800;
   letter-spacing: -0.01em;
   color: #ffffff;
+}
+
+.badge-joint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.account-joint-with {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .account-meta {

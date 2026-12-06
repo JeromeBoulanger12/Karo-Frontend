@@ -32,6 +32,8 @@ interface Job {
   nextPaydayDate?: string | null
   // Fixed paycheck deposited automatically on each payday; null when paychecks are entered by hand
   fixedAmount?: Money | null
+  // On a joint account, the other person who receives this paycheck (empty for the user's own)
+  ownerName?: string
 }
 
 const props = withDefaults(defineProps<{
@@ -132,6 +134,11 @@ const formatDate = (dateString: string | undefined) => {
         <span v-if="job.isMainJob" class="badge-main">
           <i class="mdi mdi-star"></i>
           {{ t('jobCard.badge.main') }}
+        </span>
+        <!-- On a joint account: the other person's paycheck -->
+        <span v-if="job.ownerName" class="badge-owner">
+          <i class="mdi mdi-account"></i>
+          {{ t('jointAccount.paycheckOf', { name: job.ownerName }) }}
         </span>
       </div>
       <div class="job-header-right">
@@ -338,6 +345,20 @@ const formatDate = (dateString: string | undefined) => {
 
 .badge-main i {
   font-size: 0.65rem;
+}
+
+.badge-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .job-frequency {
