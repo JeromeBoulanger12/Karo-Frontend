@@ -119,7 +119,7 @@
     </div>
 
     <!-- Invite Modal -->
-    <div v-if="showInviteModal" class="modal-overlay" @click="showInviteModal = false">
+    <div v-if="showInviteModal" class="modal-overlay" v-overlay-close="() => (showInviteModal = false)">
       <div class="modal" @click.stop>
         <div class="modal-header">
           <h2>{{ t('membersPage.header.invite') }}</h2>

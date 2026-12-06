@@ -151,7 +151,7 @@
     </div>
 
     <!-- Record or edit the facts -->
-    <div v-if="showForm" class="modal-overlay" @click.self="showForm = false">
+    <div v-if="showForm" class="modal-overlay" v-overlay-close="() => (showForm = false)">
       <form class="card modal" @submit.prevent="submitFacts">
         <h2>{{ editing ? t('privacyIncidents.detail.edit') : t('privacyIncidents.header.record') }}</h2>
 

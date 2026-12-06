@@ -43,7 +43,7 @@ const choose = (type: 'add' | 'pay' | 'transfer' | 'withdraw') => {
 </script>
 
 <template>
-  <div v-if="isOpen && envelope" class="modal-overlay" @click="handleClose">
+  <div v-if="isOpen && envelope" class="modal-overlay" v-overlay-close="handleClose">
     <div class="modal" @click.stop>
       <div class="modal-header">
         <h2>{{ envelope.name }}</h2>

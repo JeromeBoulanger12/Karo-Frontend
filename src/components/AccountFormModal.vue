@@ -186,7 +186,7 @@ const currencies = [
 </script>
 
 <template>
-  <div v-if="isOpen" class="modal-overlay" @click="handleClose">
+  <div v-if="isOpen" class="modal-overlay" v-overlay-close="handleClose">
     <div class="modal" @click.stop>
       <div class="modal-header">
         <h2>{{ isEditing ? t('accountForm.form.editTitle') : t('accountForm.form.addTitle') }}</h2>

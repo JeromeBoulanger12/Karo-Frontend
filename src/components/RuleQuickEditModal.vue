@@ -121,7 +121,7 @@ const handleSubmit = () => {
 </script>
 
 <template>
-  <div v-if="isOpen && rule" class="modal-overlay" @click="emit('close')">
+  <div v-if="isOpen && rule" class="modal-overlay" v-overlay-close="() => emit('close')">
     <div class="modal" @click.stop>
       <div class="modal-header">
         <h2>{{ rule.envelopeName }}</h2>

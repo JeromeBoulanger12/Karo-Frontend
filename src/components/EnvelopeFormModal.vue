@@ -531,7 +531,7 @@ const amountLine = computed(() => {
 </script>
 
 <template>
-  <div v-if="isOpen" class="modal-overlay" @click="handleClose">
+  <div v-if="isOpen" class="modal-overlay" v-overlay-close="handleClose">
     <div class="modal wizard" @click.stop>
       <div class="modal-header">
         <h2>{{ isEditing ? t('envelopeForm.title.edit') : t('envelopeForm.title.add') }}</h2>

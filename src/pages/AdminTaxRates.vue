@@ -87,7 +87,7 @@
     </div>
 
     <!-- Create/Edit Modal -->
-    <div v-if="showCreateModal || showEditModal" class="modal-overlay" @click="closeModal">
+    <div v-if="showCreateModal || showEditModal" class="modal-overlay" v-overlay-close="closeModal">
       <div class="modal-content" @click.stop>
         <div class="modal-header">
           <h2>{{ isEditing ? t('admin.edit_tax_rate') : t('admin.create_tax_rate') }}</h2>

@@ -189,7 +189,7 @@
     </div>
 
     <!-- User details (view) and subscription tier (edit) -->
-    <div v-if="selectedUser" class="modal-overlay" @click="closeUserModal">
+    <div v-if="selectedUser" class="modal-overlay" v-overlay-close="closeUserModal">
       <div class="modal" @click.stop>
         <div class="modal-header">
           <h2>{{ modalMode === 'edit' ? t('admin.editUser') : t('admin.userDetails') }}</h2>

@@ -93,7 +93,7 @@ const formatCurrency = (value: number) => {
 </script>
 
 <template>
-  <div v-if="isOpen" class="modal-overlay" @click="emit('close')">
+  <div v-if="isOpen" class="modal-overlay" v-overlay-close="() => emit('close')">
     <div class="modal" @click.stop>
       <div class="modal-header">
         <h2>{{ t('accountTransfer.title') }}</h2>
