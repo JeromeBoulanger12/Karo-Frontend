@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { createVuetify } from 'vuetify'
 import { createI18n } from 'vue-i18n'
 import { rememberReturnPath, takeReturnPath } from './composables/returnPath'
+import { overlayClose } from './directives/overlayClose'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import 'vuetify/styles'
@@ -252,6 +253,9 @@ const vuetify = createVuetify({
 })
 
 const app = createApp(App)
+
+// v-overlay-close on every modal backdrop: closes on a real click outside, not at the end of a text selection
+app.directive('overlay-close', overlayClose)
 
 app.config.globalProperties.$formatMoney = (amount: number | null | undefined) => {
   if (amount === null || amount === undefined) return ''

@@ -210,7 +210,7 @@
     </div>
 
     <!-- Create New Tier Modal -->
-    <div v-if="showCreateModal" class="modal-overlay" @click.self="showCreateModal = false">
+    <div v-if="showCreateModal" class="modal-overlay" v-overlay-close="() => (showCreateModal = false)">
       <div class="modal">
         <div class="modal-header">
           <h2>{{ t('admin.new_tier') }}</h2>

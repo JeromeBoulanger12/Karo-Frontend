@@ -339,7 +339,7 @@ const formatDelta = (delta: number | null) => {
 </script>
 
 <template>
-  <div v-if="isOpen && account" class="modal-overlay" @click="emit('close')">
+  <div v-if="isOpen && account" class="modal-overlay" v-overlay-close="() => emit('close')">
     <div class="modal" @click.stop>
       <div class="modal-header">
         <h2>{{ t('dashboard.balanceHistory.title', { name: account.name }) }}</h2>

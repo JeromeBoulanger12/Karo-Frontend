@@ -403,7 +403,7 @@ const confirmDeleteAccount = async () => {
 
     <!-- Delete confirmation dialog -->
     <!-- Shared modal look (styles/modal.css), with a rose header for a destructive action -->
-    <div v-if="showDeleteDialog" class="modal-overlay" @click.self="!deleting && (showDeleteDialog = false)">
+    <div v-if="showDeleteDialog" class="modal-overlay" v-overlay-close="() => !deleting && (showDeleteDialog = false)">
       <div class="modal modal-danger">
         <div class="modal-header">
           <h2>{{ t('profile.deleteAccountTitle') }}</h2>

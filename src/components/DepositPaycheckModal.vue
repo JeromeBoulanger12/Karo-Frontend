@@ -111,7 +111,7 @@ const handleClose = () => {
 </script>
 
 <template>
-  <div v-if="isOpen" class="modal-overlay" @click="handleClose">
+  <div v-if="isOpen" class="modal-overlay" v-overlay-close="handleClose">
     <div class="modal" @click.stop>
       <div class="modal-header">
         <h2>{{ t('paycheck.deposit.title') }}</h2>

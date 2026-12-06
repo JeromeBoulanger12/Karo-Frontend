@@ -147,7 +147,7 @@
     </div>
 
     <!-- Grant access: the same mechanism as the users page (tier, optional end date) -->
-    <div v-if="grant" class="modal-overlay" @click.self="grant = null">
+    <div v-if="grant" class="modal-overlay" v-overlay-close="() => (grant = null)">
       <div class="modal">
         <div class="modal-header">
           <h2>{{ grant.sub ? (grant.sub.displayName || grant.sub.email) : t('adminSubs.grantAccess') }}</h2>
