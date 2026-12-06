@@ -50,7 +50,8 @@ const loadUserPreferences = async () => {
 const isAdmin = computed(() => platformAdmin.value === true)
 
 // The landing and legal pages (guests) have their own navbar, so the app bar is hidden there to avoid two stacked bars
-const showAppBar = computed(() => !!user.value || !['/', '/confidentialite', '/conditions'].includes(route.path))
+const showAppBar = computed(() =>
+  !!user.value || !(['/', '/confidentialite', '/conditions', '/guide'].includes(route.path) || route.path.startsWith('/guide/')))
 
 const loadFeatures = async () => {
   try {
@@ -288,6 +289,17 @@ const notificationIcon = (item) => ({
           {{ t('common.household') }}
         </v-btn>
 
+        <!-- The budgeting guide: short lessons with Karo's own examples -->
+        <v-btn
+          to="/guide"
+          :active="route.path.startsWith('/guide')"
+          variant="text"
+          prepend-icon="mdi-school-outline"
+          class="nav-btn"
+        >
+          {{ t('guide.nav') }}
+        </v-btn>
+
         <v-btn
           to="/feedback"
           :active="route.path === '/feedback'"
@@ -407,6 +419,12 @@ const notificationIcon = (item) => ({
               <v-icon>mdi-home-group</v-icon>
             </template>
             <v-list-item-title>{{ t('common.household') }}</v-list-item-title>
+          </v-list-item>
+          <v-list-item to="/guide" @click="drawer = false">
+            <template #prepend>
+              <v-icon>mdi-school-outline</v-icon>
+            </template>
+            <v-list-item-title>{{ t('guide.nav') }}</v-list-item-title>
           </v-list-item>
           <v-list-item to="/feedback" @click="drawer = false">
             <template #prepend>

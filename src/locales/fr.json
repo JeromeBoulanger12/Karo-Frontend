@@ -186,6 +186,13 @@
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d’utilisation",
       "hosted": "Fait au Québec"
+    },
+    "guide": {
+      "kicker": "Apprendre",
+      "title": "Jamais fait de budget ?",
+      "title_hl": "On t’explique.",
+      "lead": "De courtes leçons, avec des exemples chiffrés tirés de Karo : les enveloppes, la paie, les factures, les objectifs… et le budget en couple.",
+      "all": "Voir les {count} leçons"
     }
   },
   "passwordReset": {
@@ -2263,7 +2270,7 @@
     "paymentOverBill": "Le montant dépasse ce qui reste à payer sur la facture.",
     "billNothingToPay": "Cette facture n’a rien à payer pour le moment.",
     "paymentOverDebt": "Le montant dépasse ce qui est dû sur cette dette.",
-    "debtNoWithdraw": "On ne retire pas d’argent d’une enveloppe de dette : utilise « Payer la carte ».",
+    "debtNoWithdraw": "On ne retire pas d’argent d’une enveloppe de dette : utilise « Payer la dette ».",
     "amountPositive": "Le montant doit être plus grand que 0.",
     "billOnly": "Seule une facture peut faire ça.",
     "colour": "Cette couleur n’est pas valide.",
@@ -2364,5 +2371,24 @@
     "applied": "C’est fait : les factures du compte sont maintenant partagées.",
     "loadFailed": "Impossible de charger le partage des factures.",
     "applyFailed": "Impossible d’appliquer le partage. Réessaie dans un instant."
+  },
+  "guide": {
+    "nav": "Guide",
+    "eyebrow": "Guide du budget",
+    "title": "Apprendre à faire un budget",
+    "summary": "Sept courtes leçons pour comprendre les bases, avec des exemples tirés de Karo. Aucune connaissance en finances nécessaire.",
+    "allLessons": "Toutes les leçons",
+    "lessonOf": "Leçon {number} sur {total}",
+    "lessonNumber": "Leçon {number}",
+    "minutes": "{minutes} min de lecture",
+    "read": "Lire la leçon",
+    "remember": "À retenir",
+    "inKaro": "Dans Karo",
+    "startFree": "Essayer Karo gratuitement",
+    "openDashboard": "Ouvrir mon tableau de bord",
+    "previous": "Leçon précédente",
+    "next": "Leçon suivante",
+    "notFound": "Cette leçon n’existe pas. Voici toutes les leçons du guide.",
+    "gettingStartedLink": "Nouveau au budget ? Lis le guide"
   }
 }

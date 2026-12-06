@@ -95,6 +95,7 @@ const visible = computed(() => !dismissed.value && doneCount.value < items.value
     </ol>
 
     <footer>
+      <router-link to="/guide" class="link">{{ t('guide.gettingStartedLink') }}</router-link>
       <router-link to="/faq" class="link">{{ t('faq.link') }}</router-link>
       <button type="button" class="link" @click="dismiss">{{ t('gettingStarted.dismiss') }}</button>
     </footer>

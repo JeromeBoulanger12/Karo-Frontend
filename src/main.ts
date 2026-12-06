@@ -32,6 +32,7 @@ import PendingInvitations from './pages/PendingInvitations.vue'
 import DashboardNew from './pages/DashboardNew.vue'
 import Faq from './pages/Faq.vue'
 import LegalPage from './pages/LegalPage.vue'
+import GuidePage from './pages/GuidePage.vue'
 import AdminDashboard from './pages/AdminDashboard.vue'
 import AdminPanel from './pages/AdminPanel.vue'
 import AdminSettings from './pages/AdminSettings.vue'
@@ -57,6 +58,9 @@ const routes = [
   { path: '/checkout', component: CheckoutPage, name: 'Checkout' },
   { path: '/confidentialite', component: LegalPage, props: { document: 'privacy' } },
   { path: '/conditions', component: LegalPage, props: { document: 'terms' } },
+  // The budgeting guide: public, so it can be read before signing up and found by search engines
+  { path: '/guide', component: GuidePage },
+  { path: '/guide/:slug', component: GuidePage },
 
   // Main app routes
   { path: '/dashboard', component: DashboardNew },
@@ -146,8 +150,8 @@ router.beforeEach(async (to, from) => {
   }
 
   // The recovery link opens a session: the reset page shows its form signed in or not.
-  // The privacy policy and terms must be readable by everyone, before and after signing up.
-  if (['/reset-password', '/confidentialite', '/conditions'].includes(to.path)) {
+  // The privacy policy, the terms and the budgeting guide must be readable by everyone, before and after signing up.
+  if (['/reset-password', '/confidentialite', '/conditions', '/guide'].includes(to.path) || to.path.startsWith('/guide/')) {
     return true
   }
 
