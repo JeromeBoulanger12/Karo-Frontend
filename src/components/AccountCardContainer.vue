@@ -62,6 +62,8 @@ const emit = defineEmits<{
   'edit-balance': [account: Account]
   'transfer-account': [account: Account]
   'view-history': [account: Account]
+  // Joint account: how its bills are shared between the two people
+  'cost-sharing': [account: Account]
   'reorder-envelopes': [accountId: string, envelopeIds: string[]]
 }>()
 
@@ -269,6 +271,9 @@ const toggleExpand = () => {
               </button>
               <button v-if="canShowHistory" type="button" @click="closeMenu($event); emit('view-history', account)">
                 <i class="mdi mdi-history"></i> {{ t('dashboard.account.history') }}
+              </button>
+              <button v-if="account.isJoint" type="button" @click="closeMenu($event); emit('cost-sharing', account)">
+                <i class="mdi mdi-scale-balance"></i> {{ t('costSharing.menu') }}
               </button>
             </div>
           </details>

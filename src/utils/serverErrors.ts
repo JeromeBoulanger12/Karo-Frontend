@@ -72,6 +72,13 @@ const KEYS: Record<string, string> = {
   'Only the account\'s owner can share it': 'ownerOnlyShare',
   'Only other members of the household can share the account': 'shareMembersOnly',
   'The owner already has the account.': 'shareMembersOnly',
+  // Bill sharing on a joint account
+  'The shares of a bill add up to more than 100 %.': 'billPartsOver',
+  'Only a joint account can share its bills.': 'jointOnly',
+  'The parts must add up to 100 %.': 'splitHundred',
+  'Only the people who share the account can take part of its bills.': 'splitPeople',
+  'Each part must be between 0 and 100 %.': 'splitRange',
+  'Each person who pays a part needs a job paid into the account.': 'splitNeedsPaycheck',
   'You already have a paid subscription. Change it from Manage my subscription.': 'alreadySubscribed',
   'This is already your plan.': 'alreadyYourPlan',
   'You have no paid subscription to manage.': 'noSubscription',

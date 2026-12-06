@@ -316,19 +316,34 @@ const defaultPlanId = () => {
   return (free.find((plan: any) => plan.isMainJob) ?? free[0])?.id ?? null
 }
 
+// A bill split between paychecks (joint account): every line is a bill share, each paying its part of the bill
+const isSharedBill = computed(() =>
+  formData.value.planRules.length > 0 && formData.value.planRules.every(line => line.allocationType === 'BillProrated'))
+
 const addPlanRule = () => {
-  // A second paycheck can only add a fixed amount or a percentage: a computed share must be the only source
-  const type = formData.value.planRules.length === 0 ? recommendedType.value : 'FixedAmount'
+  // A second paycheck adds a fixed amount or a percentage; a computed share must be the only source, except a bill
+  // share, which a second paycheck can split (each pays a part of the bill)
+  const type = formData.value.planRules.length === 0 ? recommendedType.value
+    : isSharedBill.value ? 'BillProrated'
+      : 'FixedAmount'
   formData.value.planRules.push({ planId: defaultPlanId(), allocationType: type, fixedAmount: null, percentage: null })
 }
 
 const removePlanRule = (index: number) => {
   formData.value.planRules.splice(index, 1)
+  // A bill share left alone pays the whole bill again
+  if (formData.value.planRules.length === 1 && formData.value.planRules[0].allocationType === 'BillProrated')
+    formData.value.planRules[0].percentage = null
 }
 
 const canAddAnotherPlan = computed(() =>
-  formData.value.planRules.length < props.plans.length && !formData.value.planRules.some(line => isExclusive(line.allocationType))
+  formData.value.planRules.length < props.plans.length &&
+  (isSharedBill.value || !formData.value.planRules.some(line => isExclusive(line.allocationType)))
 )
+
+// The types a line can take: the first any; the others a fixed amount or a percentage, or a bill share to split a bill
+const typesForLine = (index: number) =>
+  allocationTypes.value.filter(type => index === 0 || !isExclusive(type) || (type === 'BillProrated' && isSharedBill.value))
 
 // A new envelope gets the main job with the recommended share the first time the step opens
 const fundingPrepared = ref(false)
@@ -380,8 +395,14 @@ const validateStep = (step: StepId): string => {
     const lines = f.planRules
     if (lines.some(line => !line.planId)) return t('envelopeForm.errors.planRequired')
     if (new Set(lines.map(line => line.planId)).size !== lines.length) return t('envelopeForm.errors.duplicatePlan')
-    // A bill share, goal share or automatic withdrawal is computed from the whole target: it cannot share the envelope
-    if (lines.some(line => isExclusive(line.allocationType)) && lines.length > 1) return t('envelopeForm.errors.exclusivePlan')
+    // A bill share, goal share or automatic withdrawal is computed from the whole target: it cannot share the envelope,
+    // except bill shares splitting a bill, each with its part (100 % in all at most)
+    if (lines.length > 1 && isSharedBill.value) {
+      if (lines.some(line => !(line.percentage && line.percentage > 0 && line.percentage <= 100))) return t('envelopeForm.errors.billPartRequired')
+      if (lines.reduce((sum, line) => sum + Number(line.percentage), 0) > 100) return t('envelopeForm.errors.billPartsOver')
+    } else if (lines.some(line => isExclusive(line.allocationType)) && lines.length > 1) {
+      return t('envelopeForm.errors.exclusivePlan')
+    }
     for (const line of lines) {
       if (line.allocationType === 'BillProrated' && !hasBillSchedule.value) return t('envelopes.form.errorBillOnly')
       if (line.allocationType === 'GoalProrated') {
@@ -487,7 +508,9 @@ const fundLines = computed(() =>
       ? money(line.fixedAmount)
       : line.allocationType === 'Percentage'
         ? `${line.percentage ?? 0} %`
-        : t(`envelopeWizard.fund.types.${line.allocationType}.short`)
+        : line.allocationType === 'BillProrated' && line.percentage
+          ? t('envelopeWizard.fund.billPart', { percent: line.percentage })
+          : t(`envelopeWizard.fund.types.${line.allocationType}.short`)
     return t('envelopeWizard.review.fundLine', { plan: planName(line.planId), how })
   })
 )
@@ -771,7 +794,7 @@ const amountLine = computed(() => {
               <span class="field-label">{{ t('envelopeWizard.fund.howMuch') }}</span>
               <div class="options">
                 <label
-                  v-for="type in allocationTypes.filter(type => index === 0 || !isExclusive(type))"
+                  v-for="type in typesForLine(index)"
                   :key="type"
                   class="option"
                   :class="{ selected: line.allocationType === type }"
@@ -788,6 +811,10 @@ const amountLine = computed(() => {
                     </span>
                     <span v-if="type === 'Percentage' && line.allocationType === 'Percentage'" class="money-input small">
                       <input v-model.number="line.percentage" type="number" step="0.01" min="0" max="100" placeholder="0" /><span>%</span>
+                    </span>
+                    <!-- A bill split between paychecks: the part of the bill this paycheck pays -->
+                    <span v-if="type === 'BillProrated' && line.allocationType === 'BillProrated' && formData.planRules.length > 1" class="money-input small">
+                      <input v-model.number="line.percentage" type="number" step="0.1" min="0" max="100" placeholder="0" /><span>{{ t('envelopeWizard.fund.ofTheBill') }}</span>
                     </span>
                   </span>
                 </label>

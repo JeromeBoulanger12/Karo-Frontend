@@ -1377,7 +1377,9 @@
       "biWeeklyDateRequired": "A first payment date is required for a bi-weekly schedule",
       "debtCardRequired": "The card to repay is required for a debt envelope",
       "withdrawalFrequencyRequired": "The withdrawal frequency is required",
-      "billAmountRequired": "Enter the bill amount."
+      "billAmountRequired": "Enter the bill amount.",
+      "billPartRequired": "Enter the part of the bill each paycheck pays.",
+      "billPartsOver": "The parts of the bill add up to more than 100 %."
     },
     "name": {
       "label": "Envelope name *",
@@ -2123,7 +2125,9 @@
           "text": "A share of each paycheck, based on its amount.",
           "short": "percentage"
         }
-      }
+      },
+      "billPart": "{percent} % of the bill",
+      "ofTheBill": "% of the bill"
     },
     "review": {
       "question": "All good?",
@@ -2197,7 +2201,13 @@
     "removeOwner": "The owner cannot be removed from the household.",
     "ownerOnlyDelete": "Only the account’s owner can delete it.",
     "ownerOnlyShare": "Only the account’s owner can share it.",
-    "shareMembersOnly": "The account can only be shared with the other members of the household."
+    "shareMembersOnly": "The account can only be shared with the other members of the household.",
+    "billPartsOver": "The parts of the bill add up to more than 100 %.",
+    "jointOnly": "Only a joint account shares its bills.",
+    "splitHundred": "The parts must add up to 100 %.",
+    "splitPeople": "Only the people who share the account can pay a part.",
+    "splitRange": "Each part must be between 0 and 100 %.",
+    "splitNeedsPaycheck": "Each person who pays a part needs a paycheck deposited into the account."
   },
   "jointAccount": {
     "badge": "Joint",
@@ -2208,5 +2218,48 @@
     "sharedBy": "Joint account shared by {name}. Only the owner can delete it or change who shares it.",
     "sharedByOwner": "Joint account. Only the owner can delete it or change who shares it.",
     "paycheckOf": "{name}’s paycheck"
+  },
+  "costSharing": {
+    "menu": "Bill sharing",
+    "title": "Bill sharing · {account}",
+    "close": "Close",
+    "you": "You",
+    "member": "Member",
+    "intro": "Each person pays a part of the account’s bills. Karo suggests a part based on each person’s income: whoever earns less pays less.",
+    "billsTotal": "No bill on this account | 1 bill · {amount} a month | {count} bills · {amount} a month",
+    "person": "Person",
+    "income": "Yearly income",
+    "current": "Current part",
+    "paid": "Paid (90 days)",
+    "source": {
+      "FixedPay": "From the fixed pay",
+      "RecentPaychecks": "From the last 90 days of paychecks",
+      "Unknown": "Unknown: enter it for the calculation"
+    },
+    "how": "How to share?",
+    "modes": {
+      "proportional": {
+        "title": "By income (recommended)",
+        "text": "Each person pays in proportion to what they earn. Correct an income if needed, for example if someone deposits only part of their pay."
+      },
+      "equal": {
+        "title": "Half and half",
+        "text": "Each person pays the same part, whatever their income."
+      },
+      "custom": {
+        "title": "Custom",
+        "text": "Choose each person’s part yourself."
+      }
+    },
+    "perMonth": "≈ {amount} a month",
+    "notHundred": "The parts must add up to 100 % (now: {total} %).",
+    "noBills": "This account has no bill to share yet.",
+    "noPaycheck": "{name} has no paycheck deposited into this account: add their job before giving them a part.",
+    "applyHint": "“Apply” sets every bill of the account to this split: each paycheck pays its part of what the bill still needs. The other sources of these bills are removed.",
+    "apply": "Apply",
+    "confirm": "Apply this split to {count} bill(s)?\n{split}",
+    "applied": "Done: the account’s bills are now shared.",
+    "loadFailed": "Could not load the bill sharing.",
+    "applyFailed": "Could not apply the split. Try again in a moment."
   }
 }
