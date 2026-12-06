@@ -11,6 +11,12 @@
       </button>
     </div>
 
+    <!-- After a deletion: whether the email to the person left -->
+    <p v-if="notice" class="admin-notice" role="status">
+      <i class="mdi mdi-check-circle"></i> {{ notice }}
+      <button type="button" class="notice-close" :aria-label="t('common.cancel')" @click="notice = ''"><i class="mdi mdi-close"></i></button>
+    </p>
+
     <div v-if="loading" class="loading">
       {{ t('common.loading') }}
     </div>
@@ -224,6 +230,34 @@
             </div>
           </template>
 
+          <!-- Deleting the account: the same as when the user deletes it, then an email tells them.
+               Not for an administrator (the server refuses too) -->
+          <div v-if="selectedUser.role !== 'Admin'" class="delete-user-zone">
+            <button v-if="!confirmingDelete" type="button" class="btn-danger" :disabled="saving" @click="startDelete">
+              <i class="mdi mdi-account-remove-outline"></i> {{ t('admin.deleteUser.button') }}
+            </button>
+            <template v-else>
+              <p class="delete-user-warning">{{ t('admin.deleteUser.warning') }}</p>
+              <label class="form-group">
+                <span>{{ t('admin.deleteUser.confirmLabel', { email: selectedUser.email }) }}</span>
+                <input v-model="deleteConfirmEmail" type="email" autocomplete="off" :placeholder="selectedUser.email" />
+              </label>
+              <div class="delete-user-actions">
+                <button
+                  type="button"
+                  class="btn-danger"
+                  :disabled="saving || deleteConfirmEmail.trim().toLowerCase() !== String(selectedUser.email).toLowerCase()"
+                  @click="deleteUser(selectedUser)"
+                >
+                  {{ saving ? t('admin.deleteUser.deleting') : t('admin.deleteUser.confirmButton') }}
+                </button>
+                <button type="button" class="btn-secondary" :disabled="saving" @click="confirmingDelete = false">
+                  {{ t('common.cancel') }}
+                </button>
+              </div>
+            </template>
+          </div>
+
           <p v-if="modalError" class="error-text">{{ modalError }}</p>
         </div>
 
@@ -379,7 +413,56 @@ const saving = ref(false)
 const modalError = ref('')
 const todayIso = new Date().toISOString().slice(0, 10)
 
+// Deleting the account: two steps, the admin types the user's email to confirm
+const confirmingDelete = ref(false)
+const deleteConfirmEmail = ref('')
+const notice = ref('')
+
+const startDelete = () => {
+  confirmingDelete.value = true
+  deleteConfirmEmail.value = ''
+  modalError.value = ''
+}
+
+// The server's refusal codes, in the admin's language
+const deleteErrorMessage = (code?: string) => {
+  const known = ['cannot_delete_self', 'cannot_delete_admin', 'confirmation_mismatch', 'billing_cancel_failed', 'auth_not_configured', 'auth_identity_not_removed', 'user_not_found']
+  return code && known.includes(code) ? t(`admin.deleteUser.errors.${code}`) : t('admin.deleteUser.errors.generic')
+}
+
+const deleteUser = async (user: any) => {
+  saving.value = true
+  modalError.value = ''
+  try {
+    const response = await fetch(apiUrl(`/admin/users/${user.id}`), {
+      method: 'DELETE',
+      headers: {
+        'Authorization': `Bearer ${localStorage.getItem('token')}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ confirmEmail: deleteConfirmEmail.value.trim() })
+    })
+    const body = await response.json().catch(() => null)
+    if (!response.ok) {
+      modalError.value = deleteErrorMessage(body?.error)
+      return
+    }
+    users.value = users.value.filter(u => u.id !== user.id)
+    notice.value = body?.emailSent
+      ? t('admin.deleteUser.done', { email: user.email })
+      : t('admin.deleteUser.doneNoEmail', { email: user.email })
+    selectedUser.value = null
+  } catch (error) {
+    console.error('Error deleting user:', error)
+    modalError.value = t('admin.deleteUser.errors.generic')
+  } finally {
+    saving.value = false
+  }
+}
+
 const openUserModal = (user: any, mode: 'view' | 'edit') => {
+  confirmingDelete.value = false
+  deleteConfirmEmail.value = ''
   selectedUser.value = user
   modalMode.value = mode
   editTier.value = user.subscriptionTier
@@ -519,6 +602,52 @@ const saveUserTier = async () => {
   outline: none;
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Deleting an account */
+
+.admin-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 600;
+}
+
+.notice-close {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.delete-user-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.delete-user-zone > .btn-danger {
+  align-self: flex-start;
+}
+
+.delete-user-warning {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.delete-user-actions {
+  display: flex;
+  gap: 0.75rem;
 }
 
 /* Table */

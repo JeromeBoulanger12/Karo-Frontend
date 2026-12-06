@@ -1128,7 +1128,26 @@
     "member_tier_none": "None",
     "plan_options": "Options",
     "plan_identity": "Name and rank",
-    "plan_save_failed": "The change was not saved: {error}"
+    "plan_save_failed": "The change was not saved: {error}",
+    "deleteUser": {
+      "button": "Delete the account",
+      "warning": "The account and all its data will be deleted for good, as if the person deleted it themselves: their paid subscription is cancelled, and in a shared household only their own data is removed. They will get an email saying their account was deleted.",
+      "confirmLabel": "To confirm, type the account’s email: {email}",
+      "confirmButton": "Delete for good",
+      "deleting": "Deleting…",
+      "done": "The account {email} is deleted and the person got the email.",
+      "doneNoEmail": "The account {email} is deleted, but the email could not be sent (see Admin → Emails).",
+      "errors": {
+        "cannot_delete_self": "To delete your own account, use your profile.",
+        "cannot_delete_admin": "An administrator’s account cannot be deleted here.",
+        "confirmation_mismatch": "The email typed does not match the account.",
+        "billing_cancel_failed": "Stripe could not cancel the subscription: nothing was deleted. Try again in a moment.",
+        "auth_not_configured": "Account deletion is not configured on the server.",
+        "auth_identity_not_removed": "The data is deleted, but the sign-in identity is still in Supabase: delete it in the Supabase console (Authentication → Users).",
+        "user_not_found": "This account no longer exists.",
+        "generic": "The deletion did not work. Try again in a moment."
+      }
+    }
   },
   "members": {
     "title": "Members Management",

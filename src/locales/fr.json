@@ -1212,7 +1212,26 @@
     "member_tier_none": "Aucun",
     "plan_options": "Options",
     "plan_identity": "Nom et rang",
-    "plan_save_failed": "La modification n’a pas été enregistrée : {error}"
+    "plan_save_failed": "La modification n’a pas été enregistrée : {error}",
+    "deleteUser": {
+      "button": "Supprimer le compte",
+      "warning": "Le compte et toutes ses données seront supprimés pour de bon, comme si la personne le supprimait elle-même : son abonnement payant est annulé, et dans un foyer partagé, seules ses données à elle sont retirées. Elle recevra un courriel l’avertissant que son compte a été supprimé.",
+      "confirmLabel": "Pour confirmer, tape le courriel du compte : {email}",
+      "confirmButton": "Supprimer définitivement",
+      "deleting": "Suppression…",
+      "done": "Le compte {email} est supprimé et la personne a reçu le courriel.",
+      "doneNoEmail": "Le compte {email} est supprimé, mais le courriel n’a pas pu partir (voir Admin → Courriels).",
+      "errors": {
+        "cannot_delete_self": "Pour supprimer ton propre compte, passe par ton profil.",
+        "cannot_delete_admin": "Le compte d’un administrateur ne peut pas être supprimé ici.",
+        "confirmation_mismatch": "Le courriel tapé ne correspond pas au compte.",
+        "billing_cancel_failed": "Stripe n’a pas pu annuler l’abonnement : rien n’a été supprimé. Réessaie dans un instant.",
+        "auth_not_configured": "La suppression de comptes n’est pas configurée sur le serveur.",
+        "auth_identity_not_removed": "Les données sont supprimées, mais l’identité de connexion reste dans Supabase : supprime-la dans la console Supabase (Authentication → Users).",
+        "user_not_found": "Ce compte n’existe plus.",
+        "generic": "La suppression n’a pas fonctionné. Réessaie dans un instant."
+      }
+    }
   },
   "members": {
     "title": "Gestion des membres",
