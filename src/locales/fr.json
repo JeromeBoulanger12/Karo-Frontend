@@ -1573,10 +1573,21 @@
   "invitations": {
     "pending": {
       "title": "Invitations en attente",
+      "subtitle": "Rejoins le foyer de quelqu’un pour partager vos enveloppes.",
       "empty": "Aucune invitation en attente",
-      "invitedBy": "Invité par:",
+      "invitedBy": "Invité par :",
+      "joinTitle": "{name} t’invite à rejoindre son foyer",
+      "sentOn": "Envoyée le {date}",
+      "hint": "En acceptant, tu profites du forfait du foyer et tu vois les enveloppes partagées.",
       "reject": "Refuser",
-      "accept": "Accepter"
+      "accept": "Accepter",
+      "acceptConfirm": "Rejoindre le foyer de {name} ?",
+      "declineConfirm": "Refuser l’invitation de {name} ?",
+      "declined": "Invitation refusée.",
+      "toDashboard": "Retour au tableau de bord",
+      "loadFailed": "Impossible de charger tes invitations. Réessaie dans un instant.",
+      "acceptFailed": "Impossible d’accepter l’invitation. Réessaie dans un instant.",
+      "declineFailed": "Impossible de refuser l’invitation. Réessaie dans un instant."
     },
     "invite": {
       "title": "Inviter quelqu'un",
@@ -1585,6 +1596,11 @@
       "emailPlaceholder": "nom@exemple.com",
       "submit": "Envoyer l'invitation",
       "back": "Retour au ménage"
+    },
+    "banner": {
+      "title": "{name} t’invite à rejoindre son foyer",
+      "titleMany": "Tu as {count} invitations à rejoindre un foyer",
+      "action": "Voir l’invitation"
     }
   },
   "jobCard": {

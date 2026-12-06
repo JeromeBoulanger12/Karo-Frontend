@@ -23,6 +23,8 @@ export interface PendingInvitationForUser {
   id: string
   householdId: string
   invitedByEmail: string
+  // Empty when the inviter has no display name
+  invitedByName?: string
   createdAt: string
 }
 
@@ -61,5 +63,10 @@ export const householdsAPI = {
   async acceptInvitation(invitationId: string): Promise<{ message: string; householdId: string }> {
     const response = await client.post(`/households/invitations/${invitationId}/accept`)
     return response.data
+  },
+
+  // Decline invitation: it is removed, the household no longer lists it
+  async declineInvitation(invitationId: string): Promise<void> {
+    await client.post(`/households/invitations/${invitationId}/decline`)
   }
 }

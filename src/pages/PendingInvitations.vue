@@ -1,103 +1,198 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import client from '../api/client'
+import KButton from '../components/KButton.vue'
+import { householdsAPI, type PendingInvitationForUser } from '../api/households'
 
-const { t } = useI18n()
-const router = useRouter()
+const { t, locale } = useI18n()
 
-const invitations = ref([])
-const loading = ref(false)
-const error = ref(null)
+const invitations = ref<PendingInvitationForUser[]>([])
+const loading = ref(true)
+const busyId = ref<string | null>(null)
+const error = ref<string | null>(null)
+const notice = ref<string | null>(null)
+
+const inviterOf = (invitation: PendingInvitationForUser) => invitation.invitedByName || invitation.invitedByEmail
+const formatDate = (value: string) => new Date(value).toLocaleDateString(locale.value)
 
 const loadInvitations = async () => {
   loading.value = true
   error.value = null
-
   try {
-    const response = await client.get('/households/invitations/pending')
-    invitations.value = response.data
+    invitations.value = await householdsAPI.getPendingInvitations()
   } catch (err) {
-    error.value = err.message
     console.error('Error loading invitations:', err)
+    error.value = t('invitations.pending.loadFailed')
   } finally {
     loading.value = false
   }
 }
 
-const acceptInvitation = async (invitationId) => {
+const acceptInvitation = async (invitation: PendingInvitationForUser) => {
+  if (!confirm(t('invitations.pending.acceptConfirm', { name: inviterOf(invitation) }))) return
+  busyId.value = invitation.id
+  error.value = null
   try {
-    await client.post(`/households/invitations/${invitationId}/accept`)
-    await loadInvitations()
-    await router.push('/dashboard')
+    const result = await householdsAPI.acceptInvitation(invitation.id)
+    if (result.householdId) localStorage.setItem('householdId', result.householdId)
+    // A full reload: the household, the plan badge and the features all change with the new household
+    window.location.assign(`${import.meta.env.BASE_URL}dashboard`)
   } catch (err) {
-    error.value = err.message
     console.error('Error accepting invitation:', err)
+    error.value = t('invitations.pending.acceptFailed')
+    busyId.value = null
   }
 }
 
-const rejectInvitation = async (invitationId) => {
-  // TODO: implement reject endpoint
-  console.log('Reject invitation:', invitationId)
+const declineInvitation = async (invitation: PendingInvitationForUser) => {
+  if (!confirm(t('invitations.pending.declineConfirm', { name: inviterOf(invitation) }))) return
+  busyId.value = invitation.id
+  error.value = null
+  try {
+    await householdsAPI.declineInvitation(invitation.id)
+    invitations.value = invitations.value.filter(i => i.id !== invitation.id)
+    notice.value = t('invitations.pending.declined')
+  } catch (err) {
+    console.error('Error declining invitation:', err)
+    error.value = t('invitations.pending.declineFailed')
+  } finally {
+    busyId.value = null
+  }
 }
 
-onMounted(() => {
-  loadInvitations()
-})
+onMounted(loadInvitations)
 </script>
 
 <template>
-  <v-container class="py-4">
-    <h1 class="text-h4 mb-4">{{ t('invitations.pending.title') }}</h1>
+  <div class="invitations-page">
+    <header class="page-header">
+      <div>
+        <h1>{{ t('invitations.pending.title') }}</h1>
+        <p>{{ t('invitations.pending.subtitle') }}</p>
+      </div>
+    </header>
 
-    <v-alert v-if="error" type="error" class="mb-4">
+    <div v-if="error" class="message is-error">
+      <i class="mdi mdi-alert-circle"></i>
       {{ error }}
-    </v-alert>
+    </div>
+    <div v-if="notice" class="message is-success">
+      <i class="mdi mdi-check-circle"></i>
+      {{ notice }}
+    </div>
 
-    <v-progress-linear v-if="loading" indeterminate></v-progress-linear>
+    <div v-if="loading" class="empty-state">
+      <p>{{ t('common.loading') }}</p>
+    </div>
 
-    <v-card v-if="!loading && invitations.length === 0" class="text-center py-8">
-      <v-card-text>
-        <p class="text-subtitle1">{{ t('invitations.pending.empty') }}</p>
-      </v-card-text>
-    </v-card>
+    <div v-else-if="invitations.length === 0" class="empty-state">
+      <i class="mdi mdi-email-open-outline"></i>
+      <p>{{ t('invitations.pending.empty') }}</p>
+      <KButton to="/dashboard" variant="secondary">{{ t('invitations.pending.toDashboard') }}</KButton>
+    </div>
 
-    <v-row v-else>
-      <v-col
-        v-for="invitation in invitations"
-        :key="invitation.id"
-        cols="12"
-        sm="6"
-        md="4"
-      >
-        <v-card>
-          <v-card-text>
-            <p class="text-subtitle2 mb-2">{{ t('invitations.pending.invitedBy') }}</p>
-            <p class="text-body2 mb-4">{{ invitation.invitedByEmail }}</p>
-            <p class="text-caption text-grey">{{ new Date(invitation.createdAt).toLocaleDateString() }}</p>
-          </v-card-text>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn
-              color="error"
-              variant="text"
-              size="small"
-              @click="rejectInvitation(invitation.id)"
-            >
-              {{ t('invitations.pending.reject') }}
-            </v-btn>
-            <v-btn
-              color="primary"
-              variant="flat"
-              size="small"
-              @click="acceptInvitation(invitation.id)"
-            >
-              {{ t('invitations.pending.accept') }}
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-col>
-    </v-row>
-  </v-container>
+    <div v-else class="invitation-list">
+      <article v-for="invitation in invitations" :key="invitation.id" class="card invitation-card">
+        <div class="invitation-icon"><i class="mdi mdi-home-heart"></i></div>
+        <div class="invitation-text">
+          <h2>{{ t('invitations.pending.joinTitle', { name: inviterOf(invitation) }) }}</h2>
+          <p v-if="invitation.invitedByName" class="invitation-meta">{{ invitation.invitedByEmail }}</p>
+          <p class="invitation-meta">{{ t('invitations.pending.sentOn', { date: formatDate(invitation.createdAt) }) }}</p>
+          <p class="invitation-meta">{{ t('invitations.pending.hint') }}</p>
+        </div>
+        <div class="invitation-actions">
+          <KButton variant="ghost" :disabled="busyId !== null" @click="declineInvitation(invitation)">
+            {{ t('invitations.pending.reject') }}
+          </KButton>
+          <KButton icon="mdi-check" :disabled="busyId !== null" @click="acceptInvitation(invitation)">
+            {{ t('invitations.pending.accept') }}
+          </KButton>
+        </div>
+      </article>
+    </div>
+  </div>
 </template>
+
+<style scoped>
+/* Page band, cards, buttons and empty state come from styles/pages.css */
+.invitations-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-lg);
+  font-size: 0.95rem;
+}
+
+.message.is-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.message.is-success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.empty-state p {
+  margin: 1rem 0 1.25rem;
+}
+
+.invitation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.invitation-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.invitation-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--gradient-deep);
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.invitation-text {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.invitation-text h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  overflow-wrap: anywhere;
+}
+
+.invitation-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.invitation-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+</style>

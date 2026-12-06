@@ -1488,11 +1488,22 @@
   },
   "invitations": {
     "pending": {
-      "title": "Pending Invitations",
+      "title": "Pending invitations",
+      "subtitle": "Join someone’s household to share your envelopes.",
       "empty": "No pending invitations",
       "invitedBy": "Invited by:",
+      "joinTitle": "{name} invites you to join their household",
+      "sentOn": "Sent on {date}",
+      "hint": "By accepting, you get the household’s plan and see the shared envelopes.",
       "reject": "Decline",
-      "accept": "Accept"
+      "accept": "Accept",
+      "acceptConfirm": "Join {name}’s household?",
+      "declineConfirm": "Decline the invitation from {name}?",
+      "declined": "Invitation declined.",
+      "toDashboard": "Back to the dashboard",
+      "loadFailed": "Could not load your invitations. Try again in a moment.",
+      "acceptFailed": "Could not accept the invitation. Try again in a moment.",
+      "declineFailed": "Could not decline the invitation. Try again in a moment."
     },
     "invite": {
       "title": "Invite someone",
@@ -1501,6 +1512,11 @@
       "emailPlaceholder": "name@example.com",
       "submit": "Send invitation",
       "back": "Back to household"
+    },
+    "banner": {
+      "title": "{name} invites you to join their household",
+      "titleMany": "You have {count} invitations to join a household",
+      "action": "See the invitation"
     }
   },
   "jobCard": {
