@@ -67,10 +67,6 @@ const KEYS: Record<string, string> = {
   'Sharing envelopes with members requires the Couple plan': 'householdPlan',
   'Adding members requires the Couple plan': 'householdPlan',
   'Sharing an account with members requires the Couple plan': 'householdPlan',
-  // Until the server sends the Couple messages (Karo, plan key renamed)
-  'Sharing envelopes with members requires the Family plan': 'householdPlan',
-  'Adding members requires the Family plan': 'householdPlan',
-  'Sharing an account with members requires the Family plan': 'householdPlan',
   // Joint accounts
   'Only the account\'s owner can delete it': 'ownerOnlyDelete',
   'Only the account\'s owner can share it': 'ownerOnlyShare',
