@@ -17,7 +17,7 @@ const subscriptionFeatures = inject('subscriptionFeatures', ref({ features: [] a
 const canCustomize = computed(() => hasFeature(subscriptionFeatures.value, 'EnvelopeCustomization'))
 // Karo paying the bill by itself on its due date
 const canAutoPay = computed(() => hasFeature(subscriptionFeatures.value, 'BillAutoPay'))
-// Sharing with household members needs the Family plan (members); without it the option is not offered
+// Sharing with household members needs a plan with members (Couple); without it the option is not offered
 const canShareWithMembers = computed(() => hasFeature(subscriptionFeatures.value, 'Members'))
 const colorChoices = ['#1F7A4D', '#2563EB', '#D97706', '#DC2626', '#7C3AED', '#DB2777', '#0891B2', '#64748B']
 

@@ -17,7 +17,7 @@ const tierColor = computed(() => {
   const colorMap: Record<string, string> = {
     Free: '#f3f4f6',
     Pro: '#dbeafe',
-    Family: '#dcfce7'
+    Couple: '#dcfce7'
   }
   return colorMap[tier || 'Free'] || '#f3f4f6'
 })
@@ -27,7 +27,7 @@ const tierTextColor = computed(() => {
   const colorMap: Record<string, string> = {
     Free: '#4b5563',
     Pro: '#1e40af',
-    Family: '#166534'
+    Couple: '#166534'
   }
   return colorMap[tier || 'Free'] || '#4b5563'
 })
