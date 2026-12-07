@@ -24,7 +24,8 @@ const ITEMS = [
   'transferWithdraw',
   'accountTransfer',
   'debt',
-  'sharing'
+  'sharing',
+  'billing'
 ] as const
 
 // A help bubble links to /faq#<key>: that question opens and scrolls into view

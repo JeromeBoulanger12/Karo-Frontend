@@ -1231,6 +1231,10 @@
         "question": "How do I share an envelope with my household?",
         "answer": "With the Couple plan, tick « Share with household members » in the envelope form and enter the share paid by the other person."
       },
+      "billing": {
+        "question": "Why does my card statement show Link or Stripe?",
+        "answer": "Karo subscriptions are sold and billed by Stripe, under the Link brand, which also collects the GST and QST. The checkout page, the receipt and your card statement may therefore show Link or Stripe next to the Karo name. It is your Karo subscription. For a question about a payment, write to contact@karobudget.ca."
+      },
       "howItWorks": {
         "question": "How does Karo work?",
         "answer": "Your account holds the real money. Each paycheck you deposit is split between your envelopes following the rules you chose. Envelopes set money aside for one use. What is left (balance minus envelopes) is your surplus, the free money."

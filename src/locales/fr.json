@@ -1314,6 +1314,10 @@
         "question": "Comment partager une enveloppe avec mon ménage ?",
         "answer": "Avec le forfait Couple, cochez « Partager avec les membres du ménage » dans le formulaire de l'enveloppe et indiquez la part payée par l'autre personne."
       },
+      "billing": {
+        "question": "Pourquoi mon relevé de carte affiche-t-il Link ou Stripe ?",
+        "answer": "Les abonnements Karo sont vendus et facturés par Stripe, sous la marque Link, qui perçoit aussi la TPS et la TVQ. La page de paiement, le reçu et votre relevé de carte peuvent donc indiquer Link ou Stripe, à côté du nom Karo. C'est bien votre abonnement Karo. Pour une question sur un paiement, écrivez à contact@karobudget.ca."
+      },
       "howItWorks": {
         "question": "Comment fonctionne Karo ?",
         "answer": "Votre compte contient l'argent réel. Chaque paie déposée se répartit entre vos enveloppes selon les règles choisies. Les enveloppes réservent l'argent pour un usage. Ce qui reste (solde moins enveloppes) est votre surplus, l'argent libre."
