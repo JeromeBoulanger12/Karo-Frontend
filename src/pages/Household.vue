@@ -282,9 +282,9 @@ const deleteInvitation = async (invitationId: string, email: string) => {
 /* Page band, cards, tables, fields and buttons come from styles/pages.css */
 .household-container {
   background: var(--surface);
-  min-height: 100vh;
+  min-height: calc(100vh - var(--v-layout-top, 0px));
   padding: 2rem;
-  padding-top: 5rem;
+  padding-top: 1rem;
   max-width: 900px;
   margin: 0 auto;
 }

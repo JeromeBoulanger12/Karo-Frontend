@@ -4,7 +4,7 @@
   align-items: flex-start;
   justify-content: center;
   /* The app bar (64px) overlays the page: the global reset cancels the space Vuetify reserves for it */
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--v-layout-top, 0px));
   padding: calc(64px + 3rem) 1.25rem 3rem;
   background: linear-gradient(180deg, #eef2ff 0%, var(--surface, #f8fafc) 40%);
 }

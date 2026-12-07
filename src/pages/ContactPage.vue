@@ -96,7 +96,7 @@ const setLang = (lang: 'fr' | 'en') => {
   --blue: #2563eb;
   --violet: #7c3aed;
   --gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #7c3aed 100%);
-  min-height: 100vh;
+  min-height: calc(100vh - var(--v-layout-top, 0px));
   color: var(--text);
   background: #f8fafc;
 }

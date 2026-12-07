@@ -440,9 +440,9 @@ const confirmDeleteAccount = async () => {
 <style scoped>
 .profile-container {
   background: var(--tint);
-  min-height: 100vh;
+  min-height: calc(100vh - var(--v-layout-top, 0px));
   padding: 2rem;
-  padding-top: 5rem;
+  padding-top: 1rem;
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -789,7 +789,7 @@ const confirmDeleteAccount = async () => {
 @media (max-width: 768px) {
   .profile-container {
     padding: 1rem;
-    padding-top: 5rem;
+    padding-top: 1rem;
   }
 
   .profile-hero {

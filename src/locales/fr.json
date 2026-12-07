@@ -1261,7 +1261,7 @@
     "role_member": "Membre",
     "role_guest": "Invité",
     "remove": "Supprimer",
-    "email_placeholder": "exemple@email.com",
+    "email_placeholder": "exemple{'@'}email.com",
     "send_invitation": "Envoyer l'invitation",
     "pending_invitations": "Invitations en attente",
     "invited_on": "Invité le",
@@ -1319,7 +1319,7 @@
       },
       "billing": {
         "question": "Pourquoi mon relevé de carte affiche-t-il Link ou Stripe ?",
-        "answer": "Les abonnements Karo sont vendus et facturés par Stripe, sous la marque Link, qui perçoit aussi la TPS et la TVQ. La page de paiement, le reçu et votre relevé de carte peuvent donc indiquer Link ou Stripe, à côté du nom Karo. C'est bien votre abonnement Karo. Pour une question sur un paiement, écrivez à contact@karobudget.ca."
+        "answer": "Les abonnements Karo sont vendus et facturés par Stripe, sous la marque Link, qui perçoit aussi la TPS et la TVQ. La page de paiement, le reçu et votre relevé de carte peuvent donc indiquer Link ou Stripe, à côté du nom Karo. C'est bien votre abonnement Karo. Pour une question sur un paiement, écrivez à contact{'@'}karobudget.ca."
       },
       "howItWorks": {
         "question": "Comment fonctionne Karo ?",
@@ -1636,7 +1636,7 @@
       "title": "Inviter quelqu'un",
       "success": "Invitation envoyée avec succès!",
       "email": "Email",
-      "emailPlaceholder": "nom@exemple.com",
+      "emailPlaceholder": "nom{'@'}exemple.com",
       "submit": "Envoyer l'invitation",
       "back": "Retour au ménage"
     },
@@ -1845,7 +1845,7 @@
     },
     "invite": {
       "email": "Courriel",
-      "emailPlaceholder": "exemple@email.com",
+      "emailPlaceholder": "exemple{'@'}email.com",
       "submit": "Envoyer l'invitation",
       "cancel": "Annuler"
     },

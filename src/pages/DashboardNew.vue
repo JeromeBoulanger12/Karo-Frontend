@@ -1099,9 +1099,9 @@ onMounted(() => {
 
 .dashboard-container {
   background: var(--tint);
-  min-height: 100vh;
+  min-height: calc(100vh - var(--v-layout-top, 0px));
   padding: 2rem;
-  padding-top: 5rem;
+  padding-top: 1rem;
   max-width: 1400px;
   margin: 0 auto;
 }

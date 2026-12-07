@@ -1178,7 +1178,7 @@
     "role_member": "Member",
     "role_guest": "Guest",
     "remove": "Remove",
-    "email_placeholder": "example@email.com",
+    "email_placeholder": "example{'@'}email.com",
     "send_invitation": "Send Invitation",
     "pending_invitations": "Pending Invitations",
     "invited_on": "Invited on",
@@ -1236,7 +1236,7 @@
       },
       "billing": {
         "question": "Why does my card statement show Link or Stripe?",
-        "answer": "Karo subscriptions are sold and billed by Stripe, under the Link brand, which also collects the GST and QST. The checkout page, the receipt and your card statement may therefore show Link or Stripe next to the Karo name. It is your Karo subscription. For a question about a payment, write to contact@karobudget.ca."
+        "answer": "Karo subscriptions are sold and billed by Stripe, under the Link brand, which also collects the GST and QST. The checkout page, the receipt and your card statement may therefore show Link or Stripe next to the Karo name. It is your Karo subscription. For a question about a payment, write to contact{'@'}karobudget.ca."
       },
       "howItWorks": {
         "question": "How does Karo work?",
@@ -1553,7 +1553,7 @@
       "title": "Invite someone",
       "success": "Invitation sent successfully!",
       "email": "Email",
-      "emailPlaceholder": "name@example.com",
+      "emailPlaceholder": "name{'@'}example.com",
       "submit": "Send invitation",
       "back": "Back to household"
     },
@@ -1762,7 +1762,7 @@
     },
     "invite": {
       "email": "Email",
-      "emailPlaceholder": "example@email.com",
+      "emailPlaceholder": "example{'@'}email.com",
       "submit": "Send Invitation",
       "cancel": "Cancel"
     },

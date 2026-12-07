@@ -2,9 +2,12 @@
 import { nextTick, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { useAuth } from '../composables/useAuth'
 
 const { t } = useI18n()
 const route = useRoute()
+// The FAQ is public: a visitor goes back to the home page, a signed-in user to the dashboard
+const { isAuthenticated } = useAuth()
 
 // Keys of the questions in the locale files (faq.items.<key>.question / .answer)
 const ITEMS = [
@@ -40,9 +43,9 @@ onMounted(async () => {
 <template>
   <div class="faq">
     <header class="faq-header page-header">
-      <router-link to="/dashboard" class="back-link">
+      <router-link :to="isAuthenticated ? '/dashboard' : '/'" class="back-link">
         <i class="mdi mdi-arrow-left"></i>
-        {{ t('faq.back') }}
+        {{ isAuthenticated ? t('faq.back') : t('legalPage.back') }}
       </router-link>
       <h1>{{ t('faq.title') }}</h1>
       <p class="intro">{{ t('faq.intro') }}</p>
@@ -73,8 +76,14 @@ onMounted(async () => {
   gap: 1.5rem;
 }
 
+/* Stacked in the gradient band; the intro takes the band's light text colour from pages.css */
+.faq-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
 .intro {
-  color: var(--text-muted);
   margin: 0;
 }
 
@@ -94,9 +103,13 @@ onMounted(async () => {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  color: var(--primary);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 0.875rem;
   text-decoration: none;
+}
+
+.back-link:hover {
+  color: #ffffff;
 }
 
 .faq-list {

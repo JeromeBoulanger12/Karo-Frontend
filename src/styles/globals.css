@@ -115,6 +115,13 @@
   box-sizing: border-box;
 }
 
+/* Vuetify 4 keeps its styles in CSS layers, and the unlayered reset above beats any layered rule: without this,
+   v-main loses the room Vuetify reserves for the app bar and every page starts under the bar.
+   Pages then size themselves with calc(100vh - var(--v-layout-top, 0px)), the variable v-main provides. */
+.v-main {
+  padding: var(--v-layout-top) var(--v-layout-right) var(--v-layout-bottom) var(--v-layout-left);
+}
+
 html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
