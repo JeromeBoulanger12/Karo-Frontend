@@ -62,9 +62,6 @@ const setLang = (lang: 'fr' | 'en') => {
           <li>
             <router-link to="/faq#billing"><i class="mdi mdi-credit-card-outline"></i>{{ t('contactPage.billing') }}</router-link>
           </li>
-          <li v-if="isAuthenticated">
-            <router-link to="/feedback"><i class="mdi mdi-comment-text-outline"></i>{{ t('contactPage.feedback') }}</router-link>
-          </li>
         </ul>
       </section>
 
