@@ -243,7 +243,6 @@
     "profile": "Profil",
     "household": "Ménage",
     "setting": "Paramètres",
-    "feedback": "Commentaires",
     "firstName": "Prénom",
     "lastName": "Nom de famille",
     "name": "Nom",
@@ -254,29 +253,6 @@
     "inactive": "Inactif",
     "status": "Statut",
     "retry": "Réessayer"
-  },
-  "feedback": {
-    "title": "Commentaires",
-    "intro": "Vos commentaires, suggestions ou problèmes rencontrés nous aident à améliorer Karo. Ils sont lus par l'équipe, qui peut vous répondre à votre adresse courriel.",
-    "placeholder": "Écrivez votre commentaire ici…",
-    "counter": "{count} / {max} caractères",
-    "send": "Envoyer",
-    "sent": "Merci ! Votre commentaire a bien été envoyé.",
-    "another": "Écrire un autre commentaire",
-    "error": "Impossible d'envoyer le commentaire. Réessayez plus tard.",
-    "admin": {
-      "title": "Commentaires des utilisateurs",
-      "subtitle": "Commentaires envoyés depuis la page Commentaires de l'application.",
-      "filterAll": "Tous",
-      "filterUnread": "Non lus",
-      "empty": "Aucun commentaire pour l'instant.",
-      "from": "De",
-      "sentAt": "Envoyé le",
-      "unread": "Non lu",
-      "read": "Lu",
-      "markRead": "Marquer comme lu",
-      "loadError": "Impossible de charger les commentaires."
-    }
   },
   "landing": {
     "test_banner": {
@@ -1432,7 +1408,6 @@
   "adminPanel": {
     "tierConfigurations": "Tier Configurations",
     "privacyIncidents": "Incidents de confidentialité",
-    "feedback": "Commentaires",
     "promoCodesInStripe": "Gérés dans Stripe (coupons et codes promotionnels), saisis par le client au paiement"
   },
   "dashboardPage": {
@@ -1760,7 +1735,6 @@
     "faq": "Questions fréquentes",
     "guide": "Apprendre à faire un budget",
     "billing": "Un paiement affiche Link ou Stripe sur ton relevé",
-    "feedback": "Signaler un bogue ou proposer une idée",
     "privacyTitle": "Tes renseignements personnels",
     "privacyText": "Pour consulter, corriger ou supprimer tes renseignements, ou pour toute question sur leur protection, écris à la même adresse. La politique de confidentialité explique tes droits."
   },
