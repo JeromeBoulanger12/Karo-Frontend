@@ -5,7 +5,8 @@ import { useI18n } from 'vue-i18n'
 interface Account {
   id: string
   name: string
-  balance?: number
+  latestBalance?: { amount?: number }
+  latestSnapshot?: { amount?: { amount?: number } }
 }
 
 const props = withDefaults(defineProps<{
@@ -25,8 +26,12 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n()
 
+// Same source as the account card: the latest balance, else the latest snapshot
+const balanceOf = (account?: Account | null) =>
+  account?.latestBalance?.amount ?? account?.latestSnapshot?.amount?.amount ?? 0
+
 const formData = ref<{ balance: number }>({
-  balance: props.account?.balance || 0
+  balance: balanceOf(props.account)
 })
 const note = ref('')
 
@@ -34,7 +39,7 @@ const note = ref('')
 const mode = ref<'set' | 'adjust'>('set')
 const adjustment = ref<number>(0)
 
-const currentBalance = computed(() => props.account?.balance || 0)
+const currentBalance = computed(() => balanceOf(props.account))
 const newBalance = computed(() => {
   const value = mode.value === 'set' ? formData.value.balance : currentBalance.value + (adjustment.value || 0)
   return Math.round((value || 0) * 100) / 100
@@ -47,7 +52,7 @@ watch(newBalance, () => { zeroConfirmed.value = false })
 
 watch(() => props.account, (newAccount) => {
   if (newAccount) {
-    formData.value.balance = newAccount.balance || 0
+    formData.value.balance = balanceOf(newAccount)
     adjustment.value = 0
   }
 }, { deep: true, immediate: true })
@@ -92,7 +97,7 @@ const formatCurrency = (value: number) => {
         <div class="account-info">
           <p class="account-name">{{ account?.name }}</p>
           <p class="account-current">
-            {{ t('accountBalance.currentBalance') }} <strong>{{ formatCurrency(account?.balance || 0) }}</strong>
+            {{ t('accountBalance.currentBalance') }} <strong>{{ formatCurrency(currentBalance) }}</strong>
           </p>
         </div>
 
