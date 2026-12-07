@@ -64,6 +64,10 @@ const KEYS: Record<string, string> = {
   'A paid plan is required': 'paidPlan',
   'Automatic paychecks are available on paid plans only.': 'paidPlan',
   'Balance history is not included in your plan': 'paidPlan',
+  'Sharing envelopes with members requires the Couple plan': 'householdPlan',
+  'Adding members requires the Couple plan': 'householdPlan',
+  'Sharing an account with members requires the Couple plan': 'householdPlan',
+  // Until the server sends the Couple messages (Karo, plan key renamed)
   'Sharing envelopes with members requires the Family plan': 'householdPlan',
   'Adding members requires the Family plan': 'householdPlan',
   'Sharing an account with members requires the Family plan': 'householdPlan',

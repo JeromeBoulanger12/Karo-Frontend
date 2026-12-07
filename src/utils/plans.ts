@@ -54,7 +54,7 @@ const PRO_FEATURES = PLAN_FEATURES.filter(f => f !== 'Members' && f !== 'Househo
 export const FALLBACK_PLANS: PublicPlan[] = [
   { tier: 'Free', nameFr: 'Gratuit', nameEn: 'Free', sortOrder: 0, isFeatured: false, monthlyPrice: 0, annualPrice: 0, maxAccounts: 1, maxEnvelopes: 5, maxPaycheckJobs: 1, features: [], memberTier: null, stripeMonthlyPriceId: null, stripeAnnualPriceId: null },
   { tier: 'Pro', nameFr: 'Pro', nameEn: 'Pro', sortOrder: 20, isFeatured: true, monthlyPrice: 9.99, annualPrice: 99.9, maxAccounts: 5, maxEnvelopes: 20, maxPaycheckJobs: 3, features: [...PRO_FEATURES], memberTier: null, stripeMonthlyPriceId: null, stripeAnnualPriceId: null },
-  { tier: 'Family', nameFr: 'Couple', nameEn: 'Couple', sortOrder: 30, isFeatured: false, monthlyPrice: 14.99, annualPrice: 159.9, maxMembers: 1, maxAccounts: 0, maxEnvelopes: 0, maxPaycheckJobs: 0, features: [...PLAN_FEATURES], memberTier: 'Pro', stripeMonthlyPriceId: null, stripeAnnualPriceId: null }
+  { tier: 'Couple', nameFr: 'Couple', nameEn: 'Couple', sortOrder: 30, isFeatured: false, monthlyPrice: 14.99, annualPrice: 159.9, maxMembers: 1, maxAccounts: 0, maxEnvelopes: 0, maxPaycheckJobs: 0, features: [...PLAN_FEATURES], memberTier: 'Pro', stripeMonthlyPriceId: null, stripeAnnualPriceId: null }
 ]
 
 /** Whether a plan (or the user's features) includes an option. */
