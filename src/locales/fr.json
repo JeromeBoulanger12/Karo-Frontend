@@ -187,6 +187,7 @@
       "account": "Compte",
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d’utilisation",
+      "contact": "Nous joindre",
       "hosted": "Fait au Québec"
     },
     "guide": {
@@ -1277,6 +1278,8 @@
     "back": "Retour au tableau de bord",
     "title": "Questions fréquentes",
     "intro": "Comment fonctionne Karo, en quelques réponses.",
+    "notFound": "Vous ne trouvez pas votre réponse ?",
+    "contact": "Écrivez-nous",
     "items": {
       "envelope": {
         "question": "Qu'est-ce qu'une enveloppe ?",
@@ -1743,7 +1746,23 @@
     "eyebrow": "Légal",
     "toc": "Sommaire",
     "questions": "Une question sur ce document ?",
-    "back": "Retour à l’accueil"
+    "back": "Retour à l’accueil",
+    "contact": "Nous joindre"
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Nous joindre",
+    "summary": "Une question, un problème ou une idée ? Écris-nous : une vraie personne lit chaque message.",
+    "emailLabel": "Par courriel",
+    "write": "Écrire un courriel",
+    "safety": "N’envoie jamais ton mot de passe ni tes informations bancaires (numéro de carte, NIP). Karo ne te les demandera jamais.",
+    "beforeTitle": "Ta réponse est peut-être déjà ici",
+    "faq": "Questions fréquentes",
+    "guide": "Apprendre à faire un budget",
+    "billing": "Un paiement affiche Link ou Stripe sur ton relevé",
+    "feedback": "Signaler un bogue ou proposer une idée",
+    "privacyTitle": "Tes renseignements personnels",
+    "privacyText": "Pour consulter, corriger ou supprimer tes renseignements, ou pour toute question sur leur protection, écris à la même adresse. La politique de confidentialité explique tes droits."
   },
   "linkedEnvelope": {
     "title": "Enveloppe Liée",

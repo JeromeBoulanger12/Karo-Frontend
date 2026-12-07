@@ -32,6 +32,7 @@ import PendingInvitations from './pages/PendingInvitations.vue'
 import DashboardNew from './pages/DashboardNew.vue'
 import Faq from './pages/Faq.vue'
 import LegalPage from './pages/LegalPage.vue'
+import ContactPage from './pages/ContactPage.vue'
 import GuidePage from './pages/GuidePage.vue'
 import AdminDashboard from './pages/AdminDashboard.vue'
 import AdminPanel from './pages/AdminPanel.vue'
@@ -61,6 +62,8 @@ const routes = [
   // The budgeting guide: public, so it can be read before signing up and found by search engines
   { path: '/guide', component: GuidePage },
   { path: '/guide/:slug', component: GuidePage },
+  // How to reach Karo: public, it is also linked from the legal pages
+  { path: '/contact', component: ContactPage },
 
   // Main app routes
   { path: '/dashboard', component: DashboardNew },
@@ -150,9 +153,9 @@ router.beforeEach(async (to, from) => {
   }
 
   // The recovery link opens a session: the reset page shows its form signed in or not.
-  // The privacy policy, the terms, the budgeting guide and the FAQ must be readable by everyone, before and after signing up
+  // The privacy policy, the terms, the budgeting guide, the FAQ and the contact page must be readable by everyone, before and after signing up
   // (the FAQ is also the support link on Stripe's receipts and checkout page).
-  if (['/reset-password', '/confidentialite', '/conditions', '/guide', '/faq'].includes(to.path) || to.path.startsWith('/guide/')) {
+  if (['/reset-password', '/confidentialite', '/conditions', '/guide', '/faq', '/contact'].includes(to.path) || to.path.startsWith('/guide/')) {
     return true
   }
 

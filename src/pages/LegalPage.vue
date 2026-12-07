@@ -99,6 +99,7 @@ const setLang = (lang: 'fr' | 'en') => {
       <div class="footer-links">
         <router-link to="/confidentialite">{{ t('homepage.footer.privacy') }}</router-link>
         <router-link to="/conditions">{{ t('homepage.footer.terms') }}</router-link>
+        <router-link to="/contact">{{ t('legalPage.contact') }}</router-link>
       </div>
     </footer>
   </div>
