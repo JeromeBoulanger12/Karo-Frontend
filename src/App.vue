@@ -49,9 +49,9 @@ const loadUserPreferences = async () => {
 // Karo's administrators only: a household owner or admin is not one
 const isAdmin = computed(() => platformAdmin.value === true)
 
-// The landing and legal pages (guests) have their own navbar, so the app bar is hidden there to avoid two stacked bars
+// The landing, legal and contact pages (guests) have their own navbar, so the app bar is hidden there to avoid two stacked bars
 const showAppBar = computed(() =>
-  !!user.value || !(['/', '/confidentialite', '/conditions', '/guide'].includes(route.path) || route.path.startsWith('/guide/')))
+  !!user.value || !(['/', '/confidentialite', '/conditions', '/guide', '/contact'].includes(route.path) || route.path.startsWith('/guide/')))
 
 const loadFeatures = async () => {
   try {
@@ -173,6 +173,11 @@ const handleLogout = async () => {
 
 const goToProfile = () => {
   router.push('/profile')
+  userMenuOpen.value = false
+}
+
+const goToContact = () => {
+  router.push('/contact')
   userMenuOpen.value = false
 }
 
@@ -486,6 +491,12 @@ const notificationIcon = (item) => ({
               <v-icon>mdi-pencil</v-icon>
             </template>
             <v-list-item-title>{{ t('common.profile') }}</v-list-item-title>
+          </v-list-item>
+          <v-list-item @click="goToContact">
+            <template #prepend>
+              <v-icon>mdi-email-outline</v-icon>
+            </template>
+            <v-list-item-title>{{ t('legalPage.contact') }}</v-list-item-title>
           </v-list-item>
           <v-list-item @click="handleLogout">
             <template #prepend>

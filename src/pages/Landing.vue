@@ -367,6 +367,7 @@
           <h4>{{ t('homepage.footer.legal') }}</h4>
           <router-link to="/confidentialite">{{ t('homepage.footer.privacy') }}</router-link>
           <router-link to="/conditions">{{ t('homepage.footer.terms') }}</router-link>
+          <router-link to="/contact">{{ t('homepage.footer.contact') }}</router-link>
         </nav>
         <nav class="footer-links" :aria-label="t('homepage.footer.account')">
           <h4>{{ t('homepage.footer.account') }}</h4>

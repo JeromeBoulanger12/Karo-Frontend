@@ -187,6 +187,7 @@
       "account": "Account",
       "privacy": "Privacy policy",
       "terms": "Terms of use",
+      "contact": "Contact us",
       "hosted": "Made in Québec"
     },
     "guide": {
@@ -1194,6 +1195,8 @@
     "back": "Back to the dashboard",
     "title": "Frequently asked questions",
     "intro": "How Karo works, in a few answers.",
+    "notFound": "Can't find your answer?",
+    "contact": "Write to us",
     "items": {
       "envelope": {
         "question": "What is an envelope?",
@@ -1660,7 +1663,23 @@
     "eyebrow": "Legal",
     "toc": "Contents",
     "questions": "A question about this document?",
-    "back": "Back to home"
+    "back": "Back to home",
+    "contact": "Contact us"
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Contact us",
+    "summary": "A question, a problem or an idea? Write to us: a real person reads every message.",
+    "emailLabel": "By email",
+    "write": "Write an email",
+    "safety": "Never send your password or your banking information (card number, PIN). Karo will never ask for them.",
+    "beforeTitle": "Your answer may already be here",
+    "faq": "Frequently asked questions",
+    "guide": "Learn to make a budget",
+    "billing": "A payment shows Link or Stripe on your statement",
+    "feedback": "Report a bug or suggest an idea",
+    "privacyTitle": "Your personal information",
+    "privacyText": "To see, correct or delete your information, or for any question about how it is protected, write to the same address. The privacy policy explains your rights."
   },
   "linkedEnvelope": {
     "title": "Linked envelope",

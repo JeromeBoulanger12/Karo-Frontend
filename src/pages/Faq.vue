@@ -54,6 +54,11 @@ onMounted(async () => {
         <p>{{ t(`faq.items.${id}.answer`) }}</p>
       </details>
     </div>
+
+    <p class="not-found">
+      {{ t('faq.notFound') }}
+      <router-link to="/contact">{{ t('faq.contact') }} <i class="mdi mdi-arrow-right"></i></router-link>
+    </p>
   </div>
 </template>
 
@@ -71,6 +76,18 @@ onMounted(async () => {
 .intro {
   color: var(--text-muted);
   margin: 0;
+}
+
+.not-found {
+  margin: 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.not-found a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .back-link {
