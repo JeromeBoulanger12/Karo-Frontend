@@ -150,8 +150,9 @@ router.beforeEach(async (to, from) => {
   }
 
   // The recovery link opens a session: the reset page shows its form signed in or not.
-  // The privacy policy, the terms and the budgeting guide must be readable by everyone, before and after signing up.
-  if (['/reset-password', '/confidentialite', '/conditions', '/guide'].includes(to.path) || to.path.startsWith('/guide/')) {
+  // The privacy policy, the terms, the budgeting guide and the FAQ must be readable by everyone, before and after signing up
+  // (the FAQ is also the support link on Stripe's receipts and checkout page).
+  if (['/reset-password', '/confidentialite', '/conditions', '/guide', '/faq'].includes(to.path) || to.path.startsWith('/guide/')) {
     return true
   }
 
