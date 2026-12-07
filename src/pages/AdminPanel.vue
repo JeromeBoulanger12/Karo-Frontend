@@ -145,9 +145,9 @@ const isActive = (section: string): boolean => {
   display: flex;
   gap: 1.5rem;
   align-items: flex-start;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--v-layout-top, 0px));
   padding: 2rem;
-  padding-top: 5rem;
+  padding-top: 1rem;
   background: var(--tint);
 }
 
@@ -260,7 +260,7 @@ const isActive = (section: string): boolean => {
   .admin-panel-layout {
     flex-direction: column;
     padding: 1rem;
-    padding-top: 5rem;
+    padding-top: 1rem;
   }
 
   .admin-sidebar {

@@ -332,7 +332,7 @@ const closeModal = () => {
 .admin-tax-rates-page {
   padding: 2rem;
   background: #f8fafc;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--v-layout-top, 0px));
 }
 
 .controls-section {

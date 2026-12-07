@@ -558,7 +558,7 @@ const saveUserTier = async () => {
   max-width: 1400px;
   margin: 0 auto;
   padding: 2rem;
-  padding-top: 5rem;
+  padding-top: 1rem;
 }
 
 .loading {

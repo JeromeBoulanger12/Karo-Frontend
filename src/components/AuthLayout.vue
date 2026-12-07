@@ -30,9 +30,8 @@ defineProps<{
 .kauth-page {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  /* The app bar (64px) overlays the page: the global reset cancels the space Vuetify reserves for it */
-  min-height: 100dvh;
-  padding-top: 64px;
+  /* v-main already sits under the app bar (globals.css): fill the rest of the screen */
+  min-height: calc(100dvh - var(--v-layout-top, 0px));
   background: var(--surface, #f8fafc);
 }
 

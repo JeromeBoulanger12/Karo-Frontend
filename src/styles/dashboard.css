@@ -2,7 +2,7 @@
 
 .dashboard-container {
   background: linear-gradient(135deg, var(--surface) 0%, var(--neutral-50) 100%);
-  min-height: 100vh;
+  min-height: calc(100vh - var(--v-layout-top, 0px));
   padding: var(--space-xl);
   max-width: 1400px;
   margin: 0 auto;
