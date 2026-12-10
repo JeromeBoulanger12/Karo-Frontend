@@ -1000,6 +1000,7 @@ onMounted(() => {
       @pay="handleEnvelopeAction('pay', $event)"
       @transfer="handleEnvelopeAction('transfer', $event)"
       @withdraw="handleEnvelopeAction('withdraw', $event)"
+      @edit="showEnvelopeActionModal = false; openEditEnvelopeModal($event)"
     />
 
     <TransferEnvelopeModal

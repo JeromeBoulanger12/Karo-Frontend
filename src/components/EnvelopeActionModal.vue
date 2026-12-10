@@ -20,6 +20,7 @@ const emit = defineEmits<{
   pay: [envelope: EnvelopeSummary]
   transfer: [envelope: EnvelopeSummary]
   withdraw: [envelope: EnvelopeSummary]
+  edit: [envelope: EnvelopeSummary]
 }>()
 
 const balance = computed(() => props.envelope?.balance?.amount ?? 0)
@@ -27,8 +28,11 @@ const currency = computed(() => props.envelope?.balance?.currency ?? 'CAD')
 const isBill = computed(() => isBillPurpose(props.envelope?.purpose))
 const isDebt = computed(() => props.envelope?.purpose === 'DebtPayment')
 
-// Same rules as the backend: only bills and debts can be paid, debts can't be withdrawn from
-const canPay = computed(() => (isBill.value || isDebt.value) && balance.value > 0)
+// A mortgage created before mortgages had a schedule has none, and the backend refuses to pay it until it gets one
+const needsSchedule = computed(() => isBill.value && !props.envelope?.billPaymentScheduleJson)
+
+// Same rules as the backend: only bills (with a schedule) and debts can be paid, debts can't be withdrawn from
+const canPay = computed(() => ((isBill.value && !needsSchedule.value) || isDebt.value) && balance.value > 0)
 const canTransfer = computed(() => balance.value > 0)
 const canWithdraw = computed(() => balance.value > 0 && !isDebt.value)
 
@@ -36,7 +40,7 @@ const handleClose = () => {
   emit('close')
 }
 
-const choose = (type: 'add' | 'pay' | 'transfer' | 'withdraw') => {
+const choose = (type: 'add' | 'pay' | 'transfer' | 'withdraw' | 'edit') => {
   if (!props.envelope) return
   emit(type, props.envelope)
 }
@@ -56,6 +60,13 @@ const choose = (type: 'add' | 'pay' | 'transfer' | 'withdraw') => {
         <p class="balance">
           {{ t('envelopes.actionModal.balance', { amount: formatMoney(balance, currency) }) }}
         </p>
+
+        <div v-if="needsSchedule" class="schedule-notice">
+          <p>{{ t('envelopes.actionModal.noSchedule') }}</p>
+          <button class="btn-secondary" @click="choose('edit')">
+            <i class="mdi mdi-calendar-edit"></i>{{ t('envelopes.actionModal.setSchedule') }}
+          </button>
+        </div>
 
         <div class="action-choices">
           <button class="action-choice" @click="choose('add')">
@@ -95,6 +106,23 @@ const choose = (type: 'add' | 'pay' | 'transfer' | 'withdraw') => {
 
 .balance strong {
   color: var(--text-primary);
+}
+
+.schedule-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--warning-light);
+  border: 1px solid var(--warning);
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.schedule-notice p {
+  margin: 0;
 }
 
 .action-choices {
