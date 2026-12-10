@@ -140,8 +140,9 @@ const loadFormFromEnvelope = () => {
     targetDate: envelope.targetDate,
     scheduleType: schedule.scheduleType,
     dayOfMonth: schedule.dayOfMonth,
-    // Payment dates come back as ISO timestamps; the date inputs expect YYYY-MM-DD
-    paymentDates: (schedule.paymentDates || []).map((d: string) => d.slice(0, 10)),
+    // Payment dates come back as ISO timestamps; the date inputs expect YYYY-MM-DD.
+    // A bi-weekly bill comes back with its first date as anchorDate, which the form keeps as its only payment date.
+    paymentDates: (schedule.paymentDates || (schedule.anchorDate ? [schedule.anchorDate] : [])).map((d: string) => d.slice(0, 10)),
     isAutomaticWithdrawal: envelope.isAutomaticWithdrawal || false,
     withdrawalFrequency: envelope.withdrawalFrequency,
     linkedEnvelopeId: envelope.linkedEnvelopeId,
