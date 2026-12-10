@@ -522,6 +522,8 @@
     "actionModal": {
       "balance": "Solde disponible : {amount}",
       "paid": "Payé",
+      "noSchedule": "Pas encore d’échéancier : choisis quand elle est due pour pouvoir la payer.",
+      "setSchedule": "Choisir l’échéancier",
       "payDebt": "Payer la dette",
       "transfer": "Transférer",
       "add": "Ajouter des fonds",

@@ -533,6 +533,8 @@
     "actionModal": {
       "balance": "Available balance: {amount}",
       "paid": "Paid",
+      "noSchedule": "No schedule yet: choose when it is due to be able to pay it.",
+      "setSchedule": "Choose the schedule",
       "payDebt": "Pay the debt",
       "transfer": "Transfer",
       "add": "Add funds",
