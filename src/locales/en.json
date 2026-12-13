@@ -541,6 +541,17 @@
       "withdraw": "Withdraw",
       "close": "Close"
     },
+    "suggestions": {
+      "title": "Suggestions",
+      "add": {
+        "perPaycheck": "to reach the next paycheck's share ({amount})",
+        "total": "to reach the envelope's total ({amount})"
+      },
+      "withdraw": {
+        "perPaycheck": "to come back to the next paycheck's share ({amount})",
+        "total": "to come back to the envelope's total ({amount})"
+      }
+    },
     "addModal": {
       "title": "Add funds",
       "to": "{name} — current balance: {amount}",

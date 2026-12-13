@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import BalanceSuggestions from './BalanceSuggestions.vue'
 
 const { t } = useI18n()
 
@@ -13,16 +14,20 @@ interface Envelope {
   id: string
   name: string
   balance?: Money
+  targetAmount?: Money | null
 }
 
 const props = withDefaults(defineProps<{
   isOpen: boolean
   submitError?: string
   source?: Envelope | null
+  // What the next paycheck puts in this envelope (paid plans), or null when not known
+  perPaycheck?: number | null
 }>(), {
   isOpen: false,
   submitError: '',
-  source: null
+  source: null,
+  perPaycheck: null
 })
 
 const emit = defineEmits<{
@@ -46,6 +51,11 @@ const amountOfPercent = (percent: number) => Math.max(0, Math.round(balance.valu
 
 const selectPercent = (percent: number) => {
   amount.value = amountOfPercent(percent)
+  error.value = ''
+}
+
+const selectAmount = (value: number) => {
+  amount.value = value
   error.value = ''
 }
 
@@ -111,6 +121,15 @@ const handleSubmit = () => {
             {{ t('envelopes.withdrawModal.percentOfBalance', { percent }) }}
           </button>
         </div>
+
+        <BalanceSuggestions
+          mode="withdraw"
+          :balance="balance"
+          :currency="currency"
+          :perPaycheck="perPaycheck"
+          :total="source?.targetAmount?.amount ?? null"
+          @select="selectAmount"
+        />
 
         <div class="form-group">
           <label>{{ t('envelopes.withdrawModal.amount') }}</label>
