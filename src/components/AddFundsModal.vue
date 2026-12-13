@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { EnvelopeSummary } from '../utils/envelopes'
+import BalanceSuggestions from './BalanceSuggestions.vue'
 
 const { t } = useI18n()
 
@@ -9,10 +10,13 @@ const props = withDefaults(defineProps<{
   isOpen: boolean
   submitError?: string
   envelope?: EnvelopeSummary | null
+  // What the next paycheck puts in this envelope (paid plans), or null when not known
+  perPaycheck?: number | null
 }>(), {
   isOpen: false,
   submitError: '',
-  envelope: null
+  envelope: null,
+  perPaycheck: null
 })
 
 const emit = defineEmits<{
@@ -44,6 +48,11 @@ const balanceAfterAdd = computed(() => {
 
 const selectPercent = (percent: number) => {
   amount.value = amountToReach(percent)
+  error.value = ''
+}
+
+const selectAmount = (value: number) => {
+  amount.value = value
   error.value = ''
 }
 
@@ -100,6 +109,15 @@ const handleSubmit = () => {
             </button>
           </div>
         </template>
+
+        <BalanceSuggestions
+          mode="add"
+          :balance="balance"
+          :currency="currency"
+          :perPaycheck="perPaycheck"
+          :total="target"
+          @select="selectAmount"
+        />
 
         <div class="form-group">
           <label>{{ t('envelopes.addModal.amount') }}</label>

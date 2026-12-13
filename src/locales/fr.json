@@ -530,6 +530,17 @@
       "withdraw": "Retirer",
       "close": "Fermer"
     },
+    "suggestions": {
+      "title": "Suggestions",
+      "add": {
+        "perPaycheck": "pour arriver à la part de la prochaine paie ({amount})",
+        "total": "pour arriver au total de l'enveloppe ({amount})"
+      },
+      "withdraw": {
+        "perPaycheck": "pour revenir à la part de la prochaine paie ({amount})",
+        "total": "pour revenir au total de l'enveloppe ({amount})"
+      }
+    },
     "addModal": {
       "title": "Ajouter des fonds",
       "to": "{name} — solde actuel : {amount}",

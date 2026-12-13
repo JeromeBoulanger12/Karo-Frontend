@@ -410,12 +410,36 @@ const handleEnvelopeAction = (type: 'add' | 'pay' | 'transfer' | 'withdraw', env
   else openWithdrawModal(envelope)
 }
 
+// What the next paycheck of every job puts in the envelope, so the add and withdraw modals can suggest
+// bringing the balance back to it. The paycheck preview is a paid-plan feature: null when not known.
+const canPreviewPaycheck = computed(() => hasFeature(subscriptionFeatures.value, 'PaycheckPreview'))
+const envelopePerPaycheck = ref<number | null>(null)
+let perPaycheckEnvelopeId = ''
+const loadEnvelopePerPaycheck = async (envelopeId: string) => {
+  envelopePerPaycheck.value = null
+  perPaycheckEnvelopeId = envelopeId
+  const fundingJobs = jobs.value.filter((job: any) => (job.rules ?? []).some((rule: any) => rule.envelopeId === envelopeId))
+  if (!canPreviewPaycheck.value || fundingJobs.length === 0) return
+  try {
+    const previews = await Promise.all(fundingJobs.map((job: any) => jobsApi.paycheckPreview(job.id)))
+    const total = previews
+      .flatMap(({ data }) => data.lines ?? [])
+      .filter((line: any) => line.envelopeId === envelopeId)
+      .reduce((sum: number, line: any) => sum + (line.amount?.amount ?? 0), 0)
+    // A modal opened for another envelope meanwhile keeps its own amount
+    if (perPaycheckEnvelopeId === envelopeId) envelopePerPaycheck.value = total > 0 ? total : null
+  } catch (err) {
+    console.error('Error loading paycheck preview:', err)
+  }
+}
+
 // Add money to an envelope (e.g. reach 50% of a bill before its next payment). Only the envelope
 // ledger changes: no account balance is touched
 const openAddFundsModal = (envelope: any) => {
   submitError.value = ''
   selectedAddFundsEnvelope.value = envelope
   showAddFundsModal.value = true
+  loadEnvelopePerPaycheck(envelope.id)
 }
 
 const handleEnvelopeAddFunds = async (payload: { amount: number; memo?: string }) => {
@@ -545,6 +569,7 @@ const openWithdrawModal = (envelope: any) => {
   submitError.value = ''
   selectedWithdrawSource.value = envelope
   showWithdrawModal.value = true
+  loadEnvelopePerPaycheck(envelope.id)
 }
 
 const handleEnvelopeWithdraw = async (payload: { amount: number; payee?: string; memo?: string }) => {
@@ -1040,6 +1065,7 @@ onMounted(() => {
       :isOpen="showWithdrawModal"
       :submitError="submitError"
       :source="selectedWithdrawSource"
+      :perPaycheck="envelopePerPaycheck"
       @close="showWithdrawModal = false"
       @withdraw="handleEnvelopeWithdraw"
     />
@@ -1048,6 +1074,7 @@ onMounted(() => {
       :isOpen="showAddFundsModal"
       :submitError="submitError"
       :envelope="selectedAddFundsEnvelope"
+      :perPaycheck="envelopePerPaycheck"
       @close="showAddFundsModal = false"
       @add="handleEnvelopeAddFunds"
     />
