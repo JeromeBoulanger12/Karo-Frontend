@@ -188,7 +188,8 @@
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d’utilisation",
       "contact": "Nous joindre",
-      "hosted": "Fait au Québec"
+      "hosted": "Fait au Québec",
+      "operator": "Karo est exploitée par Jérôme Boulanger, entreprise individuelle immatriculée au Québec (NEQ {neq})."
     },
     "guide": {
       "kicker": "Apprendre",
@@ -1749,7 +1750,10 @@
     "guide": "Apprendre à faire un budget",
     "billing": "Un paiement affiche Link ou Stripe sur ton relevé",
     "privacyTitle": "Tes renseignements personnels",
-    "privacyText": "Pour consulter, corriger ou supprimer tes renseignements, ou pour toute question sur leur protection, écris à la même adresse. La politique de confidentialité explique tes droits."
+    "privacyText": "Pour consulter, corriger ou supprimer tes renseignements, ou pour toute question sur leur protection, écris à la même adresse. La politique de confidentialité explique tes droits.",
+    "businessTitle": "Qui exploite Karo",
+    "businessText": "Karo est exploitée par Jérôme Boulanger, entreprise individuelle immatriculée au Registraire des entreprises du Québec.",
+    "businessNumber": "NEQ : {neq}"
   },
   "linkedEnvelope": {
     "title": "Enveloppe Liée",

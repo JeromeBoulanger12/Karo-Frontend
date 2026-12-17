@@ -14,6 +14,9 @@ export interface LegalDocument {
 
 export const LEGAL_CONTACT_EMAIL = 'contact@karobudget.ca'
 
+// Quebec enterprise number (NEQ) of the sole proprietorship that operates Karo, from the Registraire des entreprises.
+export const LEGAL_BUSINESS_NUMBER = '2282854043'
+
 export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', LegalDocument>> = {
   privacy: {
     fr: {
@@ -24,6 +27,7 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           heading: '1. Qui nous sommes',
           paragraphs: [
             'Karo est une application de budget personnel et de foyer, exploitée par Jérôme Boulanger, au Québec (« Karo », « nous »).',
+            `Karo est une entreprise individuelle immatriculée au Registraire des entreprises du Québec (NEQ ${LEGAL_BUSINESS_NUMBER}).`,
             `Responsable de la protection des renseignements personnels : Jérôme Boulanger. Pour toute question ou demande : ${LEGAL_CONTACT_EMAIL}.`
           ]
         },
@@ -134,6 +138,7 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
           heading: '1. Who we are',
           paragraphs: [
             'Karo is a personal and household budgeting app, operated by Jérôme Boulanger in Quebec, Canada ("Karo", "we").',
+            `Karo is a sole proprietorship registered with the Quebec enterprise register (NEQ ${LEGAL_BUSINESS_NUMBER}).`,
             `Person in charge of the protection of personal information: Jérôme Boulanger. For questions or requests: ${LEGAL_CONTACT_EMAIL}.`
           ]
         },
@@ -245,7 +250,7 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
         {
           heading: '1. Acceptation',
           paragraphs: [
-            "Karo est exploité par Jérôme Boulanger, au Québec. En créant un compte, vous acceptez ces conditions et la politique de confidentialité."
+            `Karo est exploité par Jérôme Boulanger, au Québec, en entreprise individuelle (NEQ ${LEGAL_BUSINESS_NUMBER}). En créant un compte, vous acceptez ces conditions et la politique de confidentialité.`
           ]
         },
         {
@@ -359,7 +364,7 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', Record<'fr' | 'en', Le
         {
           heading: '1. Acceptance',
           paragraphs: [
-            'Karo is operated by Jérôme Boulanger in Quebec, Canada. By creating an account, you accept these terms and the privacy policy.'
+            `Karo is operated by Jérôme Boulanger in Quebec, Canada, as a sole proprietorship (NEQ ${LEGAL_BUSINESS_NUMBER}). By creating an account, you accept these terms and the privacy policy.`
           ]
         },
         {

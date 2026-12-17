@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useAuth } from '../composables/useAuth'
-import { LEGAL_CONTACT_EMAIL } from '../legal/documents'
+import { LEGAL_BUSINESS_NUMBER, LEGAL_CONTACT_EMAIL } from '../legal/documents'
 
 // Public page: a visitor, a customer reading a Stripe receipt or a signed-in user can reach Karo by email.
 // No form, so nothing is collected or stored by Karo; the message goes straight to contact@ (Cloudflare Email Routing).
@@ -71,6 +71,12 @@ const setLang = (lang: 'fr' | 'en') => {
         <router-link to="/confidentialite" class="more">
           <i class="mdi mdi-arrow-right"></i>{{ t('homepage.footer.privacy') }}
         </router-link>
+      </section>
+
+      <section class="card">
+        <h2>{{ t('contactPage.businessTitle') }}</h2>
+        <p>{{ t('contactPage.businessText') }}</p>
+        <p class="business-number">{{ t('contactPage.businessNumber', { neq: LEGAL_BUSINESS_NUMBER }) }}</p>
       </section>
     </div>
 
@@ -306,6 +312,12 @@ const setLang = (lang: 'fr' | 'en') => {
 .links .mdi {
   font-size: 1.2rem;
   color: var(--violet);
+}
+
+.business-number {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .more {
