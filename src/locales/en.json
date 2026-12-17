@@ -188,7 +188,8 @@
       "privacy": "Privacy policy",
       "terms": "Terms of use",
       "contact": "Contact us",
-      "hosted": "Made in Québec"
+      "hosted": "Made in Québec",
+      "operator": "Karo is operated by Jérôme Boulanger, a sole proprietorship registered in Quebec (NEQ {neq})."
     },
     "guide": {
       "kicker": "Learn",
@@ -1666,7 +1667,10 @@
     "guide": "Learn to make a budget",
     "billing": "A payment shows Link or Stripe on your statement",
     "privacyTitle": "Your personal information",
-    "privacyText": "To see, correct or delete your information, or for any question about how it is protected, write to the same address. The privacy policy explains your rights."
+    "privacyText": "To see, correct or delete your information, or for any question about how it is protected, write to the same address. The privacy policy explains your rights.",
+    "businessTitle": "Who runs Karo",
+    "businessText": "Karo is operated by Jérôme Boulanger, a sole proprietorship registered with the Quebec enterprise register.",
+    "businessNumber": "NEQ: {neq}"
   },
   "linkedEnvelope": {
     "title": "Linked envelope",

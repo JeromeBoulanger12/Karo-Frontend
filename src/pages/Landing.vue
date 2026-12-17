@@ -377,6 +377,11 @@
       </div>
       <div class="footer-bottom">
         <p>© {{ year }} Karo · {{ t('homepage.footer.hosted') }}</p>
+        <!-- Seller identity for distance contracts (Consumer Protection Act); the address is added once there is a business one -->
+        <p class="footer-operator">
+          {{ t('homepage.footer.operator', { neq: LEGAL_BUSINESS_NUMBER }) }}
+          · <a :href="`mailto:${LEGAL_CONTACT_EMAIL}`">{{ LEGAL_CONTACT_EMAIL }}</a>
+        </p>
       </div>
     </footer>
   </div>
@@ -388,6 +393,7 @@ import { useI18n } from 'vue-i18n'
 import { billingApi, type BillingInterval } from '../api/billing'
 import { FALLBACK_PLANS, knownPlans, planFeatures as planFeatureLines, planName, type PublicPlan } from '../utils/plans'
 import { GUIDE_LESSONS } from '../guide/lessons'
+import { LEGAL_BUSINESS_NUMBER, LEGAL_CONTACT_EMAIL } from '../legal/documents'
 
 const { t, te, locale } = useI18n()
 
@@ -1923,6 +1929,15 @@ const planLink = (plan: Plan) => {
 
 .footer-bottom p {
   margin: 0;
+}
+
+.footer-bottom .footer-operator {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.footer-operator a {
+  color: inherit;
 }
 
 /* Tablets */
